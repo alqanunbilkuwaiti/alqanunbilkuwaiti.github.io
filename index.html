@@ -465,6 +465,22 @@
 
       .hidden-by-search{display:none !important}
 
+      /* ---------- صفحات منفصلة: كل قسم صفحة تُفتح من القائمة ---------- */
+      [data-page]{display:none}
+      [data-page].page-active{display:block}
+      nav.main a.page-current{background:rgba(201,162,39,.20);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+      nav.main a.btn.page-current{background:var(--gold-2);color:#23190A}
+      .search-results-head{background:var(--surface);border-bottom:1px solid var(--line)}
+      .search-results-head .wrap{padding-block:30px 26px}
+      .search-results-head h2{font-size:1.6rem;font-weight:800;color:var(--navy)}
+      @media (prefers-color-scheme: dark){.search-results-head h2{color:var(--gold-2)}}
+      .search-results-head p{color:var(--ink-soft);margin-top:6px}
+      .search-results-head p:empty{display:none}
+      .search-results-head p b{color:var(--navy)}
+      @media (prefers-color-scheme: dark){.search-results-head p b{color:var(--gold-2)}}
+      /* في صفحة نتائج البحث تُعرض البطاقات والأسئلة والملفات فقط، دون مقالات «معلومة اليوم» */
+      body[data-route="search"] .daily{display:none}
+
       @media (max-width:960px){
         .dept-grid{grid-template-columns:repeat(2,1fr)}
         .hero-grid{grid-template-columns:1fr;padding-block:40px 46px}
@@ -532,13 +548,13 @@
           </span>
         </a>
         <nav class="main" aria-label="التنقل الرئيسي">
-          <a href="#top" data-i18n="navHome">الرئيسية</a>
-          <a href="#about" data-i18n="navAbout">نبذة</a>
-          <a href="#departments" data-i18n="navDepts">أقسام القانون</a>
-          <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
-          <a href="#library" data-i18n="navLibrary">المكتبة القانونية</a>
-          <a href="#follow" data-i18n="navFollow">تابعنا</a>
-          <a class="btn btn-gold" href="#consult" data-i18n="navConsult">اطلب استشارة</a>
+          <a href="#top" data-route="home" data-i18n="navHome">الرئيسية</a>
+          <a href="#about" data-route="about" data-i18n="navAbout">نبذة</a>
+          <a href="#departments" data-route="departments" data-i18n="navDepts">أقسام القانون</a>
+          <a href="#faq" data-route="faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+          <a href="#library" data-route="library" data-i18n="navLibrary">المكتبة القانونية</a>
+          <a href="#follow" data-route="follow" data-i18n="navFollow">تابعنا</a>
+          <a class="btn btn-gold" href="#consult" data-route="consult" data-i18n="navConsult">اطلب استشارة</a>
           <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language to English">English</button>
         </nav>
       </div>
@@ -546,7 +562,7 @@
 
     <main id="top">
       <!-- البطل -->
-      <section class="hero">
+      <section class="hero page-active" data-page="home">
         <div class="wrap hero-grid">
           <div>
             <h1 data-i18n-html="heroTitle">القانون الكويتي… <span class="gold">ببساطة</span><br />وباللهجة الكويتية</h1>
@@ -576,7 +592,7 @@
       </section>
 
       <!-- نبذة -->
-      <section class="block" id="about" aria-labelledby="aboutTitle">
+      <section class="block" id="about" data-page="about" aria-labelledby="aboutTitle">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="aboutTitle" data-i18n="aboutTitle">نبذة عن القانون بالكويتي</h2>
@@ -590,7 +606,7 @@
       </section>
 
       <!-- البحث -->
-      <section class="search-band" aria-labelledby="searchTitle">
+      <section class="search-band page-active" data-page="home" aria-labelledby="searchTitle">
         <div class="wrap search-inner">
           <h2 id="searchTitle" data-i18n="searchTitle">ابحث في الأسئلة والأقسام</h2>
           <p data-i18n="searchDesc">اكتب كلمة من موضوعك، وسنعرض لك الأسئلة والأقسام وملفات المكتبة المطابقة فورًا.</p>
@@ -615,8 +631,17 @@
         </div>
       </section>
 
+      <!-- رأس صفحة نتائج البحث: يظهر فقط عند عرض نتائج البحث -->
+      <div class="search-results-head" data-page="searchhead">
+        <div class="wrap">
+          <h2 data-i18n="searchResultsTitle">نتائج البحث</h2>
+          <p id="searchStatus2" role="status" aria-live="polite"></p>
+          <button type="button" class="btn" id="clearSearch2" style="border-color:var(--line-strong);color:var(--ink);margin-top:12px" data-i18n="clearBtn">مسح البحث</button>
+        </div>
+      </div>
+
       <!-- أقسام القانون -->
-      <section class="block" id="departments" aria-labelledby="deptTitle">
+      <section class="block" id="departments" data-page="departments" aria-labelledby="deptTitle">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="deptTitle" data-i18n="deptTitle">كافة أقسام القانون الكويتي</h2>
@@ -815,7 +840,7 @@
       </section>
 
       <!-- الأسئلة الشائعة -->
-      <section class="block alt" id="faq" aria-labelledby="faqTitle">
+      <section class="block alt" id="faq" data-page="faq" aria-labelledby="faqTitle">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="faqTitle" data-i18n="faqTitle">الأسئلة الشائعة</h2>
@@ -829,7 +854,7 @@
       </section>
 
       <!-- المكتبة القانونية -->
-      <section class="block" id="library" aria-labelledby="libTitle">
+      <section class="block" id="library" data-page="library" aria-labelledby="libTitle">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="libTitle" data-i18n="libTitle">المكتبة القانونية</h2>
@@ -859,7 +884,7 @@
       </section>
 
       <!-- تابعنا -->
-      <section class="block" id="follow" aria-labelledby="followTitle">
+      <section class="block" id="follow" data-page="follow" aria-labelledby="followTitle">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="followTitle" data-i18n="followTitle">تابعنا على منصات التواصل</h2>
@@ -912,7 +937,7 @@
       </section>
 
       <!-- التواصل والاستشارة -->
-      <section class="block" id="consult" aria-labelledby="consultTitle">
+      <section class="block" id="consult" data-page="consult" aria-labelledby="consultTitle">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="consultTitle" data-i18n="consultTitle">تواصل واطلب استشارتك</h2>
@@ -1250,7 +1275,8 @@
             '<span class="go">' + (lang === "en" ? "View questions " : "عرض الأسئلة ") + icon("arrow") + "</span>";
           b.addEventListener("click", function(){
             setSearch(name);
-            document.getElementById("faq").scrollIntoView({ behavior: "smooth" });
+            keepSearchOnNav = true;
+            goRoute("#faq");
           });
           deptGrid.appendChild(b);
         });
@@ -2111,6 +2137,8 @@
           searchStatus.innerHTML = "نتائج البحث عن «<b>" + raw.replace(/</g, "&lt;") + "</b>»: " +
             deptHits + " قسم، و" + faqHits + " سؤال شائع، و" + libHits + " ملف في المكتبة.";
         }
+        var ss2 = document.getElementById("searchStatus2");
+        if (ss2) ss2.innerHTML = searchStatus.innerHTML;
       }
 
       function setSearch(value){
@@ -2125,11 +2153,21 @@
       });
       document.getElementById("searchBtn").addEventListener("click", function(){
         applySearch(searchInput.value);
-        document.getElementById("departments").scrollIntoView({ behavior: "smooth" });
+        if (searchInput.value.trim() === "") {
+          goRoute("#departments");
+        } else {
+          keepSearchOnNav = true;
+          goRoute("#search");
+        }
       });
       document.getElementById("clearSearch").addEventListener("click", function(){
         setSearch("");
-        searchInput.focus();
+        if (currentRoute === "search") goRoute("#top");
+        else searchInput.focus();
+      });
+      document.getElementById("clearSearch2").addEventListener("click", function(){
+        setSearch("");
+        goRoute("#top");
       });
       Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(chip){
         chip.addEventListener("click", function(){
@@ -2137,10 +2175,13 @@
           if (searchInput.value === qVal) {
             setSearch("");
             chip.setAttribute("aria-pressed", "false");
+            if (currentRoute === "search") goRoute("#top");
           } else {
             setSearch(qVal);
             Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed", "false"); });
             chip.setAttribute("aria-pressed", "true");
+            keepSearchOnNav = true;
+            goRoute("#search");
           }
         });
       });
@@ -2232,6 +2273,73 @@
           : "تم تجهيز طلبك في بريدك الإلكتروني — راجع الرسالة ثم أرسلها لإتمام الطلب.");
       });
 
+      /* ============ صفحات منفصلة: كل قسم صفحة تُفتح من القائمة ============
+         التنقّل بالهاش: كل رابط في القائمة يفتح صفحته الخاصة، والهيدر والفوتر ثابتان.
+         صفحة «نتائج البحث» (#search) تعرض الأقسام والأسئلة وملفات المكتبة المطابقة معًا. */
+      var ROUTES = {
+        "": "home", "#top": "home", "#home": "home",
+        "#about": "about", "#departments": "departments", "#faq": "faq",
+        "#library": "library", "#follow": "follow", "#consult": "consult",
+        "#search": "search"
+      };
+      var SEARCH_PAGES = ["searchhead", "departments", "faq", "library"];
+      var ROUTE_LABEL = {
+        home: "navHome", about: "navAbout", departments: "navDepts", faq: "navFaq",
+        library: "navLibrary", follow: "navFollow", consult: "navConsult", search: "searchResultsTitle"
+      };
+      var currentRoute = "home";
+      var keepSearchOnNav = false;
+
+      function routeFromHash(){
+        return ROUTES[location.hash] || "home";
+      }
+      function goRoute(hash){
+        if (location.hash === hash) handleRoute(true);
+        else location.hash = hash;
+      }
+      function refreshRouteChrome(){
+        if (typeof I18N === "undefined" || !I18N[lang]) return;
+        var dict = I18N[lang];
+        if (currentRoute === "home") {
+          document.title = dict.docTitle;
+        } else {
+          var lbl = dict[ROUTE_LABEL[currentRoute]] || "";
+          document.title = lbl + " — " + (lang === "en" ? "Alqanun Balkuwaiti" : "القانون بالكويتي");
+        }
+      }
+      function activateRoute(route, focusHeading){
+        currentRoute = route;
+        document.body.setAttribute("data-route", route);
+        var active = route === "search" ? SEARCH_PAGES : [route];
+        Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(el){
+          el.classList.toggle("page-active", active.indexOf(el.getAttribute("data-page")) !== -1);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("nav.main a[data-route]"), function(a){
+          var on = a.getAttribute("data-route") === route;
+          a.classList.toggle("page-current", on);
+          if (on) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        refreshRouteChrome();
+        try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+        catch (e) { window.scrollTo(0, 0); }
+        if (focusHeading) {
+          var h = document.querySelector("[data-page].page-active h1, [data-page].page-active h2");
+          if (h) {
+            if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+            h.focus({ preventScroll: true });
+          }
+        }
+      }
+      function handleRoute(focusHeading){
+        var route = routeFromHash();
+        if (route !== "search" && !keepSearchOnNav && searchInput.value.trim() !== "") setSearch("");
+        keepSearchOnNav = false;
+        activateRoute(route, focusHeading);
+      }
+      window.addEventListener("hashchange", function(){ handleRoute(true); });
+      handleRoute(false);
+
       /* ============ اللغتان: عربي / English ============ */
       var I18N = {
         ar: {
@@ -2276,6 +2384,7 @@
           aboutP2: "ننشر معلومة قانونية يومية مدعومة بنص المادة ورقم حكم التمييز، في مختلف أقسام القانون الكويتي — مثل قانون العمل والأحوال الشخصية والقانون الجزائي والمدني والإيجارات والمرور وحماية المستهلك وغيرها — عبر هذا الموقع وصفحاتنا على منصات التواصل.",
           aboutP3: "كل ما يُنشر هنا توعية قانونية عامة لزيادة المعرفة، وليس استشارة قانونية؛ فلكل حالة ظروفها الخاصة، ومن يحتاج رأيًا قانونيًا في موضوعه يمكنه طلب استشارة عبر قسم التواصل في الموقع.",
           searchTitle: "ابحث في الأسئلة والأقسام",
+          searchResultsTitle: "نتائج البحث",
           searchDesc: "اكتب كلمة من موضوعك، وسنعرض لك الأسئلة والأقسام وملفات المكتبة المطابقة فورًا.",
           searchPh: "ابحث عن سؤال أو قسم قانوني…",
           searchAria: "بحث في الموقع",
@@ -2466,6 +2575,7 @@
           aboutP2: "We publish a daily legal insight backed by the text of the article and the Court of Cassation judgment number, across the different branches of Kuwaiti law — such as labour law, personal status, criminal and civil law, rentals, traffic and consumer protection — on this website and on our social media pages.",
           aboutP3: "Everything published here is general legal awareness to increase knowledge, not legal advice; every case has its own circumstances, and anyone who needs a legal opinion on their own matter can request a consultation through the contact section of this site.",
           searchTitle: "Search questions & sections",
+          searchResultsTitle: "Search Results",
           searchDesc: "Type a word from your topic and we will instantly show you the matching questions, sections and library files.",
           searchPh: "Search for a question or a branch of law…",
           searchAria: "Search the site",
@@ -2653,6 +2763,7 @@
         renderFaqs();
         renderLibrary();
         applySearch(searchInput.value);
+        refreshRouteChrome();
       }
       document.getElementById("langToggle").addEventListener("click", function(){
         setLang(lang === "en" ? "ar" : "en");
