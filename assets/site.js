@@ -721,6 +721,16 @@
           if (base.width * renderScale > maxCanvasW) renderScale = maxCanvasW / base.width;
           var viewport = page.getViewport({ scale: renderScale });
           var canvas = document.createElement("canvas");
+          /* إصلاح عرض العربية المعكوسة/المتقطعة في العارض:
+             الصفحة كلها dir="rtl"، ولوحة الرسم ترث هذا الاتجاه، فسياق الرسم
+             ثنائي الأبعاد يصبح direction:rtl و textAlign الافتراضي "start"
+             يعني عندها الحافة اليمنى للحرف. و PDF.js يرسم كل حرف على حدة
+             بـ fillText(حرف، x، y) مفترضًا أن x هي الحافة اليسرى للحرف،
+             فينزاح كل حرف يسارًا بعرضه وتتبعثر الكلمات وتنفصل الحروف —
+             وهذا ما كان يظهر في العارض رغم أن ملفات PDF نفسها سليمة.
+             الحل: نجعل اللوحة ltr قبل إنشاء سياق الرسم، فيعود "start"
+             إلى الحافة اليسرى وتُرسم الحروف في مواضعها الصحيحة. */
+          canvas.setAttribute("dir", "ltr");
           canvas.width = Math.floor(viewport.width);
           canvas.height = Math.floor(viewport.height);
           canvas.style.width = cssW + "px";
