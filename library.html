@@ -94,7 +94,13 @@
           </div>
           <div class="lib-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <p data-i18n-html="libNote"><strong>المجاني والمدفوع:</strong> الملفات المعلّمة بـ«مجاني» متاحة للاطلاع والتنزيل فورًا بضغطة واحدة. والملفات المعلّمة بـ«مدفوع» تُطلب عبر واتساب.</p>
+            <div>
+              <strong data-i18n="libNoteTitle">المجاني والمدفوع:</strong>
+              <ul class="points">
+                <li data-i18n="libNoteFree">الملفات المعلّمة بـ«مجاني» متاحة للاطلاع والتنزيل فورًا بضغطة واحدة.</li>
+                <li data-i18n="libNotePaid">الملفات المعلّمة بـ«مدفوع» تُطلب عبر واتساب.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -139,7 +145,8 @@
     <footer class="site">
       <div class="wrap">
         <div class="foot">
-          <div>
+          <div class="foot-col">
+            <h3 data-i18n="footAboutTitle">عن الموقع</h3>
             <a class="brand" href="index.html" style="margin-bottom:14px">
               <span class="mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
@@ -149,21 +156,32 @@
                 <span class="b-sub" data-i18n="footBrandSub">محامٍ ومستشار قانوني — مدينة الكويت</span>
               </span>
             </a>
-            <p style="margin-top:12px;max-width:32em" data-i18n="footDesc">معلومة قانونية يومية بنص المادة ورقم حكم التمييز، بلغة كويتية بسيطة توصل لك حقك وواجبك بدون تعقيد.</p>
+            <p style="margin-top:12px" data-i18n="footDesc">معلومة قانونية يومية بنص المادة ورقم حكم التمييز، بلغة كويتية بسيطة توصل لك حقك وواجبك بدون تعقيد.</p>
           </div>
-          <div>
-            <h3 data-i18n="footDeptsTitle">أقسام القانون</h3>
-            <ul id="footDepts"><!-- تُبنى بالجافاسكربت --></ul>
-          </div>
-          <div>
+          <div class="foot-col">
             <h3 data-i18n="footLinksTitle">روابط سريعة</h3>
             <ul>
+              <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+              <li><a href="about.html" data-i18n="navAbout">نبذة</a></li>
+              <li><a href="departments.html" data-i18n="navDepts">أقسام القانون</a></li>
+              <li><a href="topics.html" data-i18n="navLatest">أحدث مواضيعنا</a></li>
               <li><a href="faq.html" data-i18n="navFaq">الأسئلة الشائعة</a></li>
               <li><a href="library.html" data-i18n="navLibrary">المكتبة القانونية</a></li>
-              <li><a href="consult.html" data-i18n="flConsult">طلب استشارة</a></li>
+              <li><a href="follow.html" data-i18n="navFollow">تابعنا</a></li>
+              <li><a href="consult.html" data-i18n="navConsult">اطلب استشارة</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h3 data-i18n="footFollowTitle">تابعنا</h3>
+            <ul>
               <li><a href="https://facebook.com/people/القانون-بالكويتي/100087441189296/" target="_blank" rel="noopener" data-i18n="flFb">صفحتنا على فيسبوك</a></li>
               <li><a href="https://www.tiktok.com/@elmostashar92" target="_blank" rel="noopener" data-i18n="flTt">حسابنا على تيك توك</a></li>
               <li><a href="https://www.instagram.com/kuwait_law92" target="_blank" rel="noopener" data-i18n="flIg">حسابنا على إنستغرام</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h3 data-i18n="footContactTitle">تواصل معنا</h3>
+            <ul>
               <li><button type="button" class="reveal-btn rb-foot" data-reveal="phone" aria-label="إظهار رقم الهاتف" data-i18n-aria="showPhone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="showPhone">إظهار الرقم</span></button></li>
               <li><button type="button" class="reveal-btn rb-foot" data-reveal="email" aria-label="إظهار البريد الإلكتروني" data-i18n-aria="showEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="showEmail">إظهار البريد الإلكتروني</span></button></li>
             </ul>
