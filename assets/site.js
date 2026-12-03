@@ -1257,6 +1257,7 @@
           brandSub: "محامٍ ومستشار قانوني",
           brandAria: "القانون بالكويتي — الرئيسية",
           navHome: "الرئيسية",
+          navMenu: "القائمة",
           navAbout: "نبذة",
           navDepts: "أقسام القانون",
           navLatest: "أحدث مواضيعنا",
@@ -1451,6 +1452,7 @@
           brandSub: "Lawyer & Legal Consultant",
           brandAria: "Alqanun Balkuwaiti — Home",
           navHome: "Home",
+          navMenu: "Menu",
           navAbout: "About",
           navDepts: "Branches of Law",
           navLatest: "Our Latest Topics",
@@ -1684,6 +1686,26 @@
       if (__langToggle) __langToggle.addEventListener("click", function(){
         setLang(lang === "en" ? "ar" : "en");
       });
+      /* قائمة الجوال: زر همبرغر يفتح/يغلق القائمة المنسدلة، وتُغلق عند اختيار رابط أو الضغط على Escape */
+      var __navToggle = document.getElementById("navToggle");
+      var __mainNav = document.getElementById("mainNav");
+      var __siteHeader = document.querySelector("header.site");
+      function __setNav(open){
+        if (!__navToggle || !__siteHeader) return;
+        __siteHeader.classList.toggle("nav-open", open);
+        __navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      if (__navToggle) {
+        __navToggle.addEventListener("click", function(){
+          __setNav(!__siteHeader.classList.contains("nav-open"));
+        });
+        if (__mainNav) __mainNav.addEventListener("click", function(ev){
+          if (ev.target.closest("a,button")) __setNav(false);
+        });
+        document.addEventListener("keydown", function(ev){
+          if (ev.key === "Escape") __setNav(false);
+        });
+      }
       if (lang === "en") setLang("en"); else setPageTitle();
       applyPageQuery();
     
