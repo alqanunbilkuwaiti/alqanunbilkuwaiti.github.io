@@ -259,6 +259,42 @@
       };
       function L(o){ return lang === "en" ? o.en : o.ar; }
 
+      /* ============ المشاركة ============
+         روابط المشاركة الرسمية: واتساب وفيسبوك وإكس.
+         كل مشاركة تحمل عنوان المقال/القانون + رابط الصفحة الحقيقي على
+         النطاق الجديد https://alqanunbilkuwaiti.github.io/ (بدون أي رابط قديم).
+         مقالات topics.html تُشارك برابط مباشر للمقال عبر #id عنوانه،
+         وملفات library.html تُشارك برابط library.html?q=<العنوان> الذي
+         يصفّي المكتبة على ذلك الملف عند فتحه. */
+      var SITE_URL = "https://alqanunbilkuwaiti.github.io/";
+      var SHARE_STR = {
+        label:    { ar: "شارك:", en: "Share:" },
+        whatsapp: { ar: "واتساب", en: "WhatsApp" },
+        facebook: { ar: "فيسبوك", en: "Facebook" },
+        x:        { ar: "إكس", en: "X" }
+      };
+      var SHARE_ICONS = {
+        whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+        x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>'
+      };
+      function shareUrls(title, pageUrl){
+        var text = title + "\n" + pageUrl;
+        return {
+          wa: "https://wa.me/?text=" + encodeURIComponent(text),
+          fb: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl),
+          x:  "https://twitter.com/intent/tweet?text=" + encodeURIComponent(title) + "&url=" + encodeURIComponent(pageUrl)
+        };
+      }
+      function shareRowHtml(title, pageUrl){
+        var u = shareUrls(title, pageUrl);
+        function link(href, key){
+          var name = L(SHARE_STR[key]);
+          return '<a class="share-btn share-' + key + '" href="' + href + '" target="_blank" rel="noopener" aria-label="' + L(SHARE_STR.label) + " " + name + '">' + SHARE_ICONS[key] + "<span>" + name + "</span></a>";
+        }
+        return '<span class="share-label">' + L(SHARE_STR.label) + "</span>" + link(u.wa, "whatsapp") + link(u.fb, "facebook") + link(u.x, "x");
+      }
+
       /* لإضافة ملف جديد إلى المكتبة: انسخ أي عنصر وعدّل بياناته، وضع ملف الـ PDF داخل assets/library واكتب مساره في حقل pdf */
       var LIBRARY = [
         { cat:"laws", access:"free", pdf:"assets/library/labour-articles-61-68-76-77.pdf",
@@ -457,13 +493,13 @@
           desc:"ملف يجمع أحكامًا تحصلنا عليها، يُحدَّث كلما صدر حكم جديد، ويُتاح كاملًا لأصحاب الشأن بعد التواصل معنا.",
           descEn:"A file compiling judgments we have obtained, updated whenever a new judgment is issued, and made available in full to those concerned after contacting us.",
           meta:"ملف مدفوع — يُطلب عبر واتساب", metaEn:"Paid file — requested via WhatsApp" },
-        { cat:"laws", access:"soon", pdf:"",
+        { cat:"laws", access:"free", pdf:"assets/library/social-insurance-61-1976.pdf",
           title:"قانون التأمينات الاجتماعية رقم 61 لسنة 1976",
           titleEn:"Social Insurance Law No. 61 of 1976",
-          ref:"القانون رقم 61 لسنة 1976", refEn:"Law No. 61 of 1976",
-          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+          ref:"القانون المرافق — المواد 1 إلى 132", refEn:"The attached law — Articles 1 to 132",
+          desc:"النص الكامل لقانون التأمينات الاجتماعية المرافق (المواد من 1 إلى 132): التعاريف، وإنشاء المؤسسة وإدارتها، وتأمين الشيخوخة والعجز والمرض والوفاة. تنبيه: قانون الإصدار (المواد 1 إلى 7) غير مضمَّن في هذا الملف.",
+          descEn:"The full text of the attached Social Insurance Law (Articles 1 to 132): definitions, the establishment and administration of the Institution, and old-age, disability, sickness and death insurance. Note: the issuing law (Articles 1 to 7) is not included in this file.",
+          meta:"ملف PDF كامل — 37 صفحة", metaEn:"Complete PDF file — 37 pages" },
         { cat:"laws", access:"free", pdf:"assets/library/pifss-guide.pdf",
           title:"دليل التأمينات الاجتماعية — المؤسسة العامة للتأمينات الاجتماعية",
           titleEn:"Social Insurance Guide — The Public Institution for Social Security (PIFSS)",
@@ -471,13 +507,13 @@
           desc:"الدليل الرسمي المختصر الصادر عن المؤسسة العامة للتأمينات الاجتماعية (PIFSS): شرح مبسط لأحكام التأمينات — الاشتراكات، والمعاش التقاعدي، ومكافأة نهاية الخدمة، وإصابات العمل. تنبيه: هذا دليل مختصر للشرح وليس النص الكامل لقانون التأمينات الاجتماعية رقم 61 لسنة 1976.",
           descEn:"The official summary guide issued by the Public Institution for Social Security (PIFSS): a simplified explanation of social insurance rules — contributions, retirement pensions, end-of-service indemnity, and work injuries. Note: this is a summary explanatory guide, not the full text of the Social Insurance Law No. 61 of 1976.",
           meta:"ملف PDF — 136 صفحة", metaEn:"PDF file — 136 pages" },
-        { cat:"laws", access:"soon", pdf:"",
+        { cat:"laws", access:"free", pdf:"assets/library/disability-8-2010.pdf",
           title:"قانون حقوق الأشخاص ذوي الإعاقة رقم 8 لسنة 2010",
           titleEn:"Rights of Persons with Disabilities Law No. 8 of 2010",
-          ref:"القانون رقم 8 لسنة 2010", refEn:"Law No. 8 of 2010",
-          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+          ref:"النص الكامل — المواد 1 إلى 72", refEn:"Full text — Articles 1 to 72",
+          desc:"النص الكامل لقانون حقوق الأشخاص ذوي الإعاقة (المواد من 1 إلى 72): التعاريف، والحقوق الصحية والتعليمية وحقوق التوظيف، والرعاية الاجتماعية، والهيئة العامة لشؤون ذوي الإعاقة.",
+          descEn:"The full text of the Rights of Persons with Disabilities Law (Articles 1 to 72): definitions, health, education and employment rights, social care, and the Public Authority for Disability Affairs.",
+          meta:"ملف PDF كامل — 16 صفحة", metaEn:"Complete PDF file — 16 pages" },
         { cat:"laws", access:"free", pdf:"assets/library/traffic-67-1976.pdf",
           title:"قانون المرور رقم 67 لسنة 1976",
           titleEn:"Traffic Law No. 67 of 1976",
@@ -485,13 +521,13 @@
           desc:"النص الكامل لقانون المرور الصادر بالمرسوم بقانون رقم 67 لسنة 1976 (المواد من 1 إلى 49): ترخيص تسيير المركبات، ورخص القيادة، وقواعد المرور وآدابه، والعقوبات — شاملًا التعديلات حتى المرسوم بقانون رقم 5 لسنة 2025.",
           descEn:"The full text of the Traffic Law issued by Decree-Law No. 67 of 1976 (Articles 1 to 49): vehicle licensing, driving licences, traffic rules and etiquette, and penalties — including amendments up to Decree-Law No. 5 of 2025.",
           meta:"ملف PDF كامل — 12 صفحة", metaEn:"Complete PDF file — 12 pages" },
-        { cat:"laws", access:"soon", pdf:"",
+        { cat:"laws", access:"free", pdf:"assets/library/procedures-38-1980.pdf",
           title:"قانون المرافعات المدنية والتجارية رقم 38 لسنة 1980",
           titleEn:"Civil and Commercial Procedures Law No. 38 of 1980",
-          ref:"القانون رقم 38 لسنة 1980", refEn:"Law No. 38 of 1980",
-          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+          ref:"النص الكامل — المواد 1 إلى 304", refEn:"Full text — Articles 1 to 304",
+          desc:"النص الكامل لقانون المرافعات المدنية والتجارية (مواد الإصدار 1 إلى 5، والقانون المرافق المواد 1 إلى 304): الاختصاص، والإعلان، وإجراءات التقاضي، والطعن في الأحكام وتنفيذها — نص محدَّث حتى سنة 2025.",
+          descEn:"The full text of the Civil and Commercial Procedures Law (issuing articles 1 to 5, and the attached law Articles 1 to 304): jurisdiction, service of process, litigation procedures, appeals and enforcement — updated text up to 2025.",
+          meta:"ملف PDF كامل — 83 صفحة", metaEn:"Complete PDF file — 83 pages" },
         { cat:"laws", access:"free", pdf:"assets/library/penal-16-1960.pdf",
           title:"قانون الجزاء رقم 16 لسنة 1960",
           titleEn:"Penal Code No. 16 of 1960",
@@ -506,13 +542,13 @@
           desc:"النص الكامل لقانون الإجراءات والمحاكمات الجزائية: التحقيق وجمع الأدلة، والقبض والتفتيش، وإجراءات المحاكمة، وطرق الطعن في الأحكام وتنفيذها.",
           descEn:"The full text of the Code of Criminal Procedure and Trials: investigation and evidence gathering, arrest and search, trial procedures, appeals against judgments, and their enforcement.",
           meta:"ملف PDF كامل — 569 صفحة", metaEn:"Complete PDF file — 569 pages" },
-        { cat:"laws", access:"soon", pdf:"",
+        { cat:"laws", access:"free", pdf:"assets/library/commerce-68-1980.pdf",
           title:"قانون التجارة رقم 68 لسنة 1980",
           titleEn:"Commercial Code No. 68 of 1980",
-          ref:"القانون رقم 68 لسنة 1980", refEn:"Law No. 68 of 1980",
-          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+          ref:"المواد السارية 1 إلى 554", refEn:"In-force articles 1 to 554",
+          desc:"النص الكامل لقانون التجارة (المواد السارية 1 إلى 554): الأعمال التجارية، والتاجر، والمتجر، والشركات التجارية، والأوراق التجارية، والسمسرة والوكالة. تنبيه: المواد 61 إلى 85 والمواد 93 إلى 95 ملغاة بالقانون رقم 13 لسنة 2015، والمواد 555 إلى 800 (الإفلاس والتسوية الوقائية) ملغاة بقانون الإفلاس رقم 71 لسنة 2020.",
+          descEn:"The full text of the Commercial Code (in-force Articles 1 to 554): commercial acts, traders, commercial stores, commercial companies, commercial papers, brokerage and agency. Note: Articles 61 to 85 and Articles 93 to 95 were repealed by Law No. 13 of 2015, and Articles 555 to 800 (bankruptcy and preventive settlement) were repealed by Bankruptcy Law No. 71 of 2020.",
+          meta:"ملف PDF كامل — 95 صفحة", metaEn:"Complete PDF file — 95 pages" },
         { cat:"laws", access:"free", pdf:"assets/library/maritime-trade-28-1980.pdf",
           title:"قانون التجارة البحرية رقم 28 لسنة 1980",
           titleEn:"Maritime Commerce Law No. 28 of 1980",
@@ -541,6 +577,13 @@
           desc:"النص الكامل لقانون إنشاء المحكمة الدستورية: تشكيل المحكمة واختصاصاتها في الرقابة على دستورية القوانين واللوائح، وتفسير النصوص الدستورية، والفصل في تنازع الاختصاص.",
           descEn:"The full text of the law establishing the Constitutional Court: the court's formation and its jurisdiction over the constitutionality of laws and regulations, interpreting constitutional provisions, and resolving jurisdictional conflicts.",
           meta:"ملف PDF كامل — 3 صفحات", metaEn:"Complete PDF file — 3 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/judiciary-80-2026.pdf",
+          title:"قانون تنظيم القضاء — المرسوم بقانون رقم 80 لسنة 2026",
+          titleEn:"Judiciary Organisation Law — Decree-Law No. 80 of 2026",
+          ref:"المرسوم بقانون رقم 80 لسنة 2026 — المواد 1 إلى 75", refEn:"Decree-Law No. 80 of 2026 — Articles 1 to 75",
+          desc:"النص الكامل لقانون تنظيم القضاء الصادر بالمرسوم بقانون رقم 80 لسنة 2026 (مواد الإصدار 1 إلى 11، والقانون المرافق المواد 1 إلى 75): تشكيل المحاكم واختصاصاتها، والمجلس الأعلى للقضاء، وأعضاء السلطة القضائية. نُشر في ملحق الجريدة الرسمية «الكويت اليوم» (العدد 1805، 26 أغسطس 2026)، ويلغي المرسوم بقانون رقم 23 لسنة 1990.",
+          descEn:"The full text of the Judiciary Organisation Law issued by Decree-Law No. 80 of 2026 (issuing articles 1 to 11, and the attached law Articles 1 to 75): the formation and jurisdiction of the courts, the Supreme Judicial Council, and members of the judiciary. Published in the supplement to the Official Gazette «Kuwait Al-Youm» (Issue 1805, 26 August 2026); it repeals Decree-Law No. 23 of 1990.",
+          meta:"ملف PDF كامل — 22 صفحة", metaEn:"Complete PDF file — 22 pages" },
         { cat:"laws", access:"free", pdf:"assets/library/nationality-15-1959.pdf",
           title:"قانون الجنسية الكويتية رقم 15 لسنة 1959",
           titleEn:"Kuwaiti Nationality Law No. 15 of 1959",
@@ -548,41 +591,41 @@
           desc:"النص الكامل لقانون الجنسية الكويتية: من هو الكويتي، والتجنس، وفقد الجنسية وسحبها وإسقاطها واستردادها. تنبيه: هذا الملف نسخة سنة 2013 من القانون، أي قبل تعديلات سنة 2024 — انظر بطاقة التعديل رقم 116 لسنة 2024 في قسم التعديلات.",
           descEn:"The full text of the Kuwaiti Nationality Law: who is a Kuwaiti, naturalisation, and the loss, withdrawal, revocation and recovery of nationality. Note: this file is the 2013 edition of the law, i.e. before the 2024 amendments — see the amendment card No. 116 of 2024 in the Amendments section.",
           meta:"ملف PDF كامل — 5 صفحات (نسخة 2013)", metaEn:"Complete PDF file — 5 pages (2013 edition)" },
-        { cat:"laws", access:"soon", pdf:"",
+        { cat:"laws", access:"free", pdf:"assets/library/labour-6-2010.pdf",
           title:"قانون العمل في القطاع الأهلي رقم 6 لسنة 2010 — النص الكامل",
           titleEn:"Private Sector Labour Law No. 6 of 2010 — Full Text",
-          ref:"القانون رقم 6 لسنة 2010", refEn:"Law No. 6 of 2010",
-          desc:"المواد المختارة من القانون متاحة أعلاه في المكتبة، وملف النص الكامل للقانون قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"Selected articles of this law are available above in the library, and the full-text file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
-        { cat:"laws", access:"soon", pdf:"",
+          ref:"النص الكامل — المواد 1 إلى 150", refEn:"Full text — Articles 1 to 150",
+          desc:"النص الكامل لقانون العمل في القطاع الأهلي (المواد من 1 إلى 150): الاستخدام، وعقد العمل، والأجور، وساعات العمل والإجازات، وإصابات العمل، وتفتيش العمل، والعقوبات.",
+          descEn:"The full text of the Private Sector Labour Law (Articles 1 to 150): employment, the employment contract, wages, working hours and leave, work injuries, labour inspection, and penalties.",
+          meta:"ملف PDF كامل — 29 صفحة", metaEn:"Complete PDF file — 29 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/cybercrime-63-2015.pdf",
           title:"قانون مكافحة جرائم تقنية المعلومات رقم 63 لسنة 2015 — النص الكامل",
           titleEn:"Cybercrime Law No. 63 of 2015 — Full Text",
-          ref:"القانون رقم 63 لسنة 2015", refEn:"Law No. 63 of 2015",
-          desc:"المادتان 1 و2 من القانون متاحتان أعلاه في المكتبة، وملف النص الكامل للقانون قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"Articles 1 and 2 of this law are available above in the library, and the full-text file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
-        { cat:"amendments", access:"soon", pdf:"",
+          ref:"النص الكامل — المواد 1 إلى 21", refEn:"Full text — Articles 1 to 21",
+          desc:"النص الكامل لقانون مكافحة جرائم تقنية المعلومات (المواد من 1 إلى 21): التعاريف، والجرائم والعقوبات — الدخول غير المشروع، والتنصت، والتزوير الإلكتروني، والاعتداء على الأنظمة والبيانات.",
+          descEn:"The full text of the Cybercrime Law (Articles 1 to 21): definitions, offences and penalties — unlawful access, interception, electronic forgery, and attacks on systems and data.",
+          meta:"ملف PDF كامل — 9 صفحات", metaEn:"Complete PDF file — 9 pages" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-insurance-10-2019.pdf",
           title:"قانون رقم 10 لسنة 2019 بتعديل قانون التأمينات الاجتماعية",
           titleEn:"Law No. 10 of 2019 Amending the Social Insurance Law",
           ref:"يعدّل قانون التأمينات الاجتماعية رقم 61 لسنة 1976", refEn:"Amending Social Insurance Law No. 61 of 1976",
-          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون التأمينات الاجتماعية، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This amendment's card is ready in the library under the Social Insurance Law, and its file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
-        { cat:"amendments", access:"soon", pdf:"",
+          desc:"النص الكامل للقانون رقم 10 لسنة 2019 بتعديل بعض أحكام قانون التأمينات الاجتماعية — صورة من الجريدة الرسمية «الكويت اليوم» (العدد 1434، 3 مارس 2019)، المواد الأولى إلى السابعة.",
+          descEn:"The full text of Law No. 10 of 2019 amending certain provisions of the Social Insurance Law — a copy from the Official Gazette «Kuwait Al-Youm» (Issue 1434, 3 March 2019), Articles One to Seven.",
+          meta:"ملف PDF — صفحتان (صورة الجريدة الرسمية)", metaEn:"PDF file — 2 pages (Official Gazette scan)" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-insurance-121-2023.pdf",
           title:"قانون رقم 121 لسنة 2023 بتعديل قانون التأمينات الاجتماعية",
           titleEn:"Law No. 121 of 2023 Amending the Social Insurance Law",
           ref:"يعدّل قانون التأمينات الاجتماعية رقم 61 لسنة 1976", refEn:"Amending Social Insurance Law No. 61 of 1976",
-          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون التأمينات الاجتماعية، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This amendment's card is ready in the library under the Social Insurance Law, and its file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
-        { cat:"amendments", access:"soon", pdf:"",
+          desc:"النص الكامل للقانون رقم 121 لسنة 2023 بتعديل قانون التأمينات الاجتماعية وقانون معاشات ومكافآت تقاعد العسكريين — رفع الحد الأدنى للمعاش التقاعدي إلى 1615 دينارًا شهريًا لمن يعول سبعة أولاد فأكثر.",
+          descEn:"The full text of Law No. 121 of 2023 amending the Social Insurance Law and the Military Pensions Law — raising the minimum retirement pension to 1,615 dinars per month for those supporting seven or more children.",
+          meta:"ملف PDF كامل — صفحتان", metaEn:"Complete PDF file — 2 pages" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-procedures-9-2020.pdf",
           title:"قانون رقم 9 لسنة 2020 بتعديل قانون المرافعات",
           titleEn:"Law No. 9 of 2020 Amending the Civil and Commercial Procedures Law",
           ref:"يعدّل قانون المرافعات المدنية والتجارية رقم 38 لسنة 1980", refEn:"Amending the Civil and Commercial Procedures Law No. 38 of 1980",
-          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون المرافعات، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
-          descEn:"This amendment's card is ready in the library under the Procedures Law, and its file is being added — it will be available here to view and download as soon as it is ready.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+          desc:"النص الكامل للقانون رقم 9 لسنة 2020 بتعديل قانون المرافعات المدنية والتجارية — الإعلان الإلكتروني والتقاضي الإلكتروني: تعديل المواد 5 و8 و9 و10 و11 و12 و204 و230 و231، وإضافة المادة 45 مكررًا.",
+          descEn:"The full text of Law No. 9 of 2020 amending the Civil and Commercial Procedures Law — electronic service of process and electronic litigation: amending Articles 5, 8, 9, 10, 11, 12, 204, 230 and 231, and adding Article 45 bis.",
+          meta:"ملف PDF كامل — 6 صفحات", metaEn:"Complete PDF file — 6 pages" },
         { cat:"amendments", access:"free", pdf:"assets/library/traffic-amendments-5-2025.pdf",
           title:"تعديلات قانون المرور الصادرة سنة 2025",
           titleEn:"Traffic Law Amendments Issued in 2025",
@@ -590,13 +633,13 @@
           desc:"أبرز تعديلات المخالفات المرورية بعد صدور المرسوم بقانون رقم 5 لسنة 2025 (من وزارة الداخلية): جدول المخالفات المعدّلة، وقيمة أمر الصلح، والعقوبة بعد إحالة المخالفة إلى المحكمة.",
           descEn:"The key traffic-violation amendments following Decree-Law No. 5 of 2025 (from the Ministry of Interior): the amended violations table, the settlement (Amr Al-Sulh) amounts, and the penalty once a violation is referred to court.",
           meta:"ملف PDF كامل — 8 صفحات", metaEn:"Complete PDF file — 8 pages" },
-        { cat:"amendments", access:"soon", pdf:"",
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-nationality-116-2024.pdf",
           title:"مرسوم بقانون رقم 116 لسنة 2024 بتعديل قانون الجنسية الكويتية",
           titleEn:"Decree-Law No. 116 of 2024 Amending the Kuwaiti Nationality Law",
           ref:"يعدّل قانون الجنسية الكويتية رقم 15 لسنة 1959", refEn:"Amending Kuwaiti Nationality Law No. 15 of 1959",
-          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون الجنسية الكويتية، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره. وملف قانون الجنسية المتاح في المكتبة حاليًا هو نسخة سنة 2013، أي قبل هذا التعديل.",
-          descEn:"This amendment's card is ready in the library under the Kuwaiti Nationality Law, and its file is being added — it will be available here to view and download as soon as it is ready. The Nationality Law file currently in the library is the 2013 edition, i.e. before this amendment.",
-          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" }
+          desc:"النص الكامل للمرسوم بقانون رقم 116 لسنة 2024 بتعديل بعض أحكام قانون الجنسية الكويتية — تعديل المواد 7 و8 و13، وإضافة المادة 7 مكررًا (أ)، وإلغاء بعض أحكام المادتين 5 و9. وملف قانون الجنسية المتاح في المكتبة حاليًا هو نسخة سنة 2013، أي قبل هذا التعديل.",
+          descEn:"The full text of Decree-Law No. 116 of 2024 amending certain provisions of the Kuwaiti Nationality Law — amending Articles 7, 8 and 13, adding Article 7 bis (a), and repealing certain provisions of Articles 5 and 9. The Nationality Law file currently in the library is the 2013 edition, i.e. before this amendment.",
+          meta:"ملف PDF كامل — 3 صفحات", metaEn:"Complete PDF file — 3 pages" }
       ];
 
       var libGrid = document.getElementById("libGrid");
@@ -626,6 +669,7 @@
           var soon = item.access === "soon";
           var title = L({ ar: item.title, en: item.titleEn });
           var ref = L({ ar: item.ref, en: item.refEn });
+          var libUrl = SITE_URL + "library.html?q=" + encodeURIComponent(title);
           var action;
           if (soon) {
             action = '<button type="button" class="btn btn-outline-navy" disabled aria-disabled="true">' + icon("clock") + "<span>" + L(LIB_STR.soonBtn) + "</span></button>";
@@ -651,12 +695,26 @@
             '<div class="lib-ref">' + ref + "</div>" +
             "<p>" + L({ ar: item.desc, en: item.descEn }) + "</p>" +
             '<div class="lib-meta">' + L({ ar: item.meta, en: item.metaEn }) + "</div>" +
-            '<div class="lib-actions">' + action + "</div>";
+            '<div class="lib-actions">' + action + "</div>" +
+            '<div class="share-row">' + shareRowHtml(title, libUrl) + "</div>";
           libGrid.appendChild(card);
         });
         applyLibFilter();
       }
       renderLibrary();
+
+      /* أزرار مشاركة مقالات topics.html: تُبنى من نص عنوان المقال الحي
+         (فيتغيّر مع تبديل اللغة) ومن رابط مباشر للمقال topics.html#id-العنوان. */
+      function renderTopicShares(){
+        Array.prototype.forEach.call(document.querySelectorAll(".share-row[data-share-anchor]"), function(row){
+          var anchor = row.getAttribute("data-share-anchor");
+          var h = document.getElementById(anchor);
+          if (!h) return;
+          var title = (h.textContent || "").trim();
+          if (!title) return;
+          row.innerHTML = shareRowHtml(title, SITE_URL + "topics.html#" + anchor);
+        });
+      }
 
       /* ============ عارض PDF داخل الصفحة ============
          السبب الجذري لمشكلة «الصفحة الأولى فقط»: العارض القديم كان يضع الملف
@@ -1246,6 +1304,27 @@
         library: "navLibrary", follow: "navFollow", consult: "navConsult", search: "searchResultsTitle"
       };
       var PAGE = document.body.getAttribute("data-page") || "home";
+      /* وصف كل صفحة (SEO) بالعربي والإنجليزي — يُبدَّل مع اللغة */
+      var PAGE_META = { home:"metaDesc", about:"metaDescAbout", departments:"metaDescDepts",
+        latest:"metaDescLatest", faq:"metaDescFaq", library:"metaDescLibrary",
+        follow:"metaDescFollow", consult:"metaDescConsult" };
+      function setSeoMeta(){
+        if (typeof I18N === "undefined" || !I18N[lang]) return;
+        var dict = I18N[lang];
+        var desc = dict[PAGE_META[PAGE] || "metaDesc"] || dict.metaDesc;
+        var m = document.querySelector('meta[name="description"]');
+        if (m) m.setAttribute("content", desc);
+        var og = document.querySelector('meta[property="og:description"]');
+        if (og) og.setAttribute("content", desc);
+        var tw = document.querySelector('meta[name="twitter:description"]');
+        if (tw) tw.setAttribute("content", desc);
+        var ogt = document.querySelector('meta[property="og:title"]');
+        if (ogt) ogt.setAttribute("content", document.title);
+        var twt = document.querySelector('meta[name="twitter:title"]');
+        if (twt) twt.setAttribute("content", document.title);
+        var ogl = document.querySelector('meta[property="og:locale"]');
+        if (ogl) ogl.setAttribute("content", lang === "en" ? "en_US" : "ar_KW");
+      }
       function setPageTitle(){
         if (typeof I18N === "undefined" || !I18N[lang]) return;
         var dict = I18N[lang];
@@ -1254,6 +1333,7 @@
           var lbl = dict[ROUTE_LABEL[PAGE]] || "";
           document.title = lbl + " — " + (lang === "en" ? "Alqanun Balkuwaiti" : "القانون بالكويتي");
         }
+        setSeoMeta();
       }
 
       /* ============ اللغتان: عربي / English ============ */
@@ -1261,6 +1341,13 @@
         ar: {
           docTitle: "القانون بالكويتي — القانون الكويتي ببساطة",
           metaDesc: "القانون بالكويتي — القانون الكويتي ببساطة: معلومة قانونية يومية بنص المادة ورقم حكم التمييز، في كافة أقسام القانون الكويتي، مع إمكانية طلب استشارة.",
+          metaDescAbout: "تعرّف على «القانون بالكويتي»: توعية قانونية مبسطة باللهجة الكويتية، معلومة قانونية يومية بنص المادة ورقم حكم التمييز. المحتوى توعية عامة وليس استشارة قانونية.",
+          metaDescDepts: "أقسام القانون الكويتي: العمل، الأحوال الشخصية، الجزائي، المدني، الإيجارات، التقاضي، المرور، حماية المستهلك، التبرعات، الشيكات، العقود والديون — كل قسم بنص المادة وحكم التمييز.",
+          metaDescLatest: "أحدث مواضيعنا في القانون الكويتي: مواد قانونية مبسطة باللهجة الكويتية مع نص المادة ورقم حكم التمييز، تُحدَّث يوميًا.",
+          metaDescFaq: "الأسئلة الشائعة في القانون الكويتي: إجابات مبسطة عن قانون العمل والإيجارات والأحوال الشخصية والمرور وغيرها، بنص المادة وحكم التمييز.",
+          metaDescLibrary: "المكتبة القانونية: ملفات القوانين والتشريعات الكويتية وتعديلاتها بصيغة PDF — الدستور وقانون العمل والمدني والجزائي وغيرها — للاطلاع والتنزيل مجانًا.",
+          metaDescFollow: "تابع «القانون بالكويتي» على فيسبوك وتيك توك وإنستغرام: معلومة قانونية يومية بنص المادة ورقم حكم التمييز.",
+          metaDescConsult: "اطلب استشارة قانونية من «القانون بالكويتي»: تواصل معنا عبر واتساب أو الهاتف أو البريد الإلكتروني، وسنرد عليك في أقرب وقت.",
           city: "مدينة الكويت",
           showPhone: "إظهار الرقم",
           showEmail: "إظهار البريد الإلكتروني",
@@ -1473,12 +1560,20 @@
           callLabel: "اتصال:",
           footRights: "© القانون بالكويتي — جميع الحقوق محفوظة.",
           footDisclaimer: "المحتوى توعية عامة وليس استشارة قانونية.",
+          visitorsLabel: "عدد زيارات الموقع:",
           waAria: "تواصل معنا عبر واتساب",
           waLabel: "كلّمنا واتساب"
         },
         en: {
           docTitle: "Alqanun Balkuwaiti — Kuwaiti Law Made Simple",
           metaDesc: "Alqanun Balkuwaiti — Kuwaiti law made simple: a daily legal insight with the text of the article and the Court of Cassation judgment number, across all branches of Kuwaiti law, with the option to request a consultation.",
+          metaDescAbout: "About Alqanun Balkuwaiti: simplified legal awareness in Kuwaiti dialect — a daily legal insight with the text of the article and the Court of Cassation judgment number. Content is general awareness, not legal advice.",
+          metaDescDepts: "Branches of Kuwaiti law: labour, personal status, criminal, civil, rentals, litigation, traffic, consumer protection, donations, cheques, contracts and debts — each with the article text and a Court of Cassation judgment.",
+          metaDescLatest: "Our latest topics in Kuwaiti law: legal articles explained simply in Kuwaiti dialect, with the article text and Court of Cassation judgment number, updated daily.",
+          metaDescFaq: "Frequently asked questions about Kuwaiti law: simple answers on labour law, rentals, personal status, traffic and more, with the article text and Court of Cassation judgments.",
+          metaDescLibrary: "The Legal Library: Kuwaiti laws, legislation and amendments as PDF files — the Constitution, Labour Law, Civil Code, Penal Code and more — free to view and download.",
+          metaDescFollow: "Follow Alqanun Balkuwaiti on Facebook, TikTok and Instagram: a daily legal insight with the article text and the Court of Cassation judgment number.",
+          metaDescConsult: "Request a legal consultation from Alqanun Balkuwaiti: reach us on WhatsApp, by phone or by email, and we will reply as soon as possible.",
           city: "Kuwait City",
           showPhone: "Show number",
           showEmail: "Show email address",
@@ -1691,6 +1786,7 @@
           callLabel: "Call:",
           footRights: "© Alqanun Balkuwaiti — All rights reserved.",
           footDisclaimer: "Content is general awareness, not legal advice.",
+          visitorsLabel: "Site visits:",
           waAria: "Contact us on WhatsApp",
           waLabel: "Chat on WhatsApp"
         }
@@ -1702,9 +1798,6 @@
         var dict = I18N[next];
         document.documentElement.lang = next;
         document.documentElement.dir = next === "en" ? "ltr" : "rtl";
-        document.title = dict.docTitle;
-        var metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
         Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
           var k = el.getAttribute("data-i18n");
           if (dict[k] != null) el.textContent = dict[k];
@@ -1735,6 +1828,7 @@
         renderDeptOptions();
         renderFaqs();
         renderLibrary();
+        renderTopicShares();
         applySearch(searchInput ? searchInput.value : "");
         setPageTitle();
       }
@@ -1764,4 +1858,25 @@
       }
       if (lang === "en") setLang("en"); else setPageTitle();
       applyPageQuery();
-    
+      renderTopicShares();
+
+      /* ============ عدّاد زيارات الموقع — Visitor counter ============
+         خدمة مجانية بدون حساب وبدون كوكيز: CountAPI
+         (countapi.mileshilliard.com — بديل مفتوح المصدر لـ countapi.xyz المتوقفة).
+         كل تحميل صفحة يزيد العدّاد العام للموقع +1 ويعرض الرقم في التذييل.
+         إن تعذّر الوصول للخدمة (مثلاً مانع إعلانات) يبقى العدّاد مخفياً
+         ولا يظهر أي خطأ للزائر. لإحصائيات كاملة (صفحات/مصادر/دول)
+         استخدم خانة Analytics في <head> — تحتاج حساب GoatCounter مجاني. */
+      (function initVisitorCounter(){
+        var el = document.querySelector("[data-visitor-count]");
+        if (!el || !window.fetch) return;
+        fetch("https://countapi.mileshilliard.com/api/v1/hit/alqanunbilkuwaiti-site-views", { cache: "no-store" })
+          .then(function(r){ if (!r.ok) throw new Error("counter " + r.status); return r.json(); })
+          .then(function(data){
+            if (data == null || typeof data.value !== "number") return;
+            el.textContent = data.value.toLocaleString("en-US");
+            var wrap = el.closest("[data-visitor-count-wrap]");
+            if (wrap) wrap.hidden = false;
+          })
+          .catch(function(){ /* العدّاد اختياري: يبقى مخفياً عند أي مشكلة */ });
+      })();
