@@ -267,6 +267,7 @@
       .social-card.fb{background:var(--navy)}
       .social-card.tt{background:#101418}
       .social-card.ig{background:#3A2340}
+      .social-card.th{background:#111111}
       .social-card h3{font-size:1.3rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:11px}
       .social-card h3 svg{width:26px;height:26px;color:var(--gold-2)}
       .social-card p{color:#C9D4DF;margin-top:8px}
