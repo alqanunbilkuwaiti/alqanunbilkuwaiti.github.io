@@ -1,0 +1,1689 @@
+
+      "use strict";
+
+      /* ============ البيانات ============ */
+      var ICONS = {
+        briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="7" width="20" height="14" rx="2"/>',
+        heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+        gavel: '<path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>',
+        scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+        key: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/>',
+        landmark: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3z"/>',
+        car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+        shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+        fileX: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M12 9v6"/><path d="m9 12 6 6"/>',
+        fileText: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+        lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+        coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+        arrow: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+        qmark: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+        chev: '<path d="m6 9 6 6 6-6"/>'
+      };
+      function icon(name, cls){
+        return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+      }
+
+      var DEPARTMENTS = [
+        { id:"labor",   name:"قانون العمل",        nameEn:"Labour Law",          icon:"briefcase", desc:"حقوق العامل وصاحب العمل، الإجازات، مكافأة نهاية الخدمة، والفصل التعسفي.", descEn:"Employee and employer rights, leave, end-of-service benefits, and unfair dismissal.", keys:"عمل عامل موظف راتب إجازة نهاية خدمة فصل شركة وظيفة", keysEn:"labour labor work employee salary leave end of service dismissal company job" },
+        { id:"family",  name:"الأحوال الشخصية",     nameEn:"Personal Status",     icon:"heart",     desc:"الزواج والطلاق والحضانة والنفقات والميراث، بأسلوب واضح يراعي خصوصية الأسرة.", descEn:"Marriage, divorce, custody, alimony and inheritance — explained clearly, with respect for family privacy.", keys:"أحوال شخصية أسرة زواج طلاق حضانة نفقة ميراث خلع", keysEn:"personal status family marriage divorce custody alimony inheritance khula" },
+        { id:"criminal",name:"القانون الجزائي",     nameEn:"Criminal Law",        icon:"gavel",     desc:"الجرائم والعقوبات وإجراءات التحقيق والمحاكمة، ومتى يكون الصلح جائزًا.", descEn:"Crimes, penalties, investigation and trial procedures, and when reconciliation is allowed.", keys:"جزائي جنائي جريمة عقوبة جنحة جناية تحقيق محاكمة صلح", keysEn:"criminal crime penalty misdemeanour felony investigation trial reconciliation" },
+        { id:"civil",   name:"القانون المدني",       nameEn:"Civil Law",           icon:"scale",     desc:"المسؤولية والتعويض والالتزامات بين الأفراد، وأساس أغلب المنازعات اليومية.", descEn:"Liability, compensation and obligations between individuals — the basis of most everyday disputes.", keys:"مدني تعويض مسؤولية التزام ضرر مطالبة", keysEn:"civil compensation liability obligation damage claim" },
+        { id:"rent",    name:"الإيجارات",           nameEn:"Rentals",             icon:"key",       desc:"عقود الإيجار، الأجرة، الإخلاء، وحقوق المؤجر والمستأجر في السكني والتجاري.", descEn:"Lease contracts, rent, eviction, and the rights of landlords and tenants in residential and commercial property.", keys:"إيجار إيجارات مؤجر مستأجر إخلاء أجرة عقد سكن", keysEn:"rent rental lease landlord tenant eviction contract housing" },
+        { id:"litig",   name:"التقاضي",             nameEn:"Litigation",          icon:"landmark",  desc:"رفع الدعاوى ودرجات المحاكم والطعن بالتمييز، وخطوات قضيتك من أول جلسة.", descEn:"Filing lawsuits, court levels and cassation appeals — your case step by step, from the first hearing.", keys:"تقاضي دعوى محكمة تمييز طعن استئناف جلسة قضية حكم", keysEn:"litigation lawsuit court cassation appeal hearing case judgment" },
+        { id:"traffic", name:"قانون المرور",        nameEn:"Traffic Law",         icon:"car",       desc:"المخالفات والغرامات والنقاط، وحوادث الطرق، ومواقف ذوي الإعاقة.", descEn:"Violations, fines and points, road accidents, and parking spaces for people with disabilities.", keys:"مرور مخالفة غرامة سيارة رخصة حادث نقاط سير طريق", keysEn:"traffic violation fine car licence license accident points road parking" },
+        { id:"consumer",name:"حماية المستهلك",      nameEn:"Consumer Protection", icon:"shield",    desc:"حقوقك عند الشراء: السلعة المعيبة، الاستبدال والاسترجاع، والغش التجاري.", descEn:"Your rights when buying: defective goods, exchange and returns, and commercial fraud.", keys:"مستهلك حماية شراء سلعة معيبة استرجاع استبدال غش تجاري ضمان", keysEn:"consumer protection purchase defective goods return exchange fraud warranty" },
+        { id:"donations",name:"التبرعات",           nameEn:"Donations",           icon:"gift",      desc:"ضوابط جمع التبرعات والعمل الخيري، والتراخيص اللازمة، ومخالفة الجمع بدون ترخيص.", descEn:"Rules for collecting donations and charitable work, the licences required, and the offence of unlicensed collection.", keys:"تبرعات تبرع خيري جمع مال ترخيص صدقة", keysEn:"donations donation charity fundraising licence license" },
+        { id:"cheques", name:"الشيكات",             nameEn:"Cheques",             icon:"fileX",     desc:"الشيك بدون رصيد، إجراءات الشكوى، والفرق بين الطريق الجزائي والمدني.", descEn:"Bounced cheques, complaint procedures, and the difference between the criminal and civil routes.", keys:"شيك شيكات رصيد بنك كمبيالة بدون رصيد", keysEn:"cheque check bounced bank insufficient funds" },
+        { id:"contracts",name:"العقود",             nameEn:"Contracts",           icon:"fileText",  desc:"صياغة العقود ومراجعتها، الشروط الجزائية، وفسخ العقد والتعويض عنه.", descEn:"Drafting and reviewing contracts, penalty clauses, termination and compensation.", keys:"عقد عقود اتفاق شرط جزائي فسخ توقيع التزام", keysEn:"contract contracts agreement penalty clause termination signature obligation" },
+        { id:"debts",   name:"الديون",              nameEn:"Debts",               icon:"coins",     desc:"تحصيل الديون، أوامر الأداء، الحجز والتنفيذ، ومنع السفر وضبط وإحضار المدين.", descEn:"Debt collection, payment orders, seizure and enforcement, travel bans and arrest of the debtor.", keys:"دين ديون مدين دائن تحصيل تنفيذ حجز منع سفر سداد قرض", keysEn:"debt debts debtor creditor collection enforcement seizure travel ban loan" }
+      ];
+
+      var FAQS = [
+        { dept:"labor", q:"ما نص المادة 61 من قانون العمل في القطاع الأهلي؟",
+          a:"نص المادة 61 من القانون رقم 6 لسنة 2010 بشأن العمل في القطاع الأهلي، وعنوانها «دفع الأجور أثناء الإغلاق»: «يلتزم صاحب العمل بدفع أجور عماله خلال فترة الإغلاق إذا تعمد إغلاق المنشأة لإجبار العمال على الرضوخ والإذعان لمطالبه، كما يلتزم بدفع أجور عماله طوال فترة تعطيل المنشأة كليًا أو جزئيًا لأي سبب آخر لا دخل للعمال فيه، طالما رغب صاحب العمل في استمرار عملهم لديه». ببساطة: إذا كان الإغلاق متعمدًا للضغط على العمال، أو كان التعطيل لسبب لا دخل للعمال فيه وصاحب العمل يرغب في استمرارهم — فالأجر مستحق كاملًا طوال فترة الإغلاق أو التعطيل. وهي مادة مستحدثة في قانون 2010 ولم تكن موجودة في قانون العمل القديم.",
+          qEn:"What does Article 61 of the Private Sector Labour Law say?",
+          aEn:"Article 61 of Law No. 6 of 2010 on Labour in the Private Sector, titled “Payment of Wages During Closure”, provides: “The employer shall pay its workers' wages during the period of closure if it deliberately closes the establishment to force the workers to submit and comply with its demands. The employer shall also pay its workers' wages throughout the period during which the establishment is wholly or partially suspended for any other reason beyond the workers' control, as long as the employer wishes them to remain in its employment.” In simple terms: if the closure is a deliberate act to pressure the workers, or the suspension is for a reason beyond their control and the employer wishes to retain them, wages remain payable in full throughout the closure or suspension. This article was newly introduced by the 2010 law and did not exist in the previous labour law." },
+        { dept:"labor", q:"هل يحق لصاحب العمل فصلي بدون سبب؟",
+          a:"قانون العمل الكويتي نظّم إنهاء عقد العمل، وفرّق بين العقد محدد المدة وغير محدد المدة، واشترط الإخطار المسبق في حالات معينة، وأعطى العامل حق المطالبة بمستحقاته ومكافأة نهاية الخدمة. إذا حصل فصل مفاجئ بدون إخطار أو سبب مشروع، راجع تفاصيل عقدك وتاريخ التحاقك قبل أي خطوة، لأن الحساب يختلف من حالة لأخرى.",
+          qEn:"Can my employer fire me without a reason?",
+          aEn:"Kuwaiti labour law regulates the termination of employment contracts: it distinguishes between fixed-term and open-ended contracts, requires prior notice in certain cases, and gives the employee the right to claim their dues and end-of-service benefits. If you are dismissed suddenly without notice or a lawful reason, review your contract details and joining date before taking any step, because the calculation differs from one case to another." },
+        { dept:"labor", q:"شلون تُحسب مكافأة نهاية الخدمة؟",
+          a:"المكافأة تُحسب على أساس الأجر الشامل ومدة الخدمة، وتختلف طريقة الحساب بين العامل بالأجر الشهري والعامل بالأجر اليومي أو بالقطعة، كما تتأثر بسبب انتهاء العقد: استقالة أم إنهاء من صاحب العمل. عشان جذي أي رقم تسمعه بدون معرفة راتبك ومدة خدمتك وسبب تركك للعمل يكون تقريبيًا فقط.",
+          qEn:"How is the end-of-service benefit calculated?",
+          aEn:"The benefit is calculated on the basis of your total salary and length of service, and the method differs between monthly-paid employees and daily or piece-rate workers. It is also affected by how the contract ended — resignation or termination by the employer. That is why any figure you hear without knowing your salary, your service period and your reason for leaving is only approximate." },
+        { dept:"labor", q:"مات قريبي، كم يوم إجازة لي؟",
+          a:"تنص المادة 77 من قانون العمل في القطاع الأهلي (القانون رقم 6 لسنة 2010) على: «للعامل في حالة وفاة أحد أقاربه من الدرجة الأولى أو الثانية الحق في إجازة بأجر كامل مدتها ثلاثة أيام. وللمرأة العاملة المسلمة التي يتوفى زوجها الحق في إجازة عدة بأجر كامل لمدة أربعة أشهر وعشرة أيام من تاريخ الوفاة، على ألا تمارس أي عمل لدى الغير طوال فترة الإجازة وتنظم شروط منح هذه الإجازة بقرار من الوزير. وتمنح المرأة العاملة غير المسلمة المتوفى عنها زوجها إجازة لمدة واحد وعشرين يوما مدفوعة الراتب.» ببساطة: إذا توفي قريب لك من الدرجة الأولى أو الثانية لك 3 أيام إجازة بأجر كامل. وإذا توفي زوج العاملة المسلمة فلها إجازة عدة 4 أشهر و10 أيام بأجر كامل بشرط ألا تعمل لدى الغير خلالها، أما غير المسلمة فلها 21 يومًا.",
+          qEn:"A relative of mine died — how many days' leave do I get?",
+          aEn:"Article 77 of the Private Sector Labour Law (Law No. 6 of 2010) provides: “An employee, upon the death of a first- or second-degree relative, is entitled to leave with full pay for three days. A Muslim female employee whose husband dies is entitled to iddah leave with full pay for four months and ten days from the date of death, provided she does not work for another employer during the leave; the conditions for granting this leave are regulated by a ministerial decision. A non-Muslim female employee whose husband dies is granted leave of twenty-one days with pay.” In simple terms: If a first- or second-degree relative dies, you get 3 days' fully paid leave. A Muslim working widow gets 4 months and 10 days' paid iddah leave (and must not work elsewhere during it); a non-Muslim working widow gets 21 paid days." },
+        { dept:"labor", q:"إجازة الحج، هل هي حق للعامل؟",
+          a:"نعم. تنص المادة 76 من قانون العمل في القطاع الأهلي (القانون رقم 6 لسنة 2010) على: «للعامل الذي أمضى سنتين متصلتين في خدمة صاحب العمل الحق في إجازة مدفوعة الأجر مدتها واحد وعشرون يوما لأداء فريضة الحج شريطة ألا يكون قد أدى الفريضة قبل ذلك.» ببساطة: إذا كملت سنتين متصلتين عند نفس صاحب العمل وما حجيت من قبل، لك إجازة حج 21 يوم مدفوعة الأجر، مرة واحدة طول خدمتك.",
+          qEn:"Is Hajj leave a right of the employee?",
+          aEn:"Yes. Article 76 of the Private Sector Labour Law (Law No. 6 of 2010) provides: “An employee who has completed two consecutive years in the service of the employer is entitled to paid leave of twenty-one days to perform the Hajj pilgrimage, provided he has not performed the pilgrimage before.” In simple terms: After two continuous years with the same employer, and if you have never performed Hajj, you get 21 days' paid leave for Hajj — once during your service." },
+        { dept:"labor", q:"اشتغلت في إجازة رسمية، شنو حقي؟",
+          a:"تنص المادة 68 من قانون العمل في القطاع الأهلي (القانون رقم 6 لسنة 2010) على أن الإجازات الرسمية المقررة للعامل بأجر كامل هي: يوم رأس السنة الهجرية يوم واحد، يوم الإسراء والمعراج يوم واحد، عيد الفطر السعيد ثلاثة أيام، وقفة عيد الأضحى المبارك يوم واحد، عيد الأضحى المبارك ثلاثة أيام، المولد النبوي الشريف يوم واحد، اليوم الوطني 25 فبراير يوم واحد، يوم التحرير 26 فبراير يوم واحد، ويوم رأس السنة الميلادية يوم واحد. وإذا استدعت ظروف العمل تشغيل العامل في أحد هذه الأيام قرر له أجر مضاعف عنه مع تعويضه بيوم بديل. ببساطة: إذا شغّلك صاحب العمل في إجازة رسمية، لك أجر مضاعف عن ذلك اليوم مع يوم بديل.",
+          qEn:"I worked on an official holiday — what am I entitled to?",
+          aEn:"Article 68 of the Private Sector Labour Law (Law No. 6 of 2010) provides that the official holidays prescribed for the employee with full pay are: one day for the Hijri New Year; one day for Isra and Mi'raj; three days for Eid Al-Fitr; one day for the Day of Arafat; three days for Eid Al-Adha; one day for the Prophet's Birthday; one day for National Day (25 February); one day for Liberation Day (26 February); and one day for the Gregorian New Year. If work circumstances require the employee to work on any of these days, he shall be granted double pay for it plus a replacement day off. In simple terms: if you are made to work on an official holiday, you get double pay for that day plus a replacement day off." },
+        { dept:"labor", q:"هل يحق لصاحب العمل أن يمتنع عن دفع مستحقات العامل؟",
+          a:"لا. تنص المادة 19 من المرسوم بقانون رقم 114 لسنة 2024 في شأن إقامة الأجانب على: «يحظر على صاحب العمل أو مستقدم الأجنبي تشغيله في غير غرض استقدامه، أو تمكينه أو تسهيل عمله لدى الغير من دون ترخيص من وزارة الداخلية أو الامتناع دون وجه حق عن سداد مستحقاته. ويحظر على الأجنبي العمل لدى الغير من دون إذن من جهة عمله الحكومية أو من الجهات المختصة. وفي جميع الأحوال، يحظر على الغير إيواء أو استخدام الأجنبي سواء كانت إقامته سارية أو منتهية، كما يحظر عليه إسكانه إذا لم تكن له إقامة صالحة في البلاد.» ببساطة: صاحب العمل ما يقدر يشغّلك بغير الشغل اللي جابك عشانه، ولا يخليك تشتغل عند غيره بدون ترخيص، ولا يمتنع عن دفع مستحقاتك بدون وجه حق. وأنت كعامل ما تشتغل عند غير كفيلك بدون إذن.",
+          qEn:"May an employer withhold a worker's entitlements?",
+          aEn:"No. Article 19 of Decree-Law No. 114 of 2024 on the Residence of Foreigners provides: “It is prohibited for the employer or the recruiter of a foreigner to employ him for a purpose other than that for which he was recruited, or to enable or facilitate his work for others without a licence from the Ministry of Interior, or to refrain without right from paying his entitlements. It is prohibited for the foreigner to work for others without permission from his government employer or from the competent authorities. In all cases, it is prohibited for others to shelter or employ a foreigner, whether his residence is valid or expired, and to house him if he has no valid residence in the country.” In simple terms: Your employer may not make you work in a job other than the one you were recruited for, let you work for someone else without a licence, or withhold your entitlements without right. And as a worker, you may not work for anyone other than your sponsor without permission." },
+        { dept:"family", q:"ما هي إجراءات رفع دعوى طلاق أو حضانة؟",
+          a:"دعاوى الأحوال الشخصية تُرفع أمام محكمة الأسرة، وتبدأ عادة بمحاولة الصلح الأسري قبل نظر النزاع. الحضانة تُقدَّر دائمًا بمصلحة المحضون أولًا، والنفقة تُقدَّر حسب دخل المنفق وحاجة المنفق عليه. الأوراق المطلوبة تختلف حسب نوع الدعوى، فالأفضل تجهيز عقد الزواج وشهادات ميلاد الأبناء وإثبات الدخل من البداية.",
+          qEn:"What are the procedures for filing a divorce or custody case?",
+          aEn:"Personal status cases are filed before the Family Court and usually begin with an attempt at family reconciliation before the dispute is heard. Custody is always decided with the child's best interest first, and alimony is assessed according to the payer's income and the recipient's needs. The required documents vary by case type, so it is best to prepare the marriage contract, the children's birth certificates and proof of income from the start." },
+        { dept:"criminal", q:"ما الفرق بين الجنحة والجناية؟",
+          a:"الفرق الأساسي في جسامة الجريمة والعقوبة المقررة لها: الجنايات أشد وتكون عقوبتها أغلظ وتصل للإعدام أو الحبس المؤبد أو المؤقت، أما الجنح فعقوبتها أخف. التكييف القانوني للواقعة — جناية أم جنحة — يحدد المحكمة المختصة وإجراءات المحاكمة، ويُبنى على نص المادة التي تنطبق على الفعل.",
+          qEn:"What is the difference between a misdemeanour and a felony?",
+          aEn:"The main difference lies in the seriousness of the crime and its prescribed penalty: felonies are more serious and carry heavier penalties, up to death or life or fixed-term imprisonment, while misdemeanours carry lighter penalties. The legal classification of the act — felony or misdemeanour — determines the competent court and the trial procedures, and is based on the article of law that applies to the act." },
+        { dept:"criminal", q:"فتحت جوال أحد بدون إذنه، شنو العقوبة؟",
+          a:"هذه جريمة «الدخول غير المشروع» في المادة 2 من القانون رقم 63 لسنة 2015 في شأن مكافحة جرائم تقنية المعلومات: «يعاقب بالحبس مدة لا تجاوز ستة أشهر وبغرامة لا تقل عن خمسمائة دينار ولا تجاوز ألفي دينار أو بإحدى هاتين العقوبتين، كل من ارتكب دخولا غير مشروع إلى جهاز حاسب آلي أو إلى نظامه أو إلى نظام معالجة إلكترونية للبيانات أو إلى نظام إلكتروني مؤتمت أو إلى شبكة معلوماتية.» وتتشدد العقوبة إذا ترتب على الدخول إلغاء أو حذف أو إتلاف أو إفشاء أو تغيير بيانات (لحد سنتين وغرامة لحد 5000 دينار)، أو كانت البيانات شخصية (لحد ثلاث سنوات وغرامة لحد 10000 دينار)، أو ارتُكبت الجريمة أثناء أو بسبب تأدية الوظيفة (لحد خمس سنوات وغرامة لحد 20000 دينار). والدخول غير المشروع بحسب المادة 1 هو النفاذ المتعمد غير المشروع لأجهزة وأنظمة الحاسب الآلي أو لنظام معلوماتي أو شبكة معلوماتية أو موقع إلكتروني من خلال اختراق وسائل وإجراءات الحماية لها بشكل جزئي أو كلي لأي غرض كان بدون تفويض في ذلك أو بالتجاوز للتفويض الممنوح.",
+          qEn:"I opened someone's phone without permission — what is the punishment?",
+          aEn:"This is the crime of “unlawful access” under Article 2 of Law No. 63 of 2015 on Combating Information Technology Crimes: “Whoever commits unlawful access to a computer, its system, an electronic data-processing system, an automated electronic system or an information network shall be punished with imprisonment for no more than six months and a fine of no less than five hundred dinars and no more than two thousand dinars, or either penalty.” The punishment is heavier if the access results in the cancellation, deletion, damage, disclosure, alteration or republication of data (up to two years and a fine of up to 5,000 dinars), if the data is personal (up to three years and a fine of up to 10,000 dinars), or if the offence is committed during or by reason of performing one's job (up to five years and a fine of up to 20,000 dinars). Under Article 1, unlawful access means deliberate unlawful access to computer devices and systems, an information system, an information network or a website, by breaching their protection means and procedures, in whole or in part, for any purpose, without authorization or in excess of the authorization granted." },
+        { dept:"civil", q:"متى أستحق تعويضًا عن ضرر لحق بي؟",
+          a:"التعويض في القانون المدني يقوم على ثلاثة أركان: خطأ، وضرر، وعلاقة سببية بينهما. إذا توافرت الأركان الثلاثة وثبتت، يحق للمتضرر المطالبة بالتعويض عن الضرر المادي، وفي حالات معينة عن الضرر الأدبي أيضًا. إثبات الضرر بالمستندات والتقارير هو نصف القضية، فاحتفظ بكل ما يوثق ما حدث.",
+          qEn:"When am I entitled to compensation for harm I suffered?",
+          aEn:"Compensation in civil law rests on three elements: fault, damage, and a causal link between them. If all three elements are established, the injured party may claim compensation for material damage and, in certain cases, for moral damage as well. Proving the damage with documents and reports is half the case, so keep everything that documents what happened." },
+        { dept:"rent", q:"هل يحق للمؤجر إخلائي قبل انتهاء عقد الإيجار؟",
+          a:"الأصل أن العقد شريعة المتعاقدين، فلا يجوز الإخلاء قبل نهاية المدة إلا بأسباب حددها قانون الإيجارات، مثل التأخر في سداد الأجرة أو استعمال العين في غير الغرض المتفق عليه أو التأجير من الباطن بدون إذن. وبالمقابل، للمستأجر حقوق عند امتناع المؤجر عن الصيانة الضرورية. راجع بند الإخلاء في عقدك أولًا.",
+          qEn:"Can the landlord evict me before my lease ends?",
+          aEn:"As a rule, the contract is binding on both parties, so eviction before the end of the term is only allowed for reasons set out in the Rent Law — such as late payment of rent, using the property for a purpose other than the one agreed, or subletting without permission. In return, the tenant has rights if the landlord refuses to carry out necessary maintenance. Review the eviction clause in your contract first." },
+        { dept:"rent", q:"أدير شققًا مفروشة للإيجار، شنو المطلوب مني عند نزول أجنبي أو مغادرته؟",
+          a:"تنص المادة 8 من المرسوم بقانون رقم 114 لسنة 2024 في شأن إقامة الأجانب على: «يجب على مديري الفنادق والمساكن المفروشة المعدة للإيجار إبلاغ الجهة المختصة في وزارة الداخلية عن الأجانب الذين ينزلون في منشآتهم أو يغادرونها خلال أربعة وعشرين ساعة من وقت نزولهم أو مغادرتهم، وأن يحتفظوا بالدفاتر والسجلات المتعلقة بإقامتهم فيها.» والعقوبة في المادة 27: «يعاقب بالحبس مدة لا تزيد على ثلاثة أشهر والغرامة التي لا تقل عن 200 دينار ولا تزيد على 400 دينار أو بإحدى هاتين العقوبتين، كل من يخالف أحكام أي من المواد (5)، (7 فقرة 2)، (8) من هذا المرسوم بقانون.» ببساطة: إذا تدير شققًا مفروشة للإيجار، لازم تبلغ الداخلية عن أي أجنبي ينزل عندك أو يغادر خلال 24 ساعة، وتحتفظ بالسجلات، والمخالفة عقوبتها حبس لحد 3 أشهر وغرامة من 200 إلى 400 دينار.",
+          qEn:"I run furnished flats for rent — what must I do when a foreigner checks in or leaves?",
+          aEn:"Article 8 of Decree-Law No. 114 of 2024 on the Residence of Foreigners provides: “Managers of hotels and furnished accommodations intended for rent must notify the competent authority at the Ministry of Interior of foreigners who check in to or leave their establishments within twenty-four hours of their arrival or departure, and must keep the books and records relating to their stay therein.” The penalty under Article 27: “Whoever violates the provisions of any of Articles (5), (7 para. 2) or (8) of this Decree-Law shall be punished with imprisonment for no more than three months and a fine of no less than 200 dinars and no more than 400 dinars, or either penalty.” In simple terms: If you run furnished flats for rent, you must report any foreign guest's arrival or departure to the Ministry of Interior within 24 hours and keep the records. Violating this carries up to 3 months' imprisonment and a fine of 200 to 400 dinars." },
+        { dept:"litig", q:"ما هو الطعن بالتمييز ومتى يُستخدم؟",
+          a:"التمييز هو آخر درجات الطعن، ويُنظر أمام محكمة التمييز، ولا يبحث وقائع الدعوى من جديد، بل يراقب سلامة تطبيق القانون وصحة الإجراءات في الحكم. له مواعيد صارمة تبدأ من تاريخ النطق بالحكم أو إعلانه، وفوات الميعاد يعني سقوط الحق في الطعن، فلا تؤجل مراجعة الحكم الصادر ضدك.",
+          qEn:"What is a cassation appeal and when is it used?",
+          aEn:"Cassation is the final level of appeal, heard before the Court of Cassation. It does not re-examine the facts of the case; it reviews the sound application of the law and the validity of the procedures in the judgment. It has strict deadlines that start from the date the judgment is pronounced or served, and missing the deadline means losing the right to appeal — so do not delay reviewing a judgment issued against you." },
+        { dept:"traffic", q:"ما عقوبة الوقوف في مواقف ذوي الإعاقة؟",
+          a:"الوقوف في المواقف المخصصة لذوي الإعاقة مخالفة مرورية تناولناها في أحد أحدث منشوراتنا على الصفحة، مع بيان العقوبة المقررة ومتى يجوز الصلح فيها. ولأن أرقام الغرامات ونقاط المخالفات تُحدَّث بقرارات، تابع المنشور المخصص لهذا الموضوع على فيسبوك وتيك توك لتصلك المعلومة بنص المادة كما هي.",
+          qEn:"What is the penalty for parking in spaces for people with disabilities?",
+          aEn:"Parking in spaces reserved for people with disabilities is a traffic violation we covered in one of our latest posts, including the prescribed penalty and when reconciliation is allowed. Because fine amounts and violation points are updated by official decisions, follow the dedicated post on Facebook and TikTok to get the information with the exact text of the article." },
+        { dept:"traffic", q:"سيارتي معطلة بالشارع، كم المدة المسموحة؟",
+          a:"تنص المادة 12 من لائحة إدارة النفايات البلدية والنظافة العامة (القرار الوزاري 354 لسنة 2023) على: «يحظر على أصحاب المركبات المهملة والمعطوبة والقوارب البحرية والبيوت والشاليهات الجاهزة والمتنقلة وما شابهها تركها في الشوارع وعلى الأرصفة وفي الساحات والميادين العامة المفتوحة.» ببساطة: ما يصير تترك سيارتك المعطلة بالشارع؛ البلدية تلصق عليها ملصق وتمهلك 48 ساعة قبل سحبها — وهذه المهلة من شرح المنشور نفسه.",
+          qEn:"My car broke down in the street — how long may I leave it?",
+          aEn:"Article 12 of the Municipal Waste Management and Public Cleanliness Regulation (Ministerial Decision No. 354 of 2023) provides: “Owners of neglected and broken-down vehicles, boats, ready-made and mobile houses, chalets and the like are prohibited from leaving them in streets, on pavements, or in open public squares and plazas.” In simple terms: You may not leave a broken-down car in the street; the municipality puts a notice on it and gives 48 hours before towing it away (the 48-hour period is as explained in the post)." },
+        { dept:"consumer", q:"اشتريت سلعة وطلعت معيبة، شنو حقوقي؟",
+          a:"قانون حماية المستهلك أعطاك حق الاستبدال أو الاسترجاع أو الإصلاح إذا ظهر عيب في السلعة خلال فترة الضمان، وألزم المورّد بضمان جودة المنتج ومطابقته للمواصفات. احتفظ بالفاتورة دائمًا، وقدّم شكواك أولًا للمحل، وإذا لم تُحل، فإدارة حماية المستهلك هي الجهة المختصة باستقبال الشكاوى.",
+          qEn:"I bought a product and it turned out defective — what are my rights?",
+          aEn:"The Consumer Protection Law gives you the right to exchange, return or repair the product if a defect appears during the warranty period, and obliges the supplier to guarantee the product's quality and conformity with specifications. Always keep the invoice, file your complaint with the shop first, and if it is not resolved, the Consumer Protection Department is the authority that receives complaints." },
+        { dept:"consumer", q:"شفت تخفيضات وشكيت أن السعر قبل التخفيض مو حقيقي، شنو حقي؟",
+          a:"تنص المادة 13 من القانون رقم 39 لسنة 2014 بشأن حماية المستهلك على: «على المزود عند عرض السلع وضع السعر على كل سلعة بشكل واضح ومباشر، ويقع هذا الالتزام على مقدم الخدمة ببيان مقابل الخدمة التي يقدمها للمستهلك. ولا يجوز بأي حال من الأحوال إجراء أية تخفيضات مؤقتة أو عروض خاصة على أسعار السلع المعروضة للجمهور إلا بترخيص من وزارة التجارة والصناعة. ويحظر بث أي إعلانات تجارية عن هذه التخفيضات أو العروض الخاصة بغير الترخيص المشار إليه في الفقرة السابقة وبصورة مضللة للمستهلك أو على وجه ينافي الحقيقة، وتوضح اللائحة التنفيذية الإجراءات المنظمة لفترة العروض المجانية والتخفيضات.» ببساطة: التاجر لازم يحط السعر واضحًا على كل سلعة، وما يسوي تخفيضات أو عروضًا خاصة إلا بترخيص من وزارة التجارة والصناعة، وما يعلن عنها بصورة مضللة أو مخالفة للحقيقة. وإذا شكيت أن السعر قبل التخفيض مو حقيقي، تقدر تبلغ إدارة حماية المستهلك.",
+          qEn:"I saw discounts and suspect the pre-discount price is not real — what are my rights?",
+          aEn:"Article 13 of Law No. 39 of 2014 on Consumer Protection provides: “The supplier, when displaying goods, must place the price on each item clearly and directly, and a service provider bears the same duty to state the price of the service he provides to the consumer. Under no circumstances may any temporary discounts or special offers be made on the prices of goods displayed to the public except with a licence from the Ministry of Commerce and Industry. It is prohibited to broadcast any commercial advertisements about such discounts or special offers without the licence referred to in the preceding paragraph, in a manner misleading to the consumer or contrary to the truth; the Executive Regulation sets out the procedures governing free-offer and discount periods.” In simple terms: A trader must display the price clearly on every item and may not run discounts or special offers without a licence from the Ministry of Commerce and Industry, nor advertise them in a misleading way. If you suspect the pre-discount price is not real, you can report it to the Consumer Protection Department." },
+        { dept:"donations", q:"هل يجوز جمع التبرعات بدون ترخيص؟",
+          a:"جمع التبرعات في الكويت منظم بقانون، ولا يجوز جمع المال من الجمهور لأغراض خيرية إلا بترخيص من الجهة المختصة ووفق الضوابط المقررة، سواء كان الجمع نقدًا أو عبر روابط إلكترونية. الجمع بدون ترخيص يعرّض القائمين عليه للمساءلة، فإذا أردت إطلاق حملة خيرية ابدأ من الترخيص أولًا.",
+          qEn:"Is it allowed to collect donations without a licence?",
+          aEn:"Collecting donations in Kuwait is regulated by law: raising money from the public for charitable purposes is only allowed with a licence from the competent authority and in accordance with the prescribed rules, whether the collection is in cash or through electronic links. Unlicensed collection exposes those behind it to liability, so if you want to launch a charitable campaign, start with the licence." },
+        { dept:"donations", q:"ما نص المادة 21 من قانون تنظيم العمل الخيري؟",
+          a:"تنص المادة 21 من المرسوم بقانون رقم 87 لسنة 2026 بإصدار قانون تنظيم العمل الخيري والإنساني على: «يحظر على الأشخاص إقامة حملات جمع التبرعات إلا بعد الحصول على ترخيص، ويستثنى من ذلك الأشخاص الاعتبارية الحكومية، مع موافقة وزارة الخارجية في حال كانت تلك الحملات لتمويل أنشطة العمل الخيري والإنساني خارج الدولة.» ببساطة: ما يصير تجمع تبرعات — حتى لو النية طيبة وحتى لو عن طريق السوشيال ميديا — إلا بعد ما تأخذ ترخيصًا من المركز الوطني للعمل الخيري والإنساني. الجهات الحكومية مستثناة، وحملات الخارج تحتاج موافقة وزارة الخارجية.",
+          qEn:"What does Article 21 of the Charitable Work Regulation Law say?",
+          aEn:"Article 21 of Decree-Law No. 87 of 2026 issuing the Law Regulating Charitable and Humanitarian Work provides: “Persons are prohibited from running donation-collection campaigns except after obtaining a licence, with the exception of government legal persons, and with the approval of the Ministry of Foreign Affairs where such campaigns fund charitable and humanitarian activities outside the country.” In simple terms: You may not collect donations — even with good intentions, even via social media — without first obtaining a licence from the National Center for Charitable and Humanitarian Work. Government entities are exempt, and campaigns abroad need Foreign Ministry approval." },
+        { dept:"cheques", q:"استلمت شيكًا بدون رصيد، شنو أسوي؟",
+          a:"أول خطوة: احصل على إفادة من البنك بعدم وجود رصيد أو عدم كفايته، لأنها مستند أساسي. بعدها أمامك طريق جزائي بتقديم شكوى شيك بدون رصيد خلال المدة القانونية، وطريق مدني بالمطالبة بقيمة الشيك. المدد هنا قصيرة وحاسمة، فلا تنتظر ولا تكتفِ بالوعود الشفوية من مصدر الشيك.",
+          qEn:"I received a cheque with insufficient funds — what should I do?",
+          aEn:"First step: obtain a statement from the bank confirming that there are no funds, or insufficient funds, as it is an essential document. Then you have a criminal route — filing a bounced-cheque complaint within the legal period — and a civil route claiming the value of the cheque. The deadlines here are short and decisive, so do not wait and do not settle for verbal promises from the cheque's issuer." },
+        { dept:"contracts", q:"شنو يعني الشرط الجزائي في العقد؟",
+          a:"الشرط الجزائي هو اتفاق مسبق بين الطرفين على مبلغ تعويض محدد يُدفع إذا أخلّ أحدهما بالتزامه أو تأخر في تنفيذه، بدل إثبات الضرر الفعلي لاحقًا. وللمحكمة سلطة في تعديله إذا كان مبالغًا فيه أو إذا نُفذ الالتزام جزئيًا. عشان جذي صياغة هذا البند بدقة عند توقيع العقد تحميك عند النزاع.",
+          qEn:"What does a penalty clause in a contract mean?",
+          aEn:"A penalty clause is a prior agreement between the parties on a fixed amount of compensation to be paid if one of them breaches their obligation or delays its performance, instead of proving the actual damage later. The court has the power to adjust it if it is excessive or if the obligation was partially performed. That is why drafting this clause precisely when signing the contract protects you when a dispute arises." },
+        { dept:"debts", q:"لي مبلغ عند شخص ويماطل، شلون أحصّله؟",
+          a:"ابدأ بمطالبة موثقة كتابيًا تحفظ حقك وتثبت المماطلة، وإذا لم يستجب فالطريق القانوني يبدأ غالبًا بأمر أداء إذا كان الدين ثابتًا بالكتابة وحال الأداء، ثم التنفيذ والحجز على أموال المدين عند الامتناع، وقد تُطلب إجراءات مثل منع السفر في حالاتها. قوة مستنداتك — عقد، تحويلات، مراسلات — هي ما يختصر عليك الطريق.",
+          qEn:"Someone owes me money and keeps stalling — how do I collect it?",
+          aEn:"Start with a documented written demand that preserves your right and proves the stalling. If there is no response, the legal route usually begins with a payment order if the debt is proven in writing and is due, then enforcement and seizure of the debtor's assets upon refusal; measures such as a travel ban may also be requested in the cases where they apply. The strength of your documents — contract, transfers, correspondence — is what shortens the road." }
+      ];
+
+      var lang = "ar";
+      try { var __savedLang = window.localStorage.getItem("qbk-lang"); if (__savedLang === "en" || __savedLang === "ar") lang = __savedLang; } catch (e) {}
+      function deptName(id){
+        for (var i = 0; i < DEPARTMENTS.length; i++) if (DEPARTMENTS[i].id === id) return lang === "en" ? DEPARTMENTS[i].nameEn : DEPARTMENTS[i].name;
+        return "";
+      }
+      function deptDisplayName(d){ return lang === "en" ? d.nameEn : d.name; }
+
+      /* ============ بناء بطاقات الأقسام ============ */
+      var deptGrid = document.getElementById("deptGrid");
+      function renderDepts(){
+        if (!deptGrid) return;
+        deptGrid.innerHTML = "";
+        DEPARTMENTS.forEach(function(d){
+          var name = deptDisplayName(d);
+          var desc = lang === "en" ? d.descEn : d.desc;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "dept";
+          b.setAttribute("data-search", d.name + " " + d.desc + " " + d.keys + " " + d.nameEn + " " + d.descEn + " " + d.keysEn);
+          b.setAttribute("data-dept", d.id);
+          b.setAttribute("aria-label", name + (lang === "en" ? " — show the FAQs for this section" : " — عرض الأسئلة الشائعة لهذا القسم"));
+          b.innerHTML =
+            '<span class="ic">' + icon(d.icon) + '</span>' +
+            "<h3>" + name + "</h3>" +
+            "<p>" + desc + "</p>" +
+            '<span class="go">' + (lang === "en" ? "View questions " : "عرض الأسئلة ") + icon("arrow") + "</span>";
+          b.addEventListener("click", function(){
+            window.location.href = "faq.html?q=" + encodeURIComponent(name);
+          });
+          deptGrid.appendChild(b);
+        });
+      }
+      renderDepts();
+
+      /* قائمة الأقسام في التذييل */
+      var footDepts = document.getElementById("footDepts");
+      function renderFootDepts(){
+        if (!footDepts) return;
+        footDepts.innerHTML = "";
+        DEPARTMENTS.slice(0, 6).forEach(function(d){
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = "departments.html";
+          a.textContent = deptDisplayName(d);
+          li.appendChild(a);
+          footDepts.appendChild(li);
+        });
+      }
+      renderFootDepts();
+
+      /* خيارات نموذج الاستشارة */
+      var deptSelect = document.getElementById("fDept");
+      function renderDeptOptions(){
+        if (!deptSelect) return;
+        var current = deptSelect.value;
+        while (deptSelect.options.length > 1) deptSelect.remove(1);
+        DEPARTMENTS.forEach(function(d){
+          var o = document.createElement("option");
+          o.value = d.name;
+          o.textContent = deptDisplayName(d);
+          deptSelect.appendChild(o);
+        });
+        var otherOpt = document.createElement("option");
+        otherOpt.value = "موضوع آخر";
+        otherOpt.textContent = lang === "en" ? "Another topic / not sure" : "موضوع آخر / غير متأكد";
+        deptSelect.appendChild(otherOpt);
+        deptSelect.value = current;
+      }
+      renderDeptOptions();
+
+      /* ============ بناء الأسئلة الشائعة ============ */
+      var faqList = document.getElementById("faqList");
+      function renderFaqs(){
+        if (!faqList) return;
+        faqList.innerHTML = "";
+        FAQS.forEach(function(f){
+          var q = lang === "en" ? f.qEn : f.q;
+          var a = lang === "en" ? f.aEn : f.a;
+          var det = document.createElement("details");
+          det.className = "faq";
+          det.setAttribute("data-search", f.q + " " + f.a + " " + f.qEn + " " + f.aEn + " " + deptName(f.dept));
+          det.innerHTML =
+            "<summary>" +
+              '<span class="q-ic">' + icon("qmark") + "</span>" +
+              "<span>" + q + "</span>" +
+              icon("chev", "chev") +
+            "</summary>" +
+            '<div class="a-body"><p>' + a + '</p><span class="cat">' + deptName(f.dept) + "</span></div>";
+          faqList.appendChild(det);
+        });
+      }
+      renderFaqs();
+
+      /* ============ المكتبة القانونية ============ */
+      var LIB_CATS = {
+        laws:       { ar: "قوانين وتشريعات", en: "Laws & Legislation" },
+        amendments: { ar: "تعديلات", en: "Amendments" },
+        judgments:  { ar: "أحكام صدرت لنا", en: "Our Judgments" }
+      };
+      var LIB_STR = {
+        free:    { ar: "مجاني", en: "Free" },
+        paid:    { ar: "مدفوع", en: "Paid" },
+        soon:    { ar: "قيد الإضافة", en: "Coming soon" },
+        soonBtn: { ar: "الملف قيد الإضافة", en: "File being added" },
+        view:    { ar: "اطّلع على الملف (PDF)", en: "View the file (PDF)" },
+        request: { ar: "اطلب الملف", en: "Request the file" },
+        download:{ ar: "تنزيل الملف", en: "Download file" },
+        downloadShort:{ ar: "تنزيل PDF", en: "Download PDF" },
+        close:   { ar: "إغلاق", en: "Close" },
+        loading: { ar: "جارٍ تحميل الملف…", en: "Loading the file…" },
+        openNew: { ar: "فتح الملف كاملًا", en: "Open the full file" },
+        zoomIn:  { ar: "تكبير", en: "Zoom in" },
+        zoomOut: { ar: "تصغير", en: "Zoom out" },
+        pages:   { ar: "صفحة", en: "pages" },
+        pageOf:  { ar: "الصفحة {cur} من {total}", en: "Page {cur} of {total}" },
+        preparing:{ ar: "جارٍ تجهيز الملف الكامل للتنزيل…", en: "Preparing the complete file for download…" },
+        scrollHint:{ ar: "مرّر للأسفل لتصفّح كل صفحات الملف ({total} صفحة).", en: "Scroll down to browse all {total} pages of the file." },
+        loadError:{ ar: "تعذّر عرض الملف داخل الصفحة. استخدم زر «تنزيل الملف» أو «فتح الملف كاملًا» للاطلاع على الملف كاملًا بكل صفحاته.", en: "The file could not be displayed in-page. Use “Download file” or “Open the full file” to see the complete file with all its pages." }
+      };
+      function L(o){ return lang === "en" ? o.en : o.ar; }
+
+      /* لإضافة ملف جديد إلى المكتبة: انسخ أي عنصر وعدّل بياناته، وضع ملف الـ PDF داخل assets/library واكتب مساره في حقل pdf */
+      var LIBRARY = [
+        { cat:"laws", access:"free", pdf:"assets/library/labour-articles-61-68-76-77.pdf",
+          title:"قانون العمل في القطاع الأهلي — مواد مختارة (61، 68، 76، 77)",
+          titleEn:"Private Sector Labour Law — Selected Articles (61, 68, 76, 77)",
+          ref:"القانون رقم 6 لسنة 2010", refEn:"Law No. 6 of 2010",
+          desc:"نصوص المواد المنشورة في الموقع: دفع الأجور أثناء الإغلاق (61)، الإجازات الرسمية والعمل فيها (68)، إجازة الحج (76)، وإجازة الوفاة والعدة (77).",
+          descEn:"The articles published on this site: payment of wages during closure (61), official holidays and working on them (68), Hajj leave (76), and bereavement and iddah leave (77).",
+          meta:"ملف PDF — صفحة واحدة", metaEn:"PDF file — 1 page" },
+        { cat:"laws", access:"free", pdf:"assets/library/residence-articles-8-19-27.pdf",
+          title:"قانون إقامة الأجانب — مواد مختارة (8، 19، 27)",
+          titleEn:"Foreigners' Residence Law — Selected Articles (8, 19, 27)",
+          ref:"المرسوم بقانون رقم 114 لسنة 2024", refEn:"Decree-Law No. 114 of 2024",
+          desc:"الإبلاغ عن نزلاء الفنادق والمساكن المفروشة خلال 24 ساعة (8)، حظر التشغيل في غير غرض الاستقدام ومنع المستحقات (19)، وعقوبة مخالفة الإبلاغ (27).",
+          descEn:"Reporting hotel and furnished-flat guests within 24 hours (8), the ban on employing a foreigner outside the purpose of recruitment or withholding entitlements (19), and the penalty for breaching the reporting duty (27).",
+          meta:"ملف PDF — صفحة واحدة", metaEn:"PDF file — 1 page" },
+        { cat:"laws", access:"free", pdf:"assets/library/cybercrime-articles-1-2.pdf",
+          title:"قانون مكافحة جرائم تقنية المعلومات — الدخول غير المشروع (المادتان 1 و2)",
+          titleEn:"Cybercrime Law — Unlawful Access (Articles 1 and 2)",
+          ref:"القانون رقم 63 لسنة 2015", refEn:"Law No. 63 of 2015",
+          desc:"تعريف الدخول غير المشروع في المادة 1، وعقوبته وتشديدها في المادة 2 — من فتح جوال غيرك بدون إذن إلى إتلاف البيانات أو استغلال الوظيفة.",
+          descEn:"The definition of unlawful access in Article 1, and its penalty and aggravated penalties in Article 2 — from opening someone's phone without permission to destroying data or abusing one's job.",
+          meta:"ملف PDF — صفحة واحدة", metaEn:"PDF file — 1 page" },
+        { cat:"laws", access:"free", pdf:"assets/library/consumer-protection-article-13.pdf",
+          title:"قانون حماية المستهلك — الأسعار والتخفيضات (المادة 13)",
+          titleEn:"Consumer Protection Law — Prices and Discounts (Article 13)",
+          ref:"القانون رقم 39 لسنة 2014", refEn:"Law No. 39 of 2014",
+          desc:"إلزام المزود بوضع السعر واضحًا على كل سلعة، وحظر التخفيضات والعروض الخاصة بدون ترخيص من وزارة التجارة والصناعة أو الإعلان عنها بصورة مضللة.",
+          descEn:"The supplier's duty to display the price clearly on every item, and the ban on discounts and special offers without a licence from the Ministry of Commerce and Industry or on advertising them misleadingly.",
+          meta:"ملف PDF — صفحة واحدة", metaEn:"PDF file — 1 page" },
+        { cat:"laws", access:"free", pdf:"assets/library/consumer-protection-39-2014.pdf",
+          title:"قانون حماية المستهلك رقم 39 لسنة 2014 — النص الكامل",
+          titleEn:"Consumer Protection Law No. 39 of 2014 — Full Text",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون حماية المستهلك: حقوق المستهلك، والتزامات المزود، والأسعار والتخفيضات والعروض، واللجنة الوطنية لحماية المستهلك، والعقوبات على المخالفات.",
+          descEn:"The full text of the Consumer Protection Law: consumer rights, supplier obligations, prices, discounts and offers, the National Committee for Consumer Protection, and penalties for violations.",
+          meta:"ملف PDF كامل — 9 صفحات", metaEn:"Complete PDF file — 9 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/charity-article-21.pdf",
+          title:"قانون تنظيم العمل الخيري والإنساني — ترخيص جمع التبرعات (المادة 21)",
+          titleEn:"Charitable and Humanitarian Work Law — Donation Collection Licence (Article 21)",
+          ref:"المرسوم بقانون رقم 87 لسنة 2026", refEn:"Decree-Law No. 87 of 2026",
+          desc:"حظر إقامة حملات جمع التبرعات قبل الحصول على ترخيص، واستثناء الجهات الحكومية، واشتراط موافقة وزارة الخارجية لحملات الخارج.",
+          descEn:"The ban on running donation-collection campaigns before obtaining a licence, the exemption for government entities, and the Foreign Ministry approval required for campaigns abroad.",
+          meta:"ملف PDF — صفحة واحدة", metaEn:"PDF file — 1 page" },
+        { cat:"laws", access:"free", pdf:"assets/library/waste-regulation-article-12.pdf",
+          title:"لائحة إدارة النفايات البلدية والنظافة العامة — المركبات المهملة (المادة 12)",
+          titleEn:"Municipal Waste Management and Public Cleanliness Regulation — Neglected Vehicles (Article 12)",
+          ref:"القرار الوزاري رقم 354 لسنة 2023", refEn:"Ministerial Decision No. 354 of 2023",
+          desc:"حظر ترك المركبات المهملة والمعطوبة والقوارب البحرية والبيوت والشاليهات الجاهزة والمتنقلة في الشوارع وعلى الأرصفة وفي الساحات والميادين العامة المفتوحة.",
+          descEn:"The ban on leaving neglected or broken-down vehicles, boats, and ready-made or mobile houses and chalets in streets, on pavements, or in open public squares and plazas.",
+          meta:"ملف PDF — صفحة واحدة", metaEn:"PDF file — 1 page" },
+        { cat:"laws", access:"free", pdf:"assets/library/constitution-1962.pdf",
+          title:"دستور دولة الكويت",
+          titleEn:"Constitution of the State of Kuwait",
+          ref:"الدستور الصادر سنة 1962", refEn:"Issued in 1962",
+          desc:"النص الكامل لدستور دولة الكويت: نظام الحكم، والحقوق والواجبات العامة، والسلطات التشريعية والتنفيذية والقضائية، وأحكام تعديل الدستور.",
+          descEn:"The full text of the Constitution of the State of Kuwait: the system of government, public rights and duties, the legislative, executive and judicial powers, and the rules for amending the Constitution.",
+          meta:"ملف PDF كامل — 365 صفحة", metaEn:"Complete PDF file — 365 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/family-court-12-2015.pdf",
+          title:"قانون محكمة الأسرة رقم 12 لسنة 2015",
+          titleEn:"Family Court Law No. 12 of 2015",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون إنشاء محكمة الأسرة: تشكيل المحكمة ودوائرها، واختصاصها بنظر منازعات الأحوال الشخصية، وإجراءات التقاضي أمامها.",
+          descEn:"The full text of the law establishing the Family Court: the court's formation and circuits, its jurisdiction over personal status disputes, and the litigation procedures before it.",
+          meta:"ملف PDF كامل — 7 صفحات", metaEn:"Complete PDF file — 7 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/civil-code-67-1980.pdf",
+          title:"القانون المدني رقم 67 لسنة 1980",
+          titleEn:"Civil Code No. 67 of 1980",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل للقانون المدني: مصادر الالتزام وأحكامه، والعقود، والمسؤولية، والحقوق العينية — وهو أساس المعاملات المدنية في الكويت.",
+          descEn:"The full text of the Civil Code: the sources and rules of obligations, contracts, liability, and rights in rem — the foundation of civil transactions in Kuwait.",
+          meta:"ملف PDF كامل — 1014 صفحة", metaEn:"Complete PDF file — 1,014 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/capital-markets-7-2010.pdf",
+          title:"قانون إنشاء هيئة أسواق المال وتنظيم نشاط الأوراق المالية رقم 7 لسنة 2010",
+          titleEn:"Capital Markets Authority and Securities Activity Law No. 7 of 2010",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون إنشاء هيئة أسواق المال وتنظيم نشاط الأوراق المالية: صلاحيات الهيئة، والترخيص، والإفصاح، والرقابة، والعقوبات.",
+          descEn:"The full text of the law establishing the Capital Markets Authority and regulating securities activity: the Authority's powers, licensing, disclosure, supervision, and penalties.",
+          meta:"ملف PDF كامل — 42 صفحة", metaEn:"Complete PDF file — 42 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/electronic-transactions-20-2014.pdf",
+          title:"قانون المعاملات الإلكترونية رقم 20 لسنة 2014",
+          titleEn:"Electronic Transactions Law No. 20 of 2014",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون المعاملات الإلكترونية: حجية المستندات والسجلات الإلكترونية، والتوقيع الإلكتروني، والمعاملات الحكومية الإلكترونية.",
+          descEn:"The full text of the Electronic Transactions Law: the evidential value of electronic documents and records, electronic signatures, and electronic government transactions.",
+          meta:"ملف PDF كامل — 19 صفحة", metaEn:"Complete PDF file — 19 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/anti-money-laundering-106-2013.pdf",
+          title:"قانون مكافحة غسل الأموال رقم 106 لسنة 2013",
+          titleEn:"Anti-Money Laundering Law No. 106 of 2013",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون مكافحة غسل الأموال وتمويل الإرهاب: التزامات المؤسسات المالية والأعمال والمهن غير المالية، ووحدة التحريات المالية، والعقوبات.",
+          descEn:"The full text of the Anti-Money Laundering and Combating the Financing of Terrorism Law: the obligations of financial institutions and designated non-financial businesses, the Financial Intelligence Unit, and the penalties.",
+          meta:"ملف PDF كامل — 12 صفحة", metaEn:"Complete PDF file — 12 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/human-trafficking-91-2013.pdf",
+          title:"قانون مكافحة الاتجار بالأشخاص رقم 91 لسنة 2013",
+          titleEn:"Anti-Human Trafficking Law No. 91 of 2013",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون مكافحة الاتجار بالأشخاص وتهريب المهاجرين: تجريم الاتجار والتهريب، وحماية الضحايا، والعقوبات المقررة.",
+          descEn:"The full text of the law combating trafficking in persons and the smuggling of migrants: criminalising trafficking and smuggling, protecting victims, and the prescribed penalties.",
+          meta:"ملف PDF كامل — 10 صفحات", metaEn:"Complete PDF file — 10 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/domestic-workers-68-2015.pdf",
+          title:"قانون العمالة المنزلية رقم 68 لسنة 2015",
+          titleEn:"Domestic Workers Law No. 68 of 2015",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون العمالة المنزلية: حقوق العامل المنزلي، والتزامات صاحب العمل ومكاتب الاستقدام، وساعات العمل والراحة والإجازات.",
+          descEn:"The full text of the Domestic Workers Law: the domestic worker's rights, the obligations of employers and recruitment offices, working hours, rest and leave.",
+          meta:"ملف PDF كامل — 8 صفحات", metaEn:"Complete PDF file — 8 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/residence-114-2024.pdf",
+          title:"قانون إقامة الأجانب رقم 114 لسنة 2024",
+          titleEn:"Foreigners' Residence Law No. 114 of 2024",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون إقامة الأجانب الجديد الصادر بالمرسوم بقانون رقم 114 لسنة 2024: سمات الدخول والإقامة، والتزامات المستقدِم، وحالات الإبعاد، والعقوبات.",
+          descEn:"The full text of the new Foreigners' Residence Law issued by Decree-Law No. 114 of 2024: entry visas and residence, the sponsor's obligations, deportation cases, and penalties.",
+          meta:"ملف PDF كامل — 8 صفحات", metaEn:"Complete PDF file — 8 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/personal-status-51-1984.pdf",
+          title:"قانون الأحوال الشخصية رقم 51 لسنة 1984",
+          titleEn:"Personal Status Law No. 51 of 1984",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون الأحوال الشخصية: الزواج وآثاره، والفرقة بين الزوجين، والحضانة، والنفقات، والوصية، والميراث.",
+          descEn:"The full text of the Personal Status Law: marriage and its effects, separation between spouses, custody, maintenance, wills, and inheritance.",
+          meta:"ملف PDF كامل — 307 صفحات", metaEn:"Complete PDF file — 307 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/child-rights-21-2015.pdf",
+          title:"قانون حقوق الطفل رقم 21 لسنة 2015",
+          titleEn:"Child Rights Law No. 21 of 2015",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون حقوق الطفل: حقوق الطفل في الرعاية والتعليم والصحة، وحمايته من الإهمال والإساءة والاستغلال، والعقوبات.",
+          descEn:"The full text of the Child Rights Law: the child's rights to care, education and health, protection from neglect, abuse and exploitation, and the penalties.",
+          meta:"ملف PDF كامل — 21 صفحة", metaEn:"Complete PDF file — 21 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/environment-42-2014.pdf",
+          title:"قانون حماية البيئة رقم 42 لسنة 2014",
+          titleEn:"Environment Protection Law No. 42 of 2014",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون حماية البيئة: حماية الهواء والماء والبيئة البرية والبحرية، وإدارة المخلفات، والجزاءات المقررة على المخالفات البيئية.",
+          descEn:"The full text of the Environment Protection Law: protecting air, water and the terrestrial and marine environment, waste management, and the sanctions for environmental violations.",
+          meta:"ملف PDF كامل — 24 صفحة", metaEn:"Complete PDF file — 24 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/notarization-10-2020.pdf",
+          title:"قانون التوثيق رقم 10 لسنة 2020",
+          titleEn:"Notarization Law No. 10 of 2020",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون التوثيق: توثيق المحررات والعقود، واختصاصات الموثقين، وحجية المحررات الموثقة.",
+          descEn:"The full text of the Notarization Law: notarising instruments and contracts, the notaries' competencies, and the evidential value of notarised instruments.",
+          meta:"ملف PDF كامل — 15 صفحة", metaEn:"Complete PDF file — 15 pages" },
+        { cat:"amendments", access:"free", pdf:"assets/library/labour-articles-61-68-76-77.pdf",
+          title:"من تعديلات قانون العمل: المادة 61 المستحدثة — دفع الأجور أثناء الإغلاق",
+          titleEn:"From the Labour Law Amendments: the Newly Introduced Article 61 — Wages During Closure",
+          ref:"القانون رقم 6 لسنة 2010 — مادة مستحدثة", refEn:"Law No. 6 of 2010 — newly introduced article",
+          desc:"المادة 61 استُحدثت في قانون العمل الحالي رقم 6 لسنة 2010 ولم يكن لها وجود في قانون العمل القديم: أجر العامل محفوظ أثناء إغلاق المنشأة أو تعطيلها لسبب لا دخل له فيه. النص الكامل داخل ملف مواد قانون العمل.",
+          descEn:"Article 61 was newly introduced by the current Labour Law No. 6 of 2010 and did not exist in the previous labour law: the worker's wages are protected while the establishment is closed or suspended for a reason beyond their control. The full text is inside the Labour Law articles file.",
+          meta:"ضمن ملف PDF: مواد مختارة من قانون العمل — صفحة واحدة", metaEn:"Inside the PDF file: Selected Articles of the Labour Law — 1 page" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-penal-65-2025.pdf",
+          title:"مرسوم بقانون رقم 65 لسنة 2025 بتعديل قانون الجزاء",
+          titleEn:"Decree-Law No. 65 of 2025 Amending the Penal Code",
+          ref:"يعدّل قانون الجزاء رقم 16 لسنة 1960", refEn:"Amending Penal Code No. 16 of 1960",
+          desc:"النص الكامل للمرسوم بقانون الصادر سنة 2025 بتعديل أحكام من قانون الجزاء رقم 16 لسنة 1960.",
+          descEn:"The full text of the Decree-Law issued in 2025 amending provisions of the Penal Code No. 16 of 1960.",
+          meta:"ملف PDF كامل — 3 صفحات", metaEn:"Complete PDF file — 3 pages" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-procedures-59-2025.pdf",
+          title:"قانون رقم 59 لسنة 2025 بتعديل المرافعات",
+          titleEn:"Law No. 59 of 2025 Amending the Civil and Commercial Procedures Law",
+          ref:"يعدّل قانون المرافعات المدنية والتجارية رقم 38 لسنة 1980", refEn:"Amending the Civil and Commercial Procedures Law No. 38 of 1980",
+          desc:"النص الكامل للقانون الصادر سنة 2025 بتعديل أحكام من قانون المرافعات المدنية والتجارية رقم 38 لسنة 1980.",
+          descEn:"The full text of the law issued in 2025 amending provisions of the Civil and Commercial Procedures Law No. 38 of 1980.",
+          meta:"ملف PDF كامل — 4 صفحات", metaEn:"Complete PDF file — 4 pages" },
+        { cat:"amendments", access:"free", pdf:"assets/library/decree-9-2025-penal-153.pdf",
+          title:"مرسوم بقانون رقم 9 لسنة 2025 بشأن إلغاء المادة 153 من قانون الجزاء",
+          titleEn:"Decree-Law No. 9 of 2025 Repealing Article 153 of the Penal Code",
+          ref:"يلغي المادة 153 من قانون الجزاء رقم 16 لسنة 1960", refEn:"Repealing Article 153 of Penal Code No. 16 of 1960",
+          desc:"النص الكامل للمرسوم بقانون القاضي بإلغاء المادة 153 من قانون الجزاء رقم 16 لسنة 1960.",
+          descEn:"The full text of the Decree-Law repealing Article 153 of the Penal Code No. 16 of 1960.",
+          meta:"ملف PDF كامل — صفحة واحدة", metaEn:"Complete PDF file — 1 page" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-bankruptcy-58-2025.pdf",
+          title:"قانون رقم 58 لسنة 2025 بتعديل المادة 5 من قانون الإفلاس",
+          titleEn:"Law No. 58 of 2025 Amending Article 5 of the Bankruptcy Law",
+          ref:"يعدّل المادة 5 من قانون الإفلاس رقم 71 لسنة 2020", refEn:"Amending Article 5 of Bankruptcy Law No. 71 of 2020",
+          desc:"النص الكامل للقانون القاضي بتعديل المادة 5 من قانون الإفلاس رقم 71 لسنة 2020.",
+          descEn:"The full text of the law amending Article 5 of the Bankruptcy Law No. 71 of 2020.",
+          meta:"ملف PDF كامل — صفحة واحدة", metaEn:"Complete PDF file — 1 page" },
+        { cat:"amendments", access:"free", pdf:"assets/library/amend-personal-status-10-2025.pdf",
+          title:"قانون رقم 10 لسنة 2025 بتعديل المادة 26 من الأحوال الشخصية",
+          titleEn:"Law No. 10 of 2025 Amending Article 26 of the Personal Status Law",
+          ref:"يعدّل المادة 26 من قانون الأحوال الشخصية رقم 51 لسنة 1984", refEn:"Amending Article 26 of Personal Status Law No. 51 of 1984",
+          desc:"النص الكامل للقانون القاضي بتعديل المادة 26 من قانون الأحوال الشخصية رقم 51 لسنة 1984.",
+          descEn:"The full text of the law amending Article 26 of the Personal Status Law No. 51 of 1984.",
+          meta:"ملف PDF كامل — صفحة واحدة", metaEn:"Complete PDF file — 1 page" },
+        { cat:"amendments", access:"free", pdf:"assets/library/small-claims-72-2025.pdf",
+          title:"مرسوم بقانون رقم 72 لسنة 2025 بشأن الدعاوى قليلة القيمة",
+          titleEn:"Decree-Law No. 72 of 2025 on Small-Value Claims",
+          ref:"مرسوم بقانون — الدعاوى قليلة القيمة", refEn:"Decree-Law — small-value claims",
+          desc:"النص الكامل للمرسوم بقانون بشأن الدعاوى قليلة القيمة وإجراءات نظرها والفصل فيها.",
+          descEn:"The full text of the Decree-Law on small-value claims and the procedures for hearing and deciding them.",
+          meta:"ملف PDF كامل — صفحتان", metaEn:"Complete PDF file — 2 pages" },
+        { cat:"judgments", access:"paid", pdf:"",
+          title:"أحكام تحصلنا عليها — ملف الأحكام",
+          titleEn:"Judgments We Have Obtained — The Judgments File",
+          ref:"أحكام قضائية — تُنشر أولًا بأول", refEn:"Court judgments — published as they are issued",
+          desc:"ملف يجمع أحكامًا تحصلنا عليها، يُحدَّث كلما صدر حكم جديد، ويُتاح كاملًا لأصحاب الشأن بعد التواصل معنا.",
+          descEn:"A file compiling judgments we have obtained, updated whenever a new judgment is issued, and made available in full to those concerned after contacting us.",
+          meta:"ملف مدفوع — يُطلب عبر واتساب", metaEn:"Paid file — requested via WhatsApp" },
+        { cat:"laws", access:"soon", pdf:"",
+          title:"قانون التأمينات الاجتماعية رقم 61 لسنة 1976",
+          titleEn:"Social Insurance Law No. 61 of 1976",
+          ref:"القانون رقم 61 لسنة 1976", refEn:"Law No. 61 of 1976",
+          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"laws", access:"free", pdf:"assets/library/pifss-guide.pdf",
+          title:"دليل التأمينات الاجتماعية — المؤسسة العامة للتأمينات الاجتماعية",
+          titleEn:"Social Insurance Guide — The Public Institution for Social Security (PIFSS)",
+          ref:"دليل رسمي مختصر من المؤسسة العامة للتأمينات الاجتماعية", refEn:"Official summary guide from PIFSS",
+          desc:"الدليل الرسمي المختصر الصادر عن المؤسسة العامة للتأمينات الاجتماعية (PIFSS): شرح مبسط لأحكام التأمينات — الاشتراكات، والمعاش التقاعدي، ومكافأة نهاية الخدمة، وإصابات العمل. تنبيه: هذا دليل مختصر للشرح وليس النص الكامل لقانون التأمينات الاجتماعية رقم 61 لسنة 1976.",
+          descEn:"The official summary guide issued by the Public Institution for Social Security (PIFSS): a simplified explanation of social insurance rules — contributions, retirement pensions, end-of-service indemnity, and work injuries. Note: this is a summary explanatory guide, not the full text of the Social Insurance Law No. 61 of 1976.",
+          meta:"ملف PDF — 136 صفحة", metaEn:"PDF file — 136 pages" },
+        { cat:"laws", access:"soon", pdf:"",
+          title:"قانون حقوق الأشخاص ذوي الإعاقة رقم 8 لسنة 2010",
+          titleEn:"Rights of Persons with Disabilities Law No. 8 of 2010",
+          ref:"القانون رقم 8 لسنة 2010", refEn:"Law No. 8 of 2010",
+          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"laws", access:"free", pdf:"assets/library/traffic-67-1976.pdf",
+          title:"قانون المرور رقم 67 لسنة 1976",
+          titleEn:"Traffic Law No. 67 of 1976",
+          ref:"النص الكامل — المواد 1 إلى 49", refEn:"Full text — Articles 1 to 49",
+          desc:"النص الكامل لقانون المرور الصادر بالمرسوم بقانون رقم 67 لسنة 1976 (المواد من 1 إلى 49): ترخيص تسيير المركبات، ورخص القيادة، وقواعد المرور وآدابه، والعقوبات — شاملًا التعديلات حتى المرسوم بقانون رقم 5 لسنة 2025.",
+          descEn:"The full text of the Traffic Law issued by Decree-Law No. 67 of 1976 (Articles 1 to 49): vehicle licensing, driving licences, traffic rules and etiquette, and penalties — including amendments up to Decree-Law No. 5 of 2025.",
+          meta:"ملف PDF كامل — 12 صفحة", metaEn:"Complete PDF file — 12 pages" },
+        { cat:"laws", access:"soon", pdf:"",
+          title:"قانون المرافعات المدنية والتجارية رقم 38 لسنة 1980",
+          titleEn:"Civil and Commercial Procedures Law No. 38 of 1980",
+          ref:"القانون رقم 38 لسنة 1980", refEn:"Law No. 38 of 1980",
+          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"laws", access:"free", pdf:"assets/library/penal-16-1960.pdf",
+          title:"قانون الجزاء رقم 16 لسنة 1960",
+          titleEn:"Penal Code No. 16 of 1960",
+          ref:"النص الرسمي الكامل — 282 مادة", refEn:"Complete official text — 282 articles",
+          desc:"النص الكامل لقانون الجزاء (282 مادة، بنص مرجعي محدّث من وزارة العدل): الأحكام العامة للجريمة والعقوبة، والجرائم الواقعة على النفس والمال والعرض، والجرائم المخلة بالأمن العام.",
+          descEn:"The full text of the Penal Code (282 articles, in an updated reference text from the Ministry of Justice): the general rules of crime and punishment, offences against persons, property and honour, and offences against public security.",
+          meta:"ملف PDF كامل — 50 صفحة", metaEn:"Complete PDF file — 50 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/criminal-procedures-17-1960.pdf",
+          title:"قانون الإجراءات والمحاكمات الجزائية رقم 17 لسنة 1960",
+          titleEn:"Code of Criminal Procedure and Trials No. 17 of 1960",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون الإجراءات والمحاكمات الجزائية: التحقيق وجمع الأدلة، والقبض والتفتيش، وإجراءات المحاكمة، وطرق الطعن في الأحكام وتنفيذها.",
+          descEn:"The full text of the Code of Criminal Procedure and Trials: investigation and evidence gathering, arrest and search, trial procedures, appeals against judgments, and their enforcement.",
+          meta:"ملف PDF كامل — 569 صفحة", metaEn:"Complete PDF file — 569 pages" },
+        { cat:"laws", access:"soon", pdf:"",
+          title:"قانون التجارة رقم 68 لسنة 1980",
+          titleEn:"Commercial Code No. 68 of 1980",
+          ref:"القانون رقم 68 لسنة 1980", refEn:"Law No. 68 of 1980",
+          desc:"بطاقة القانون جاهزة في المكتبة، وملف النص الرسمي الكامل قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This law's card is ready in the library, and the full official text file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"laws", access:"free", pdf:"assets/library/maritime-trade-28-1980.pdf",
+          title:"قانون التجارة البحرية رقم 28 لسنة 1980",
+          titleEn:"Maritime Commerce Law No. 28 of 1980",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون التجارة البحرية: السفن وتسجيلها وملكيتها، وعقود النقل البحري، والحوادث البحرية والتصادم، والتأمين البحري.",
+          descEn:"The full text of the Maritime Commerce Law: ships, their registration and ownership, maritime transport contracts, maritime accidents and collisions, and marine insurance.",
+          meta:"ملف PDF كامل — 51 صفحة", metaEn:"Complete PDF file — 51 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/companies-1-2016.pdf",
+          title:"قانون الشركات رقم 1 لسنة 2016",
+          titleEn:"Companies Law No. 1 of 2016",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون الشركات: تأسيس الشركات بأنواعها وإدارتها، وشركات المساهمة والتوصية وذات المسؤولية المحدودة، والاندماج والتصفية.",
+          descEn:"The full text of the Companies Law: incorporating and managing all types of companies, joint-stock, limited partnership and limited liability companies, mergers and liquidation.",
+          meta:"ملف PDF كامل — 37 صفحة", metaEn:"Complete PDF file — 37 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/bankruptcy-71-2020.pdf",
+          title:"قانون الإفلاس رقم 71 لسنة 2020",
+          titleEn:"Bankruptcy Law No. 71 of 2020",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون الإفلاس: إجراءات التسوية الوقائية وإعادة الهيكلة، وشهر الإفلاس وآثاره، وحقوق الدائنين وتصفية أموال المدين.",
+          descEn:"The full text of the Bankruptcy Law: preventive settlement and restructuring procedures, declaring bankruptcy and its effects, creditors' rights, and liquidating the debtor's assets.",
+          meta:"ملف PDF كامل — 81 صفحة", metaEn:"Complete PDF file — 81 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/constitutional-court-14-1973.pdf",
+          title:"قانون إنشاء المحكمة الدستورية رقم 14 لسنة 1973",
+          titleEn:"Constitutional Court Establishment Law No. 14 of 1973",
+          ref:"النص الرسمي الكامل", refEn:"Complete official text",
+          desc:"النص الكامل لقانون إنشاء المحكمة الدستورية: تشكيل المحكمة واختصاصاتها في الرقابة على دستورية القوانين واللوائح، وتفسير النصوص الدستورية، والفصل في تنازع الاختصاص.",
+          descEn:"The full text of the law establishing the Constitutional Court: the court's formation and its jurisdiction over the constitutionality of laws and regulations, interpreting constitutional provisions, and resolving jurisdictional conflicts.",
+          meta:"ملف PDF كامل — 3 صفحات", metaEn:"Complete PDF file — 3 pages" },
+        { cat:"laws", access:"free", pdf:"assets/library/nationality-15-1959.pdf",
+          title:"قانون الجنسية الكويتية رقم 15 لسنة 1959",
+          titleEn:"Kuwaiti Nationality Law No. 15 of 1959",
+          ref:"المرسوم الأميري رقم 15 لسنة 1959", refEn:"Amiri Decree No. 15 of 1959",
+          desc:"النص الكامل لقانون الجنسية الكويتية: من هو الكويتي، والتجنس، وفقد الجنسية وسحبها وإسقاطها واستردادها. تنبيه: هذا الملف نسخة سنة 2013 من القانون، أي قبل تعديلات سنة 2024 — انظر بطاقة التعديل رقم 116 لسنة 2024 في قسم التعديلات.",
+          descEn:"The full text of the Kuwaiti Nationality Law: who is a Kuwaiti, naturalisation, and the loss, withdrawal, revocation and recovery of nationality. Note: this file is the 2013 edition of the law, i.e. before the 2024 amendments — see the amendment card No. 116 of 2024 in the Amendments section.",
+          meta:"ملف PDF كامل — 5 صفحات (نسخة 2013)", metaEn:"Complete PDF file — 5 pages (2013 edition)" },
+        { cat:"laws", access:"soon", pdf:"",
+          title:"قانون العمل في القطاع الأهلي رقم 6 لسنة 2010 — النص الكامل",
+          titleEn:"Private Sector Labour Law No. 6 of 2010 — Full Text",
+          ref:"القانون رقم 6 لسنة 2010", refEn:"Law No. 6 of 2010",
+          desc:"المواد المختارة من القانون متاحة أعلاه في المكتبة، وملف النص الكامل للقانون قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"Selected articles of this law are available above in the library, and the full-text file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"laws", access:"soon", pdf:"",
+          title:"قانون مكافحة جرائم تقنية المعلومات رقم 63 لسنة 2015 — النص الكامل",
+          titleEn:"Cybercrime Law No. 63 of 2015 — Full Text",
+          ref:"القانون رقم 63 لسنة 2015", refEn:"Law No. 63 of 2015",
+          desc:"المادتان 1 و2 من القانون متاحتان أعلاه في المكتبة، وملف النص الكامل للقانون قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"Articles 1 and 2 of this law are available above in the library, and the full-text file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"amendments", access:"soon", pdf:"",
+          title:"قانون رقم 10 لسنة 2019 بتعديل قانون التأمينات الاجتماعية",
+          titleEn:"Law No. 10 of 2019 Amending the Social Insurance Law",
+          ref:"يعدّل قانون التأمينات الاجتماعية رقم 61 لسنة 1976", refEn:"Amending Social Insurance Law No. 61 of 1976",
+          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون التأمينات الاجتماعية، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This amendment's card is ready in the library under the Social Insurance Law, and its file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"amendments", access:"soon", pdf:"",
+          title:"قانون رقم 121 لسنة 2023 بتعديل قانون التأمينات الاجتماعية",
+          titleEn:"Law No. 121 of 2023 Amending the Social Insurance Law",
+          ref:"يعدّل قانون التأمينات الاجتماعية رقم 61 لسنة 1976", refEn:"Amending Social Insurance Law No. 61 of 1976",
+          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون التأمينات الاجتماعية، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This amendment's card is ready in the library under the Social Insurance Law, and its file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"amendments", access:"soon", pdf:"",
+          title:"قانون رقم 9 لسنة 2020 بتعديل قانون المرافعات",
+          titleEn:"Law No. 9 of 2020 Amending the Civil and Commercial Procedures Law",
+          ref:"يعدّل قانون المرافعات المدنية والتجارية رقم 38 لسنة 1980", refEn:"Amending the Civil and Commercial Procedures Law No. 38 of 1980",
+          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون المرافعات، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره.",
+          descEn:"This amendment's card is ready in the library under the Procedures Law, and its file is being added — it will be available here to view and download as soon as it is ready.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" },
+        { cat:"amendments", access:"free", pdf:"assets/library/traffic-amendments-5-2025.pdf",
+          title:"تعديلات قانون المرور الصادرة سنة 2025",
+          titleEn:"Traffic Law Amendments Issued in 2025",
+          ref:"المرسوم بقانون رقم 5 لسنة 2025 — يعدّل قانون المرور رقم 67 لسنة 1976", refEn:"Decree-Law No. 5 of 2025 — amending Traffic Law No. 67 of 1976",
+          desc:"أبرز تعديلات المخالفات المرورية بعد صدور المرسوم بقانون رقم 5 لسنة 2025 (من وزارة الداخلية): جدول المخالفات المعدّلة، وقيمة أمر الصلح، والعقوبة بعد إحالة المخالفة إلى المحكمة.",
+          descEn:"The key traffic-violation amendments following Decree-Law No. 5 of 2025 (from the Ministry of Interior): the amended violations table, the settlement (Amr Al-Sulh) amounts, and the penalty once a violation is referred to court.",
+          meta:"ملف PDF كامل — 8 صفحات", metaEn:"Complete PDF file — 8 pages" },
+        { cat:"amendments", access:"soon", pdf:"",
+          title:"مرسوم بقانون رقم 116 لسنة 2024 بتعديل قانون الجنسية الكويتية",
+          titleEn:"Decree-Law No. 116 of 2024 Amending the Kuwaiti Nationality Law",
+          ref:"يعدّل قانون الجنسية الكويتية رقم 15 لسنة 1959", refEn:"Amending Kuwaiti Nationality Law No. 15 of 1959",
+          desc:"بطاقة هذا التعديل جاهزة في المكتبة تحت قانون الجنسية الكويتية، وملفه قيد الإضافة — سيُتاح للاطلاع والتنزيل من هنا فور توفره. وملف قانون الجنسية المتاح في المكتبة حاليًا هو نسخة سنة 2013، أي قبل هذا التعديل.",
+          descEn:"This amendment's card is ready in the library under the Kuwaiti Nationality Law, and its file is being added — it will be available here to view and download as soon as it is ready. The Nationality Law file currently in the library is the 2013 edition, i.e. before this amendment.",
+          meta:"ملف PDF — قيد الإضافة", metaEn:"PDF file — being added" }
+      ];
+
+      var libGrid = document.getElementById("libGrid");
+      var libEmpty = document.getElementById("libEmpty");
+      var libSearchInput = document.getElementById("libSearch");
+      var libFilter = "all";
+
+      function applyLibFilter(){
+        if (!libGrid || !libSearchInput || !libEmpty) return;
+        var q = normalize(libSearchInput.value);
+        var visible = 0;
+        Array.prototype.forEach.call(libGrid.children, function(card){
+          var catOk = libFilter === "all" || card.getAttribute("data-cat") === libFilter;
+          var qOk = !q || normalize(card.getAttribute("data-search")).indexOf(q) !== -1;
+          var show = catOk && qOk;
+          card.classList.toggle("hidden-by-filter", !show);
+          if (show) visible++;
+        });
+        libEmpty.classList.toggle("show", visible === 0);
+      }
+
+      function renderLibrary(){
+        if (!libGrid) return;
+        libGrid.innerHTML = "";
+        LIBRARY.forEach(function(item, idx){
+          var paid = item.access === "paid";
+          var soon = item.access === "soon";
+          var title = L({ ar: item.title, en: item.titleEn });
+          var ref = L({ ar: item.ref, en: item.refEn });
+          var action;
+          if (soon) {
+            action = '<button type="button" class="btn btn-outline-navy" disabled aria-disabled="true">' + icon("clock") + "<span>" + L(LIB_STR.soonBtn) + "</span></button>";
+          } else if (paid) {
+            var msg = lang === "en"
+              ? "Hello, I would like to obtain the file: " + item.titleEn + " (" + item.refEn + ") from the Legal Library."
+              : "مرحبًا، أرغب في الحصول على ملف: " + item.title + " (" + item.ref + ") من المكتبة القانونية.";
+            action = '<a class="btn btn-outline-navy" href="https://wa.me/96551795131?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + icon("lock") + "<span>" + L(LIB_STR.request) + "</span></a>";
+          } else {
+            action = '<button type="button" class="btn btn-navy" data-pdf-open="' + idx + '">' + icon("eye") + "<span>" + L(LIB_STR.view) + "</span></button>" +
+              '<a class="btn btn-outline-navy" href="' + item.pdf + '" download="' + item.pdf.split("/").pop() + '">' + icon("download") + "<span>" + L(LIB_STR.downloadShort) + "</span></a>";
+          }
+          var card = document.createElement("article");
+          card.className = "lib-card";
+          card.setAttribute("data-cat", item.cat);
+          card.setAttribute("data-search", item.title + " " + item.ref + " " + item.desc + " " + item.titleEn + " " + item.refEn + " " + item.descEn + " " + LIB_CATS[item.cat].ar + " " + LIB_CATS[item.cat].en);
+          card.innerHTML =
+            '<div class="lib-top">' +
+              '<span class="lib-badge cat">' + L(LIB_CATS[item.cat]) + "</span>" +
+              '<span class="lib-badge ' + (paid ? "paid" : soon ? "soon" : "free") + '">' + (paid ? L(LIB_STR.paid) : soon ? L(LIB_STR.soon) : L(LIB_STR.free)) + "</span>" +
+            "</div>" +
+            "<h3>" + title + "</h3>" +
+            '<div class="lib-ref">' + ref + "</div>" +
+            "<p>" + L({ ar: item.desc, en: item.descEn }) + "</p>" +
+            '<div class="lib-meta">' + L({ ar: item.meta, en: item.metaEn }) + "</div>" +
+            '<div class="lib-actions">' + action + "</div>";
+          libGrid.appendChild(card);
+        });
+        applyLibFilter();
+      }
+      renderLibrary();
+
+      /* ============ عارض PDF داخل الصفحة ============
+         السبب الجذري لمشكلة «الصفحة الأولى فقط»: العارض القديم كان يضع الملف
+         داخل <iframe> بعنوان blob، ومتصفحات الجوال (سفاري iOS والويب‌فيو داخل
+         التطبيقات) لا تعرض داخل الإطارات إلا الصفحة الأولى من أي PDF دون إمكانية
+         التمرير لباقي الصفحات، رغم أن الملف نفسه كامل.
+         الحل: مكتبة PDF.js ترسم كل صفحة من صفحات الملف على <canvas> داخل حاوية
+         قابلة للتمرير، فتظهر الصفحات كلها على أي جهاز. والتنزيل يأخذ بايتات
+         المستند الكاملة (getData) أو يجلب الملف كاملًا، لا الصفحة الأولى أبدًا. */
+      var pdfModal = document.getElementById("pdfModal");
+      var pdfFrame = document.getElementById("pdfFrame");
+      var pdfPagesEl = document.getElementById("pdfPages");
+      var pdfTitle = document.getElementById("pdfTitle");
+      var pdfStatus = document.getElementById("pdfStatus");
+      var pdfCount = document.getElementById("pdfCount");
+      var pdfDownloadBtn = document.getElementById("pdfDownload");
+      var pdfCloseBtn = document.getElementById("pdfClose");
+      var pdfOpenNew = document.getElementById("pdfOpenNew");
+      var pdfCurrent = null;
+      var pdfDoc = null;
+      var pdfZoom = 1;
+      var pdfObserver = null;
+      var pdfRenderToken = 0;
+
+      if (window.pdfjsLib) {
+        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
+      }
+
+      function pdfPageLabel(num, total){
+        return L(LIB_STR.pageOf).replace("{cur}", num).replace("{total}", total);
+      }
+
+      var pdfRenderedWidth = 0;
+
+      function renderPdfPage(pageNum){
+        if (!pdfDoc || !pdfPagesEl) return;
+        var holder = pdfPagesEl.querySelector('[data-page="' + pageNum + '"]');
+        if (!holder || holder.getAttribute("data-rendered") === "1") return;
+        holder.setAttribute("data-rendered", "1");
+        var token = pdfRenderToken;
+        pdfDoc.getPage(pageNum).then(function(page){
+          if (token !== pdfRenderToken || !pdfDoc) return;
+          var containerW = Math.min(pdfPagesEl.clientWidth - 20, 880);
+          if (containerW < 200) containerW = 200;
+          pdfRenderedWidth = containerW;
+          var base = page.getViewport({ scale: 1 });
+          var cssW = containerW * pdfZoom;
+          var scale = cssW / base.width;
+          /* رسم فائق الدقة (Supersampling) — علاج مشكلة «الكلام المتقطع وهو مصغّر»:
+             الرسم القديم كان بدقة حجم العرض نفسه مضروبًا في كثافة الشاشة بحد أقصى 2،
+             فعلى الشاشات العادية (كثافة 1) تُرسم الصفحة بعرض 880 بكسل فقط، ووصلات
+             الحروف العربية شعيرات رفيعة تخرج ببكسل واحد باهت فتنقطع وتتكسّر كلما
+             صغُرت الصفحة على الشاشة. الحل: نرسم دائمًا بدقة عالية (2.5 ضعف حجم
+             العرض على الأقل)، وعند التصغير نرفع الدقة أكثر بحيث لا تنخفض دقة الرسم
+             أبدًا عن دقة العرض الكامل، ثم يُصغّر المتصفح الرسم بسلاسة فتبقى الحروف
+             متصلة ومتماسكة وواضحة في كل مقاسات العرض. وسقف 3200 بكسل لعرض اللوحة
+             يحمي ذاكرة الجهاز في الملفات الكبيرة. */
+          var factor = Math.max(window.devicePixelRatio || 1, 2.5);
+          if (pdfZoom < 1) factor = factor / pdfZoom;
+          var renderScale = scale * factor;
+          var maxCanvasW = 3200;
+          if (base.width * renderScale > maxCanvasW) renderScale = maxCanvasW / base.width;
+          var viewport = page.getViewport({ scale: renderScale });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = cssW + "px";
+          canvas.style.height = Math.floor(cssW * base.height / base.width) + "px";
+          holder.style.width = cssW + "px";
+          holder.style.aspectRatio = base.width + " / " + base.height;
+          var loading = holder.querySelector(".pg-loading");
+          if (loading) loading.remove();
+          holder.insertBefore(canvas, holder.firstChild);
+          var ctx = canvas.getContext("2d");
+          page.render({ canvasContext: ctx, viewport: viewport }).promise.catch(function(){
+            holder.setAttribute("data-rendered", "0");
+          });
+        }).catch(function(){
+          holder.setAttribute("data-rendered", "0");
+        });
+      }
+
+      function buildPdfPages(doc){
+        if (!pdfPagesEl) return;
+        pdfPagesEl.innerHTML = "";
+        var total = doc.numPages;
+        for (var i = 1; i <= total; i++) {
+          var holder = document.createElement("div");
+          holder.className = "pdf-page";
+          holder.setAttribute("data-page", i);
+          holder.setAttribute("data-rendered", "0");
+          holder.innerHTML = '<div class="pg-loading">' + pdfPageLabel(i, total) + "…</div>" +
+            '<span class="pg-num">' + i + " / " + total + "</span>";
+          pdfPagesEl.appendChild(holder);
+        }
+        /* اضبط نسبة أبعاد العناصر النائبة من الصفحة الأولى حتى لا يقفز التخطيط أثناء التمرير */
+        doc.getPage(1).then(function(page){
+          var vp = page.getViewport({ scale: 1 });
+          var ratio = vp.width + " / " + vp.height;
+          Array.prototype.forEach.call(pdfPagesEl.children, function(h){ h.style.aspectRatio = ratio; });
+        }).catch(function(){});
+        if (pdfObserver) pdfObserver.disconnect();
+        if ("IntersectionObserver" in window) {
+          pdfObserver = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting) renderPdfPage(parseInt(en.target.getAttribute("data-page"), 10));
+            });
+          }, { root: pdfPagesEl, rootMargin: "900px 0px" });
+          Array.prototype.forEach.call(pdfPagesEl.children, function(h){ pdfObserver.observe(h); });
+        }
+        /* ارسم أول صفحات فورًا دون انتظار المراقب */
+        for (var j = 1; j <= Math.min(3, total); j++) renderPdfPage(j);
+        pdfPagesEl.scrollTop = 0;
+      }
+
+      function updatePdfCount(){
+        if (!pdfCount || !pdfPagesEl) return;
+        if (!pdfDoc) { pdfCount.textContent = ""; return; }
+        var total = pdfDoc.numPages;
+        /* قدّر الصفحة الحالية من موضع التمرير */
+        var current = 1;
+        var cRect = pdfPagesEl.getBoundingClientRect();
+        var children = pdfPagesEl.children;
+        for (var i = 0; i < children.length; i++) {
+          if (children[i].getBoundingClientRect().top - cRect.top <= pdfPagesEl.clientHeight * 0.4) current = i + 1;
+          else break;
+        }
+        pdfCount.textContent = pdfPageLabel(current, total) + " • " + total + " " + L(LIB_STR.pages);
+      }
+
+      var pdfScrollTick = false;
+      if (pdfPagesEl) pdfPagesEl.addEventListener("scroll", function(){
+        if (pdfScrollTick) return;
+        pdfScrollTick = true;
+        window.requestAnimationFrame(function(){ pdfScrollTick = false; updatePdfCount(); });
+      });
+
+      function showPdfFallback(item){
+        if (!pdfPagesEl || !pdfFrame) return;
+        /* بديل أخير: إطار بالرابط المباشر + تنبيه باستخدام الفتح الكامل/التنزيل */
+        pdfPagesEl.innerHTML = "";
+        pdfPagesEl.style.display = "none";
+        pdfFrame.hidden = false;
+        pdfFrame.src = item.pdf;
+        pdfStatus.textContent = L(LIB_STR.loadError);
+        pdfDownloadBtn.disabled = false;
+      }
+
+      function openPdf(item){
+        if (!pdfModal) return;
+        pdfCurrent = item;
+        pdfDoc = null;
+        pdfZoom = 1;
+        pdfRenderToken++;
+        pdfTitle.textContent = L({ ar: item.title, en: item.titleEn });
+        document.getElementById("pdfDownloadLabel").textContent = L(LIB_STR.download);
+        document.getElementById("pdfCloseLabel").textContent = L(LIB_STR.close);
+        document.getElementById("pdfOpenNewLabel").textContent = L(LIB_STR.openNew);
+        document.getElementById("pdfZoomInLabel").textContent = L(LIB_STR.zoomIn);
+        document.getElementById("pdfZoomOutLabel").textContent = L(LIB_STR.zoomOut);
+        pdfOpenNew.href = item.pdf;
+        pdfStatus.textContent = L(LIB_STR.loading);
+        pdfCount.textContent = "";
+        pdfDownloadBtn.disabled = true;
+        pdfFrame.hidden = true;
+        pdfFrame.removeAttribute("src");
+        pdfPagesEl.style.display = "";
+        pdfPagesEl.innerHTML = "";
+        pdfModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        pdfCloseBtn.focus();
+
+        if (!window.pdfjsLib) { showPdfFallback(item); return; }
+        var token = pdfRenderToken;
+        var loadingTask = window.pdfjsLib.getDocument({ url: item.pdf });
+        loadingTask.onProgress = function(prog){
+          if (pdfCurrent !== item || token !== pdfRenderToken) return;
+          if (prog && prog.total > 0) {
+            pdfStatus.textContent = L(LIB_STR.loading) + " " + Math.round((prog.loaded / prog.total) * 100) + "%";
+          }
+        };
+        loadingTask.promise.then(function(doc){
+          if (pdfCurrent !== item || token !== pdfRenderToken) { doc.destroy(); return; }
+          pdfDoc = doc;
+          pdfDownloadBtn.disabled = false;
+          pdfStatus.textContent = doc.numPages > 1
+            ? L(LIB_STR.scrollHint).replace("{total}", doc.numPages)
+            : "";
+          buildPdfPages(doc);
+          updatePdfCount();
+        }).catch(function(){
+          if (pdfCurrent !== item || token !== pdfRenderToken) return;
+          showPdfFallback(item);
+        });
+      }
+
+      function rerenderPdfPages(){
+        if (!pdfDoc || !pdfPagesEl) return;
+        pdfRenderToken++;
+        Array.prototype.forEach.call(pdfPagesEl.children, function(h){
+          h.setAttribute("data-rendered", "0");
+          var old = h.querySelector("canvas");
+          if (old) old.remove();
+          if (!h.querySelector(".pg-loading")) {
+            var d = document.createElement("div");
+            d.className = "pg-loading";
+            d.textContent = pdfPageLabel(parseInt(h.getAttribute("data-page"), 10), pdfDoc.numPages) + "…";
+            h.insertBefore(d, h.firstChild);
+          }
+        });
+        /* أعد رسم الصفحات القريبة من موضع التمرير الحالي */
+        var cRect2 = pdfPagesEl.getBoundingClientRect();
+        Array.prototype.forEach.call(pdfPagesEl.children, function(h){
+          var top = h.getBoundingClientRect().top - cRect2.top;
+          if (top > -pdfPagesEl.clientHeight && top < pdfPagesEl.clientHeight * 2) {
+            renderPdfPage(parseInt(h.getAttribute("data-page"), 10));
+          }
+        });
+        if (pdfObserver) {
+          Array.prototype.forEach.call(pdfPagesEl.children, function(h){ pdfObserver.observe(h); });
+        }
+      }
+
+      var __pdfZoomIn = document.getElementById("pdfZoomIn");
+      if (__pdfZoomIn) __pdfZoomIn.addEventListener("click", function(){
+        if (!pdfDoc) return;
+        pdfZoom = Math.min(pdfZoom + 0.25, 2.5);
+        rerenderPdfPages();
+      });
+      var __pdfZoomOut = document.getElementById("pdfZoomOut");
+      if (__pdfZoomOut) __pdfZoomOut.addEventListener("click", function(){
+        if (!pdfDoc) return;
+        pdfZoom = Math.max(pdfZoom - 0.25, 0.5);
+        rerenderPdfPages();
+      });
+
+      /* عند تغيّر حجم النافذة (تدوير الجوال أو تغيير مقاس النافذة) أعد رسم الصفحات
+         بالدقة المناسبة للحجم الجديد، حتى لا تُمدَّد لوحة مرسومة بدقة صغيرة على
+         مقاس أكبر فتعود الحروف متقطعة */
+      var pdfResizeTimer = null;
+      window.addEventListener("resize", function(){
+        if (pdfModal.hidden || !pdfDoc) return;
+        if (pdfResizeTimer) clearTimeout(pdfResizeTimer);
+        pdfResizeTimer = setTimeout(function(){
+          var w = Math.min(pdfPagesEl.clientWidth - 20, 880);
+          if (w >= 200 && Math.abs(w - pdfRenderedWidth) > 40) rerenderPdfPages();
+        }, 250);
+      });
+
+      function closePdf(){
+        if (!pdfModal) return;
+        pdfModal.hidden = true;
+        pdfRenderToken++;
+        if (pdfObserver) { pdfObserver.disconnect(); pdfObserver = null; }
+        if (pdfDoc) { pdfDoc.destroy(); pdfDoc = null; }
+        pdfFrame.hidden = true;
+        pdfFrame.removeAttribute("src");
+        pdfPagesEl.innerHTML = "";
+        pdfCurrent = null;
+        document.body.style.overflow = "";
+      }
+
+      if (libGrid) libGrid.addEventListener("click", function(ev){
+        var btn = ev.target.closest ? ev.target.closest("[data-pdf-open]") : null;
+        if (!btn) return;
+        var item = LIBRARY[parseInt(btn.getAttribute("data-pdf-open"), 10)];
+        if (item && item.pdf) openPdf(item);
+      });
+
+      function triggerPdfDownload(blob, filename){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      }
+
+      if (pdfDownloadBtn) pdfDownloadBtn.addEventListener("click", function(){
+        if (!pdfCurrent) return;
+        var item = pdfCurrent;
+        var filename = item.pdf.split("/").pop();
+        pdfStatus.textContent = L(LIB_STR.preparing);
+        pdfDownloadBtn.disabled = true;
+        function done(){
+          if (pdfCurrent === item) { pdfDownloadBtn.disabled = false; pdfStatus.textContent = ""; }
+        }
+        function fetchFull(){
+          /* جلب الملف كاملًا من مساره عندنا ثم تنزيله بكل صفحاته */
+          fetch(item.pdf).then(function(res){
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.blob();
+          }).then(function(blob){
+            triggerPdfDownload(new Blob([blob], { type: "application/pdf" }), filename);
+            done();
+          }).catch(function(){
+            var a = document.createElement("a");
+            a.href = item.pdf;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            done();
+          });
+        }
+        if (pdfDoc) {
+          /* بايتات المستند المحمّل كاملة كما هي — تضمن كل الصفحات */
+          pdfDoc.getData().then(function(data){
+            triggerPdfDownload(new Blob([data], { type: "application/pdf" }), filename);
+            done();
+          }).catch(fetchFull);
+        } else {
+          fetchFull();
+        }
+      });
+      if (pdfCloseBtn) pdfCloseBtn.addEventListener("click", closePdf);
+      if (pdfModal) pdfModal.querySelector("[data-pdf-close]").addEventListener("click", closePdf);
+      document.addEventListener("keydown", function(ev){
+        if (ev.key === "Escape" && pdfModal && !pdfModal.hidden) closePdf();
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-lib-filter]"), function(btn){
+        btn.addEventListener("click", function(){
+          libFilter = btn.getAttribute("data-lib-filter");
+          Array.prototype.forEach.call(document.querySelectorAll("[data-lib-filter]"), function(b){
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          applyLibFilter();
+        });
+      });
+      var libDebounce;
+      if (libSearchInput) libSearchInput.addEventListener("input", function(){
+        clearTimeout(libDebounce);
+        libDebounce = setTimeout(applyLibFilter, 160);
+      });
+
+      /* ============ البحث ============ */
+      var searchInput = document.getElementById("siteSearch");
+      var searchStatus = document.getElementById("searchStatus");
+      var faqEmpty = document.getElementById("faqEmpty");
+
+      function normalize(s){
+        return (s || "")
+          .replace(/[ً-ٰٟ]/g, "")
+          .replace(/إ|أ|آ/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .trim()
+          .toLowerCase();
+      }
+
+      function applySearch(raw){
+        if (!searchInput) return;
+        var q = normalize(raw);
+        var deptHits = [], faqHits = [], libHits = [];
+        if (q) {
+          DEPARTMENTS.forEach(function(d){
+            var hay = normalize(d.name + " " + d.desc + " " + d.keys + " " + d.nameEn + " " + d.descEn + " " + d.keysEn);
+            if (hay.indexOf(q) !== -1) deptHits.push(d);
+          });
+          FAQS.forEach(function(f){
+            var hay = normalize(f.q + " " + f.a + " " + f.qEn + " " + f.aEn + " " + deptName(f.dept));
+            if (hay.indexOf(q) !== -1) faqHits.push(f);
+          });
+          LIBRARY.forEach(function(item){
+            var hay = normalize(item.title + " " + item.ref + " " + item.desc + " " + item.titleEn + " " + item.refEn + " " + item.descEn);
+            if (hay.indexOf(q) !== -1) libHits.push(item);
+          });
+        }
+        var statusHtml = "";
+        if (q !== "") {
+          if (lang === "en") {
+            statusHtml = "Results for &ldquo;<b>" + raw.replace(/</g, "&lt;") + "</b>&rdquo;: " +
+              deptHits.length + " sections, " + faqHits.length + " FAQs and " + libHits.length + " library files.";
+          } else {
+            statusHtml = "نتائج البحث عن «<b>" + raw.replace(/</g, "&lt;") + "</b>»: " +
+              deptHits.length + " قسم، و" + faqHits.length + " سؤال شائع، و" + libHits.length + " ملف في المكتبة.";
+          }
+        }
+        if (searchStatus) searchStatus.innerHTML = statusHtml;
+        var ss2 = document.getElementById("searchStatus2");
+        if (ss2) ss2.innerHTML = statusHtml;
+        var box = document.getElementById("searchResults");
+        if (!box) return;
+        var list = document.getElementById("searchResultsList");
+        if (list) {
+          list.innerHTML = "";
+          if (!q) {
+            box.classList.remove("show");
+            return;
+          }
+          if (deptHits.length === 0 && faqHits.length === 0 && libHits.length === 0) {
+            var none = document.createElement("p");
+            none.textContent = lang === "en" ? "No results match your search." : "لا توجد نتائج مطابقة لبحثك.";
+            list.appendChild(none);
+          }
+          function addGroup(label, hits, hrefFor, textFor){
+            if (!hits.length) return;
+            var g = document.createElement("div");
+            g.className = "sr-group";
+            var h = document.createElement("h3");
+            h.textContent = label;
+            g.appendChild(h);
+            hits.forEach(function(item){
+              var a = document.createElement("a");
+              a.className = "sr-item";
+              a.href = hrefFor(item);
+              a.textContent = textFor(item);
+              g.appendChild(a);
+            });
+            list.appendChild(g);
+          }
+          addGroup(lang === "en" ? "Sections" : "الأقسام", deptHits,
+            function(d){ return "departments.html?q=" + encodeURIComponent(lang === "en" ? d.nameEn : d.name); },
+            function(d){ return lang === "en" ? d.nameEn : d.name; });
+          addGroup(lang === "en" ? "FAQs" : "الأسئلة الشائعة", faqHits,
+            function(f){ return "faq.html?q=" + encodeURIComponent(lang === "en" ? f.qEn : f.q); },
+            function(f){ return lang === "en" ? f.qEn : f.q; });
+          addGroup(lang === "en" ? "Library" : "المكتبة القانونية", libHits,
+            function(item){ return "library.html?q=" + encodeURIComponent(lang === "en" ? item.titleEn : item.title); },
+            function(item){ return lang === "en" ? item.titleEn : item.title; });
+        }
+        box.classList.add("show");
+      }
+
+      function applyPageQuery(){
+        var q = "";
+        try { q = new URLSearchParams(window.location.search).get("q") || ""; } catch (e) { q = ""; }
+        if (!q) return;
+        var nq = normalize(q);
+        function filterChildren(container, emptyEl){
+          var visible = 0;
+          Array.prototype.forEach.call(container.children, function(el){
+            var hit = normalize(el.getAttribute("data-search") || el.textContent || "").indexOf(nq) !== -1;
+            el.classList.toggle("hidden-by-search", !hit);
+            if (hit) visible++;
+          });
+          if (emptyEl) emptyEl.classList.toggle("show", visible === 0);
+        }
+        if (deptGrid) filterChildren(deptGrid, null);
+        if (faqList) filterChildren(faqList, faqEmpty);
+        if (libGrid && libSearchInput) { libSearchInput.value = q; applyLibFilter(); }
+        if (searchInput) { searchInput.value = q; applySearch(q); }
+      }
+
+      function setSearch(value){
+        if (!searchInput) return;
+        searchInput.value = value;
+        applySearch(value);
+      }
+
+      var debounce;
+      if (searchInput) {
+        searchInput.addEventListener("input", function(){
+          clearTimeout(debounce);
+          debounce = setTimeout(function(){ applySearch(searchInput.value); }, 160);
+        });
+        var __searchBtn = document.getElementById("searchBtn");
+        if (__searchBtn) __searchBtn.addEventListener("click", function(){ applySearch(searchInput.value); });
+        var __clearSearch = document.getElementById("clearSearch");
+        if (__clearSearch) __clearSearch.addEventListener("click", function(){ setSearch(""); searchInput.focus(); });
+        var __clearSearch2 = document.getElementById("clearSearch2");
+        if (__clearSearch2) __clearSearch2.addEventListener("click", function(){ setSearch(""); });
+        Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(chip){
+          chip.addEventListener("click", function(){
+            var qVal = lang === "en" ? (chip.getAttribute("data-q-en") || chip.getAttribute("data-q")) : chip.getAttribute("data-q");
+            if (searchInput.value === qVal) {
+              setSearch("");
+              chip.setAttribute("aria-pressed", "false");
+            } else {
+              setSearch(qVal);
+              Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed", "false"); });
+              chip.setAttribute("aria-pressed", "true");
+            }
+          });
+        });
+      }
+
+      /* ============ نموذج الاستشارة ============ */
+      var form = document.getElementById("consultForm");
+      var formOk = document.getElementById("formOk");
+      var PHONE_INTL = "96551795131";
+      var EMAIL = "info.iAbozaidLaw@gmail.com";
+      var PHONE_DISPLAY = "+965 517 95131";
+
+      /* إظهار الرقم والبريد عند الضغط على أيقونتيهما — مخفيان قبل ذلك */
+      Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function(btn){
+        btn.addEventListener("click", function(){
+          var type = btn.getAttribute("data-reveal");
+          var a = document.createElement("a");
+          if (type === "phone") {
+            a.href = "tel:+" + PHONE_INTL;
+            a.setAttribute("dir", "ltr");
+            a.textContent = PHONE_DISPLAY;
+          } else {
+            a.href = "mailto:" + EMAIL;
+            a.textContent = EMAIL;
+          }
+          if (btn.classList.contains("rb-card")) {
+            a.className = "big" + (type === "email" ? " mail" : "");
+          }
+          btn.replaceWith(a);
+          a.focus();
+        });
+      });
+
+      function buildMessage(){
+        if (!document.getElementById("fName") || !document.getElementById("fPhone") || !document.getElementById("fMsg") || !deptSelect) return null;
+        var name = document.getElementById("fName").value.trim();
+        var phone = document.getElementById("fPhone").value.trim();
+        var dept = deptSelect.value;
+        var msg = document.getElementById("fMsg").value.trim();
+        if (!name || !phone || !dept || !msg) return null;
+        if (lang === "en") {
+          var deptEn = dept;
+          for (var i = 0; i < DEPARTMENTS.length; i++) if (DEPARTMENTS[i].name === dept) deptEn = DEPARTMENTS[i].nameEn;
+          if (dept === "موضوع آخر") deptEn = "Another topic";
+          return {
+            text: "Consultation request — Alqanun Balkuwaiti website\n" +
+                  "Name: " + name + "\n" +
+                  "Phone: " + phone + "\n" +
+                  "Section: " + deptEn + "\n" +
+                  "Details:\n" + msg,
+            subject: "Consultation request: " + deptEn + " — " + name
+          };
+        }
+        return {
+          text: "طلب استشارة — موقع القانون بالكويتي\n" +
+                "الاسم: " + name + "\n" +
+                "رقم الهاتف: " + phone + "\n" +
+                "القسم: " + dept + "\n" +
+                "تفاصيل الموضوع:\n" + msg,
+          subject: "طلب استشارة: " + dept + " — " + name
+        };
+      }
+      function validate(){
+        if (!form) return false;
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return false;
+        }
+        return true;
+      }
+      function showOk(text){
+        if (!formOk) return;
+        formOk.textContent = text;
+        formOk.classList.add("show");
+      }
+      if (form) form.addEventListener("submit", function(e){
+        e.preventDefault();
+        if (!validate()) return;
+        var data = buildMessage();
+        if (!data) return;
+        window.open("https://wa.me/" + PHONE_INTL + "?text=" + encodeURIComponent(data.text), "_blank", "noopener");
+        showOk(lang === "en"
+          ? "Your request has been prepared and opened in WhatsApp — review the message, then press Send inside WhatsApp to complete your request."
+          : "تم تجهيز طلبك وفتحه في واتساب — راجع الرسالة ثم اضغط إرسال داخل واتساب لإتمام الطلب.");
+      });
+      var __sendMailBtn = document.getElementById("sendMail");
+      if (__sendMailBtn) __sendMailBtn.addEventListener("click", function(){
+        if (!validate()) return;
+        var data = buildMessage();
+        if (!data) return;
+        window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(data.subject) + "&body=" + encodeURIComponent(data.text);
+        showOk(lang === "en"
+          ? "Your request has been prepared in your email app — review the message, then send it to complete your request."
+          : "تم تجهيز طلبك في بريدك الإلكتروني — راجع الرسالة ثم أرسلها لإتمام الطلب.");
+      });
+
+      /* ============ صفحات منفصلة: كل قسم صفحة تُفتح من القائمة ============
+         التنقّل بالهاش: كل رابط في القائمة يفتح صفحته الخاصة، والهيدر والفوتر ثابتان.
+         صفحة «نتائج البحث» (#search) تعرض الأقسام والأسئلة وملفات المكتبة المطابقة معًا. */
+      var ROUTE_LABEL = {
+        home: "navHome", about: "navAbout", departments: "navDepts", latest: "navLatest", faq: "navFaq",
+        library: "navLibrary", follow: "navFollow", consult: "navConsult", search: "searchResultsTitle"
+      };
+      var PAGE = document.body.getAttribute("data-page") || "home";
+      function setPageTitle(){
+        if (typeof I18N === "undefined" || !I18N[lang]) return;
+        var dict = I18N[lang];
+        if (PAGE === "home") { document.title = dict.docTitle; }
+        else {
+          var lbl = dict[ROUTE_LABEL[PAGE]] || "";
+          document.title = lbl + " — " + (lang === "en" ? "Alqanun Balkuwaiti" : "القانون بالكويتي");
+        }
+      }
+
+      /* ============ اللغتان: عربي / English ============ */
+      var I18N = {
+        ar: {
+          docTitle: "القانون بالكويتي — القانون الكويتي ببساطة",
+          metaDesc: "القانون بالكويتي — القانون الكويتي ببساطة: معلومة قانونية يومية بنص المادة ورقم حكم التمييز، في كافة أقسام القانون الكويتي، مع إمكانية طلب استشارة.",
+          city: "مدينة الكويت",
+          showPhone: "إظهار الرقم",
+          showEmail: "إظهار البريد الإلكتروني",
+          brandSub: "محامٍ ومستشار قانوني",
+          brandAria: "القانون بالكويتي — الرئيسية",
+          navHome: "الرئيسية",
+          navAbout: "نبذة",
+          navDepts: "أقسام القانون",
+          navLatest: "أحدث مواضيعنا",
+          navFaq: "الأسئلة الشائعة",
+          navFollow: "تابعنا",
+          navDesign: "الهوية البصرية",
+          navLibrary: "المكتبة القانونية",
+          libTitle: "المكتبة القانونية",
+          libDesc: "ملفات القوانين والتشريعات الكويتية وتعديلاتها بصيغة PDF، وأحكام صدرت لنا — تُحدَّث المكتبة يوميًا بكل جديد، وكل ملف متاح للاطلاع بضغطة واحدة.",
+          libFiltersAria: "تصنيفات المكتبة",
+          libAll: "الكل",
+          libCatLaws: "قوانين وتشريعات",
+          libCatAmend: "تعديلات",
+          libCatJudg: "أحكام صدرت لنا",
+          libSearchPh: "ابحث في المكتبة: اسم قانون أو رقمه…",
+          libSearchAria: "بحث في المكتبة القانونية",
+          libEmpty: "لا توجد ملفات مطابقة لبحثك في هذا التصنيف.",
+          libNote: "<strong>المجاني والمدفوع:</strong> الملفات المعلّمة بـ«مجاني» متاحة للاطلاع والتنزيل فورًا بضغطة واحدة. والملفات المعلّمة بـ«مدفوع» تُطلب عبر واتساب.",
+          navConsult: "اطلب استشارة",
+          heroTitle: 'القانون الكويتي… <span class="gold">ببساطة</span><br />وباللهجة الكويتية',
+          heroLede: "معلومة قانونية يومية مبسّطة، مدعومة بنص المادة ورقم حكم التمييز، في كافة أقسام القانون الكويتي — من قانون العمل والأحوال الشخصية إلى المرور والشيكات والعقود.",
+          heroSlogan: "معلومة قانونية يومية… بنص المادة… ورقم حكم التمييز",
+          heroCtaConsult: "اطلب استشارتك",
+          heroCtaBrowse: "تصفّح أقسام القانون",
+          statFb: "متابع على فيسبوك",
+          statTt: "متابع على تيك توك",
+          statVideos: "فيديو توعوي منشور",
+          statDepts: "قسمًا من أقسام القانون",
+          heroImgAlt: "رسم بخطوط ذهبية على خلفية كحلية: أبراج الكويت وأفق مدينة الكويت، وميزان عدالة فوق كتاب قانون مفتوح",
+          aboutTitle: "نبذة عن القانون بالكويتي",
+          aboutP1: "«القانون بالكويتي» منصة للتوعية القانونية، هدفها تبسيط القانون الكويتي وشرحه باللهجة الكويتية القريبة من الناس، حتى تصل المعلومة القانونية إلى الجميع بلغة سهلة وواضحة.",
+          aboutP2: "ننشر معلومة قانونية يومية مدعومة بنص المادة ورقم حكم التمييز، في مختلف أقسام القانون الكويتي — مثل قانون العمل والأحوال الشخصية والقانون الجزائي والمدني والإيجارات والمرور وحماية المستهلك وغيرها — عبر هذا الموقع وصفحاتنا على منصات التواصل.",
+          aboutP3: "كل ما يُنشر هنا توعية قانونية عامة لزيادة المعرفة، وليس استشارة قانونية؛ فلكل حالة ظروفها الخاصة، ومن يحتاج رأيًا قانونيًا في موضوعه يمكنه طلب استشارة عبر قسم التواصل في الموقع.",
+          searchTitle: "ابحث في الأسئلة والأقسام",
+          searchResultsTitle: "نتائج البحث",
+          searchDesc: "اكتب كلمة من موضوعك، وسنعرض لك الأسئلة والأقسام وملفات المكتبة المطابقة فورًا.",
+          searchPh: "ابحث عن سؤال أو قسم قانوني…",
+          searchAria: "بحث في الموقع",
+          searchBtn: "بحث",
+          clearBtn: "مسح البحث",
+          quickLabel: "بحث سريع:",
+          chipLabor: "قانون العمل",
+          chipCheques: "الشيكات",
+          chipRent: "الإيجارات",
+          chipTraffic: "المرور",
+          chipFamily: "الأحوال الشخصية",
+          chipDebts: "الديون",
+          deptTitle: "كافة أقسام القانون الكويتي",
+          deptDesc: "اثنا عشر قسمًا نغطيها بالتوعية المبسطة ونستقبل فيها طلبات الاستشارة. اضغط أي قسم لعرض أسئلته الشائعة.",
+          latestTitle: "أحدث مواضيعنا",
+          latestDesc: "أحدث ما نشرناه على صفحاتنا من موضوعات قانونية مبسطة — بنص المادة وشرح بسيط باللهجة الكويتية.",
+          dailyTitle: "من أحدث مواضيعنا: الوقوف في مواقف ذوي الإعاقة",
+          dailyText: "تناولنا في أحد أحدث منشوراتنا حكم الوقوف في المواقف المخصصة لذوي الإعاقة، والعقوبة المقررة لها، ومتى يجوز الصلح فيها — بأسلوب سؤال وجواب مبسط كما عودناكم.",
+          dailyRef1: "بنص المادة",
+          dailyRef2: "ورقم حكم التمييز",
+          dailyRef3: "قانون المرور",
+          art61Title: "المادة 61 من قانون العمل في القطاع الأهلي — دفع الأجور أثناء الإغلاق",
+          art61Text: "يلتزم صاحب العمل بدفع أجور عماله خلال فترة الإغلاق إذا تعمد إغلاق المنشأة لإجبار العمال على الرضوخ والإذعان لمطالبه، كما يلتزم بدفع أجور عماله طوال فترة تعطيل المنشأة كليًا أو جزئيًا لأي سبب آخر لا دخل للعمال فيه، طالما رغب صاحب العمل في استمرار عملهم لديه.",
+          art61Simple: "<strong>ببساطة:</strong> إذا كان الإغلاق متعمدًا من صاحب العمل للضغط على العمال، أو كان تعطيل المنشأة كليًا أو جزئيًا لسبب لا دخل للعمال فيه، وصاحب العمل يرغب في استمرار عملهم لديه — فهو ملزم بدفع أجورهم كاملة طوال فترة الإغلاق أو التعطيل. وهي مادة مستحدثة في القانون رقم 6 لسنة 2010، ولم يكن لها وجود في قانون العمل القديم.",
+          art61Ref1: "القانون رقم 6 لسنة 2010",
+          art61Ref2: "قانون العمل في القطاع الأهلي",
+          art61Ref3: "نص المادة 61",
+          art77Title: "المادة 77 من قانون العمل — إجازة الوفاة والعدة",
+          art77Text: "للعامل في حالة وفاة أحد أقاربه من الدرجة الأولى أو الثانية الحق في إجازة بأجر كامل مدتها ثلاثة أيام. وللمرأة العاملة المسلمة التي يتوفى زوجها الحق في إجازة عدة بأجر كامل لمدة أربعة أشهر وعشرة أيام من تاريخ الوفاة، على ألا تمارس أي عمل لدى الغير طوال فترة الإجازة وتنظم شروط منح هذه الإجازة بقرار من الوزير. وتمنح المرأة العاملة غير المسلمة المتوفى عنها زوجها إجازة لمدة واحد وعشرين يوما مدفوعة الراتب.",
+          art77Simple: "<strong>ببساطة:</strong> إذا توفي قريب لك من الدرجة الأولى أو الثانية لك 3 أيام إجازة بأجر كامل. وإذا توفي زوج العاملة المسلمة فلها إجازة عدة 4 أشهر و10 أيام بأجر كامل بشرط ألا تعمل لدى الغير خلالها، أما غير المسلمة فلها 21 يومًا.",
+          art77Ref1: "القانون رقم 6 لسنة 2010",
+          art77Ref2: "قانون العمل في القطاع الأهلي",
+          art77Ref3: "نص المادة 77",
+          art76Title: "المادة 76 من قانون العمل — إجازة الحج",
+          art76Text: "للعامل الذي أمضى سنتين متصلتين في خدمة صاحب العمل الحق في إجازة مدفوعة الأجر مدتها واحد وعشرون يوما لأداء فريضة الحج شريطة ألا يكون قد أدى الفريضة قبل ذلك.",
+          art76Simple: "<strong>ببساطة:</strong> إذا كملت سنتين متصلتين عند نفس صاحب العمل وما حجيت من قبل، لك إجازة حج 21 يوم مدفوعة الأجر، مرة واحدة طول خدمتك.",
+          art76Ref1: "القانون رقم 6 لسنة 2010",
+          art76Ref2: "قانون العمل في القطاع الأهلي",
+          art76Ref3: "نص المادة 76",
+          art68Title: "المادة 68 من قانون العمل — الإجازات الرسمية والعمل فيها",
+          art68Text: "الإجازات الرسمية المقررة للعامل بأجر كامل هي: يوم رأس السنة الهجرية يوم واحد. يوم الإسراء والمعراج يوم واحد. عيد الفطر السعيد ثلاثة أيام. وقفة عيد الأضحى المبارك يوم واحد. عيد الأضحى المبارك ثلاثة أيام. المولد النبوي الشريف يوم واحد. اليوم الوطني 25 فبراير يوم واحد. يوم التحرير 26 فبراير يوم واحد. يوم رأس السنة الميلادية يوم واحد. وإذا استدعت ظروف العمل تشغيل العامل في أحد هذه الأيام قرر له أجر مضاعف عنه مع تعويضه بيوم بديل.",
+          art68Simple: "<strong>ببساطة:</strong> الإجازات الرسمية مدفوعة الأجر: رأس السنة الهجرية، الإسراء والمعراج، عيد الفطر 3 أيام، وقفة عيد الأضحى، عيد الأضحى 3 أيام، المولد النبوي، اليوم الوطني، يوم التحرير، رأس السنة الميلادية. وإذا شغّلك صاحب العمل في أحد هذه الأيام، لك أجر مضاعف عن ذلك اليوم مع يوم بديل.",
+          art68Ref1: "القانون رقم 6 لسنة 2010",
+          art68Ref2: "قانون العمل في القطاع الأهلي",
+          art68Ref3: "نص المادة 68",
+          art827Title: "المادتان 8 و27 من قانون إقامة الأجانب — الإبلاغ عن نزلاء الشقق المفروشة خلال 24 ساعة",
+          art827Text: "نص المادة 8: «يجب على مديري الفنادق والمساكن المفروشة المعدة للإيجار إبلاغ الجهة المختصة في وزارة الداخلية عن الأجانب الذين ينزلون في منشآتهم أو يغادرونها خلال أربعة وعشرين ساعة من وقت نزولهم أو مغادرتهم، وأن يحتفظوا بالدفاتر والسجلات المتعلقة بإقامتهم فيها.»",
+          art827Penalty: "العقوبة (المادة 27): «ويعاقب بالحبس مدة لا تزيد على ثلاثة أشهر والغرامة التي لا تقل عن 200 دينار ولا تزيد على 400 دينار أو بإحدى هاتين العقوبتين، كل من يخالف أحكام أي من المواد (5)، (7 فقرة 2)، (8) من هذا المرسوم بقانون.»",
+          art827Simple: "<strong>ببساطة:</strong> إذا تدير شققًا مفروشة للإيجار، لازم تبلغ الداخلية عن أي أجنبي ينزل عندك أو يغادر خلال 24 ساعة، وتحتفظ بالسجلات. والمخالفة عقوبتها حبس لحد 3 أشهر وغرامة من 200 إلى 400 دينار.",
+          art827Ref1: "المرسوم بقانون رقم 114 لسنة 2024",
+          art827Ref2: "قانون إقامة الأجانب",
+          art827Ref3: "نص المادتين 8 و27",
+          art2Title: "المادة 2 من قانون مكافحة جرائم تقنية المعلومات — الدخول غير المشروع",
+          art2Text: "يعاقب بالحبس مدة لا تجاوز ستة أشهر وبغرامة لا تقل عن خمسمائة دينار ولا تجاوز ألفي دينار أو بإحدى هاتين العقوبتين، كل من ارتكب دخولا غير مشروع إلى جهاز حاسب آلي أو إلى نظامه أو إلى نظام معالجة إلكترونية للبيانات أو إلى نظام إلكتروني مؤتمت أو إلى شبكة معلوماتية. فإذا ترتب على هذا الدخول إلغاء أو حذف أو إتلاف أو تدمير أو إفشاء أو تغيير أو إعادة نشر بيانات أو معلومات، فتكون العقوبة الحبس مدة لا تجاوز سنتين والغرامة التي لا تقل عن ألفي دينار ولا تجاوز خمسة آلاف دينار أو بإحدى هاتين العقوبتين. فإذا كانت تلك البيانات أو المعلومات شخصية فتكون العقوبة الحبس مدة لا تجاوز ثلاث سنوات والغرامة التي لا تقل عن ثلاثة آلاف دينار ولا تجاوز عشرة آلاف دينار أو بإحدى هاتين العقوبتين. ويعاقب بالحبس مدة لا تجاوز خمس سنوات وبغرامة لا تقل عن ثلاثة آلاف دينار ولا تجاوز عشرين ألف دينار أو بإحدى هاتين العقوبتين، كل من ارتكب أيا من الجرائم المنصوص عليها أعلاه أو سهل ذلك للغير وكان ذلك أثناء أو بسبب تأدية وظيفته.",
+          art2Def: "<strong>تعريف الدخول غير المشروع (المادة 1):</strong> النفاذ المتعمد غير المشروع لأجهزة وأنظمة الحاسب الآلي أو لنظام معلوماتي أو شبكة معلوماتية أو موقع إلكتروني من خلال اختراق وسائل وإجراءات الحماية لها بشكل جزئي أو كلي لأي غرض كان بدون تفويض في ذلك أو بالتجاوز للتفويض الممنوح.",
+          art2Simple: "<strong>ببساطة:</strong> فتحت جوال أحد بدون إذنه؟ هذه جريمة اسمها «الدخول غير المشروع»: حبس لحد 6 أشهر وغرامة من 500 إلى 2000 دينار، وتتشدد العقوبة إذا حذفت أو نشرت بيانات، أو كانت البيانات شخصية، أو استغليت وظيفتك.",
+          art2Ref1: "القانون رقم 63 لسنة 2015",
+          art2Ref2: "مكافحة جرائم تقنية المعلومات",
+          art2Ref3: "نص المادة 2",
+          art12Title: "المادة 12 من لائحة إدارة النفايات البلدية — السيارة المعطلة في الشارع",
+          art12Text: "يحظر على أصحاب المركبات المهملة والمعطوبة والقوارب البحرية والبيوت والشاليهات الجاهزة والمتنقلة وما شابهها تركها في الشوارع وعلى الأرصفة وفي الساحات والميادين العامة المفتوحة.",
+          art12Simple: "<strong>ببساطة:</strong> ما يصير تترك سيارتك المعطلة بالشارع؛ البلدية تلصق عليها ملصق وتمهلك 48 ساعة قبل سحبها — وهذه المهلة من شرح المنشور نفسه.",
+          art12Ref1: "القرار الوزاري 354 لسنة 2023",
+          art12Ref2: "لائحة إدارة النفايات البلدية والنظافة العامة",
+          art12Ref3: "نص المادة 12",
+          art21Title: "المادة 21 من قانون تنظيم العمل الخيري — الترخيص أولًا قبل جمع التبرعات",
+          art21Text: "يحظر على الأشخاص إقامة حملات جمع التبرعات إلا بعد الحصول على ترخيص، ويستثنى من ذلك الأشخاص الاعتبارية الحكومية، مع موافقة وزارة الخارجية في حال كانت تلك الحملات لتمويل أنشطة العمل الخيري والإنساني خارج الدولة.",
+          art21Simple: "<strong>ببساطة:</strong> ما يصير تجمع تبرعات — حتى لو النية طيبة وحتى لو عن طريق السوشيال ميديا — إلا بعد ما تأخذ ترخيصًا من المركز الوطني للعمل الخيري والإنساني. الجهات الحكومية مستثناة، وحملات الخارج تحتاج موافقة وزارة الخارجية.",
+          art21Ref1: "المرسوم بقانون رقم 87 لسنة 2026",
+          art21Ref2: "قانون تنظيم العمل الخيري والإنساني",
+          art21Ref3: "نص المادة 21",
+          art13Title: "المادة 13 من قانون حماية المستهلك — التخفيضات لازم تكون بترخيص",
+          art13Text: "على المزود عند عرض السلع وضع السعر على كل سلعة بشكل واضح ومباشر، ويقع هذا الالتزام على مقدم الخدمة ببيان مقابل الخدمة التي يقدمها للمستهلك. ولا يجوز بأي حال من الأحوال إجراء أية تخفيضات مؤقتة أو عروض خاصة على أسعار السلع المعروضة للجمهور إلا بترخيص من وزارة التجارة والصناعة. ويحظر بث أي إعلانات تجارية عن هذه التخفيضات أو العروض الخاصة بغير الترخيص المشار إليه في الفقرة السابقة وبصورة مضللة للمستهلك أو على وجه ينافي الحقيقة، وتوضح اللائحة التنفيذية الإجراءات المنظمة لفترة العروض المجانية والتخفيضات.",
+          art13Simple: "<strong>ببساطة:</strong> التاجر لازم يحط السعر واضحًا على كل سلعة، وما يسوي تخفيضات أو عروضًا خاصة إلا بترخيص من وزارة التجارة والصناعة، وما يعلن عنها بصورة مضللة أو مخالفة للحقيقة. وإذا شكيت أن السعر قبل التخفيض مو حقيقي، تقدر تبلغ إدارة حماية المستهلك.",
+          art13Ref1: "القانون رقم 39 لسنة 2014",
+          art13Ref2: "قانون حماية المستهلك",
+          art13Ref3: "نص المادة 13",
+          art19Title: "المادة 19 من قانون إقامة الأجانب — لا تشغيل خارج غرض الاستقدام ولا منع للمستحقات",
+          art19Text: "يحظر على صاحب العمل أو مستقدم الأجنبي تشغيله في غير غرض استقدامه، أو تمكينه أو تسهيل عمله لدى الغير من دون ترخيص من وزارة الداخلية أو الامتناع دون وجه حق عن سداد مستحقاته. ويحظر على الأجنبي العمل لدى الغير من دون إذن من جهة عمله الحكومية أو من الجهات المختصة. وفي جميع الأحوال، يحظر على الغير إيواء أو استخدام الأجنبي سواء كانت إقامته سارية أو منتهية، كما يحظر عليه إسكانه إذا لم تكن له إقامة صالحة في البلاد.",
+          art19Simple: "<strong>ببساطة:</strong> صاحب العمل ما يقدر يشغّلك بغير الشغل اللي جابك عشانه، ولا يخليك تشتغل عند غيره بدون ترخيص، ولا يمتنع عن دفع مستحقاتك بدون وجه حق. وأنت كعامل ما تشتغل عند غير كفيلك بدون إذن.",
+          art19Ref1: "المرسوم بقانون رقم 114 لسنة 2024",
+          art19Ref2: "قانون إقامة الأجانب",
+          art19Ref3: "نص المادة 19",
+          faqTitle: "الأسئلة الشائعة",
+          faqDesc: "أسئلة تتكرر علينا في الصفحة، بإجابات مبسطة باللهجة الكويتية.",
+          faqEmpty: 'لا توجد أسئلة مطابقة لبحثك حاليًا. جرّب كلمة أخرى، أو اسألنا مباشرة عبر <a href="consult.html">نموذج الاستشارة</a>.',
+          followTitle: "تابعنا على منصات التواصل",
+          followDesc: "المحتوى اليومي — ريلز قصيرة وبطاقات سؤال وجواب — يُنشر أولًا على فيسبوك وتيك توك وإنستغرام.",
+          fbTitle: "فيسبوك — القانون بالكويتي",
+          fbDesc: "صفحة خدمات قانونية من مدينة الكويت، أُنشئت في 1 نوفمبر 2022، تنشر معلومة قانونية يومية بنص المادة ورقم حكم التمييز.",
+          followers: "متابع",
+          visitPage: "زيارة الصفحة",
+          ttTitle: "تيك توك —",
+          ttDesc: "القانون الكويتي ببساطة: فيديوهات قصيرة تجيب عن أسئلة قانونية من حياتك اليومية، بأسلوب «هل تعلم» وسؤال وجواب.",
+          videos: "فيديو",
+          likes: "إعجاب",
+          visitAccount: "زيارة الحساب",
+          igTitle: "إنستغرام —",
+          igDesc: "حساب صانع محتوى باسم «القانون بالكويتي»: ريلز وبطاقات توعية قانونية مبسطة، بنص المادة ورقم حكم التمييز.",
+          dsTitle: "الهوية البصرية ونظام التصميم",
+          dsDesc: "لوحة الألوان المعتمدة للموقع: كحلي يليق بوقار القانون، وذهبي يرمز للتميّز والثقة — مع خطوط عربية واضحة للعناوين والنصوص.",
+          sw1Name: "الكحلي الأساسي", sw1Use: "العناوين والترويسات والخلفيات الرسمية",
+          sw2Name: "الذهبي", sw2Use: "الأزرار والإبراز والشعارات",
+          sw3Name: "الكحلي العميق", sw3Use: "خلفيات الأقسام الداكنة والتذييل",
+          sw4Name: "خلفية فاتحة دافئة", sw4Use: "خلفية الصفحات في الوضع الفاتح",
+          sw5Name: "الذهبي الفاتح", sw5Use: "النصوص الذهبية على الخلفيات الداكنة",
+          sw6Name: "أخضر واتساب", sw6Use: "أزرار التواصل عبر واتساب فقط",
+          typeTitle: "الخطوط والأزرار",
+          typeHeadLabel: "خط العناوين — Cairo Bold",
+          typeHeadSample: "القانون الكويتي ببساطة",
+          typeBodyLabel: "خط النصوص — Tajawal",
+          typeBodySample: "نشرح لك حقك وواجبك بلغة بسيطة، ونذكر لك نص المادة ورقم حكم التمييز.",
+          typeBtnLabel: "أزرار الموقع",
+          btnPrimary: "زر رئيسي — ذهبي",
+          btnSecondary: "زر ثانوي — كحلي",
+          dsNote: "الموقع يدعم الوضعين الفاتح والداكن تلقائيًا حسب إعدادات جهازك، واتجاهه بالكامل من اليمين لليسار (RTL).",
+          consultTitle: "تواصل واطلب استشارتك",
+          consultDesc: "عبّئ النموذج واختر طريقة الإرسال: واتساب أو البريد الإلكتروني، وسنقرأ تفاصيل موضوعك بعناية.",
+          infoPhoneTitle: "الهاتف وواتساب",
+          infoPhoneText: "اضغط زر الاتصال لإظهار الرقم، وهو متاح أيضًا للمراسلة عبر واتساب لطلب الاستشارة.",
+          infoMailTitle: "البريد الإلكتروني",
+          infoMailText: "اضغط زر البريد لإظهاره، وأرسل مستنداتك وتفاصيل موضوعك عليه.",
+          infoStepsTitle: "خطوات طلب الاستشارة",
+          step1T: "عبّئ النموذج", step1D: "اكتب اسمك ورقم هاتفك وموضوع الاستشارة باختصار.",
+          step2T: "أرسل عبر واتساب أو الإيميل", step2D: "يُجهَّز طلبك كنص جاهز ويُفتح في التطبيق الذي تختاره.",
+          step3T: "نراجع موضوعك ونتواصل معك", step3D: "بعد الاطلاع على التفاصيل يتم التواصل معك بشأن استشارتك.",
+          formTitle: "نموذج طلب استشارة",
+          formDesc: 'الحقول المعلّمة بـ <span style="color:#B3261E">*</span> مطلوبة. لا تشارك بيانات حساسة لا لزوم لها في الرسالة الأولى.',
+          fNameLabel: "الاسم الكامل", fNamePh: "اكتب اسمك الكامل",
+          fPhoneLabel: "رقم الهاتف", fPhonePh: "اكتب رقم هاتفك",
+          fDeptLabel: "قسم القانون", fDeptPlaceholder: "— اختر القسم —",
+          fMsgLabel: "تفاصيل الموضوع", fMsgPh: "اشرح موضوعك باختصار: شنو صار؟ ومتى؟ وشنو تبي تعرف بالضبط؟",
+          sendWa: "إرسال عبر واتساب",
+          sendMailBtn: "إرسال عبر الإيميل",
+          formNote: "بالضغط على الإرسال تُفتح رسالة جاهزة بنص طلبك في واتساب أو بريدك — راجعها ثم أرسلها بنفسك.",
+          disclaimer: "<strong>تنبيه مهم:</strong> كل المحتوى المنشور في هذا الموقع وعلى صفحاتنا هو توعية قانونية عامة، ولا يُعد استشارة قانونية ولا يغني عن مراجعة محامٍ في حالتك الخاصة، لأن لكل واقعة ظروفها وتفاصيلها.",
+          footBrandSub: "محامٍ ومستشار قانوني — مدينة الكويت",
+          footDesc: "معلومة قانونية يومية بنص المادة ورقم حكم التمييز، بلغة كويتية بسيطة توصل لك حقك وواجبك بدون تعقيد.",
+          footDeptsTitle: "أقسام القانون",
+          footLinksTitle: "روابط سريعة",
+          flConsult: "طلب استشارة",
+          flFb: "صفحتنا على فيسبوك",
+          flTt: "حسابنا على تيك توك",
+          flIg: "حسابنا على إنستغرام",
+          callLabel: "اتصال:",
+          footRights: "© القانون بالكويتي — جميع الحقوق محفوظة.",
+          footDisclaimer: "المحتوى توعية عامة وليس استشارة قانونية.",
+          waAria: "تواصل معنا عبر واتساب",
+          waLabel: "كلّمنا واتساب"
+        },
+        en: {
+          docTitle: "Alqanun Balkuwaiti — Kuwaiti Law Made Simple",
+          metaDesc: "Alqanun Balkuwaiti — Kuwaiti law made simple: a daily legal insight with the text of the article and the Court of Cassation judgment number, across all branches of Kuwaiti law, with the option to request a consultation.",
+          city: "Kuwait City",
+          showPhone: "Show number",
+          showEmail: "Show email address",
+          brandSub: "Lawyer & Legal Consultant",
+          brandAria: "Alqanun Balkuwaiti — Home",
+          navHome: "Home",
+          navAbout: "About",
+          navDepts: "Branches of Law",
+          navLatest: "Our Latest Topics",
+          navFaq: "FAQs",
+          navFollow: "Follow Us",
+          navDesign: "Brand Identity",
+          navLibrary: "Legal Library",
+          libTitle: "Legal Library",
+          libDesc: "Kuwaiti laws, legislation and their amendments in PDF format, plus judgments issued in our favour — the library is updated daily with everything new, and every file opens with a single click.",
+          libFiltersAria: "Library categories",
+          libAll: "All",
+          libCatLaws: "Laws & Legislation",
+          libCatAmend: "Amendments",
+          libCatJudg: "Our Judgments",
+          libSearchPh: "Search the library: a law's name or number…",
+          libSearchAria: "Search the Legal Library",
+          libEmpty: "No files match your search in this category.",
+          libNote: "<strong>Free and paid:</strong> Files marked “Free” are available to view and download instantly with one click. Files marked “Paid” are requested via WhatsApp.",
+          navConsult: "Request a Consultation",
+          heroTitle: 'Kuwaiti law… <span class="gold">made simple</span><br />in plain language',
+          heroLede: "A simplified daily legal insight, backed by the text of the article and the Court of Cassation judgment number, across all branches of Kuwaiti law — from labour law and personal status to traffic, cheques and contracts.",
+          heroSlogan: "A daily legal insight… with the text of the article… and the Cassation judgment number",
+          heroCtaConsult: "Request your consultation",
+          heroCtaBrowse: "Browse the branches of law",
+          statFb: "Facebook followers",
+          statTt: "TikTok followers",
+          statVideos: "awareness videos published",
+          statDepts: "branches of law",
+          heroImgAlt: "Golden line illustration on a navy background: Kuwait Towers and the Kuwait City skyline, with a scale of justice over an open law book",
+          aboutTitle: "About Al-Qanun Bil-Kuwaiti",
+          aboutP1: "“Al-Qanun Bil-Kuwaiti” is a legal-awareness platform whose aim is to simplify Kuwaiti law and explain it in the Kuwaiti dialect, in language close to people, so that legal information reaches everyone in an easy, clear way.",
+          aboutP2: "We publish a daily legal insight backed by the text of the article and the Court of Cassation judgment number, across the different branches of Kuwaiti law — such as labour law, personal status, criminal and civil law, rentals, traffic and consumer protection — on this website and on our social media pages.",
+          aboutP3: "Everything published here is general legal awareness to increase knowledge, not legal advice; every case has its own circumstances, and anyone who needs a legal opinion on their own matter can request a consultation through the contact section of this site.",
+          searchTitle: "Search questions & sections",
+          searchResultsTitle: "Search Results",
+          searchDesc: "Type a word from your topic and we will instantly show you the matching questions, sections and library files.",
+          searchPh: "Search for a question or a branch of law…",
+          searchAria: "Search the site",
+          searchBtn: "Search",
+          clearBtn: "Clear search",
+          quickLabel: "Quick search:",
+          chipLabor: "Labour Law",
+          chipCheques: "Cheques",
+          chipRent: "Rentals",
+          chipTraffic: "Traffic",
+          chipFamily: "Personal Status",
+          chipDebts: "Debts",
+          deptTitle: "All Branches of Kuwaiti Law",
+          deptDesc: "Twelve branches that we cover with simplified awareness and accept consultation requests in. Click any branch to view its FAQs.",
+          latestTitle: "Our Latest Topics",
+          latestDesc: "The latest legal topics we published on our pages — simplified, with the text of the article and a plain explanation in the Kuwaiti dialect.",
+          dailyTitle: "From our latest topics: parking in spaces for people with disabilities",
+          dailyText: "In one of our latest posts we covered the ruling on parking in spaces reserved for people with disabilities, the prescribed penalty, and when reconciliation is allowed — in our usual simple Q&A style.",
+          dailyRef1: "With the text of the article",
+          dailyRef2: "And the Cassation judgment number",
+          dailyRef3: "Traffic Law",
+          art61Title: "Article 61 of the Private Sector Labour Law — Payment of Wages During Closure",
+          art61Text: "The employer shall pay its workers' wages during the period of closure if it deliberately closes the establishment to force the workers to submit and comply with its demands. The employer shall also pay its workers' wages throughout the period during which the establishment is wholly or partially suspended for any other reason beyond the workers' control, as long as the employer wishes them to remain in its employment.",
+          art61Simple: "<strong>In simple terms:</strong> If the closure is a deliberate act by the employer to pressure the workers, or if the establishment is wholly or partially suspended for a reason beyond the workers' control, and the employer wishes to retain them — the employer must pay their wages in full throughout the closure or suspension period. This article was newly introduced by Law No. 6 of 2010 and did not exist in the previous labour law.",
+          art61Ref1: "Law No. 6 of 2010",
+          art61Ref2: "Private Sector Labour Law",
+          art61Ref3: "Text of Article 61",
+          art77Title: "Article 77 of the Labour Law — Bereavement and Iddah Leave",
+          art77Text: "An employee, upon the death of a first- or second-degree relative, is entitled to leave with full pay for three days. A Muslim female employee whose husband dies is entitled to iddah leave with full pay for four months and ten days from the date of death, provided she does not work for another employer during the leave; the conditions for granting this leave are regulated by a ministerial decision. A non-Muslim female employee whose husband dies is granted leave of twenty-one days with pay.",
+          art77Simple: "<strong>In simple terms:</strong> If a first- or second-degree relative dies, you get 3 days' fully paid leave. A Muslim working widow gets 4 months and 10 days' paid iddah leave (and must not work elsewhere during it); a non-Muslim working widow gets 21 paid days.",
+          art77Ref1: "Law No. 6 of 2010",
+          art77Ref2: "Private Sector Labour Law",
+          art77Ref3: "Text of Article 77",
+          art76Title: "Article 76 of the Labour Law — Hajj Leave",
+          art76Text: "An employee who has completed two consecutive years in the service of the employer is entitled to paid leave of twenty-one days to perform the Hajj pilgrimage, provided he has not performed the pilgrimage before.",
+          art76Simple: "<strong>In simple terms:</strong> After two continuous years with the same employer, and if you have never performed Hajj, you get 21 days' paid leave for Hajj — once during your service.",
+          art76Ref1: "Law No. 6 of 2010",
+          art76Ref2: "Private Sector Labour Law",
+          art76Ref3: "Text of Article 76",
+          art68Title: "Article 68 of the Labour Law — Official Holidays and Working on Them",
+          art68Text: "The official holidays prescribed for the employee with full pay are: one day for the Hijri New Year; one day for Isra and Mi'raj; three days for Eid Al-Fitr; one day for the Day of Arafat; three days for Eid Al-Adha; one day for the Prophet's Birthday; one day for National Day (25 February); one day for Liberation Day (26 February); and one day for the Gregorian New Year. If work circumstances require the employee to work on any of these days, he shall be granted double pay for it plus a replacement day off.",
+          art68Simple: "<strong>In simple terms:</strong> Official holidays are fully paid: Hijri New Year, Isra and Mi'raj, Eid Al-Fitr (3 days), Day of Arafat, Eid Al-Adha (3 days), the Prophet's Birthday, National Day, Liberation Day, and Gregorian New Year. If you are made to work on one of them, you get double pay for that day plus a replacement day off.",
+          art68Ref1: "Law No. 6 of 2010",
+          art68Ref2: "Private Sector Labour Law",
+          art68Ref3: "Text of Article 68",
+          art827Title: "Articles 8 and 27 of the Foreigners' Residence Law — Reporting Furnished-Flat Guests Within 24 Hours",
+          art827Text: "Text of Article 8: “Managers of hotels and furnished accommodations intended for rent must notify the competent authority at the Ministry of Interior of foreigners who check in to or leave their establishments within twenty-four hours of their arrival or departure, and must keep the books and records relating to their stay therein.”",
+          art827Penalty: "Penalty (Article 27): “Whoever violates the provisions of any of Articles (5), (7 para. 2) or (8) of this Decree-Law shall be punished with imprisonment for no more than three months and a fine of no less than 200 dinars and no more than 400 dinars, or either penalty.”",
+          art827Simple: "<strong>In simple terms:</strong> If you run furnished flats for rent, you must report any foreign guest's arrival or departure to the Ministry of Interior within 24 hours and keep the records. Violating this carries up to 3 months' imprisonment and a fine of 200 to 400 dinars.",
+          art827Ref1: "Decree-Law No. 114 of 2024",
+          art827Ref2: "Foreigners' Residence Law",
+          art827Ref3: "Text of Articles 8 and 27",
+          art2Title: "Article 2 of the Cybercrime Law — Unlawful Access",
+          art2Text: "Whoever commits unlawful access to a computer, its system, an electronic data-processing system, an automated electronic system or an information network shall be punished with imprisonment for no more than six months and a fine of no less than five hundred dinars and no more than two thousand dinars, or either penalty. If such access results in the cancellation, deletion, damage, destruction, disclosure, alteration or republication of data or information, the punishment shall be imprisonment for no more than two years and a fine of no less than two thousand dinars and no more than five thousand dinars, or either penalty. If the data or information is personal, the punishment shall be imprisonment for no more than three years and a fine of no less than three thousand dinars and no more than ten thousand dinars, or either penalty. Whoever commits any of the above offences, or facilitates them for others, during or by reason of performing his job, shall be punished with imprisonment for no more than five years and a fine of no less than three thousand dinars and no more than twenty thousand dinars, or either penalty.",
+          art2Def: "<strong>Definition of unlawful access (Article 1):</strong> Deliberate unlawful access to computer devices and systems, an information system, an information network or a website, by breaching the protection means and procedures thereof, in whole or in part, for any purpose, without authorization or in excess of the authorization granted.",
+          art2Simple: "<strong>In simple terms:</strong> Opening someone's phone without permission is a crime called “unlawful access”: up to 6 months' imprisonment and a fine of 500 to 2,000 dinars — heavier if data was deleted or published, if the data was personal, or if the offender abused their job.",
+          art2Ref1: "Law No. 63 of 2015",
+          art2Ref2: "Combating Information Technology Crimes",
+          art2Ref3: "Text of Article 2",
+          art12Title: "Article 12 of the Municipal Waste Management Regulation — A Broken-Down Car in the Street",
+          art12Text: "Owners of neglected and broken-down vehicles, boats, ready-made and mobile houses, chalets and the like are prohibited from leaving them in streets, on pavements, or in open public squares and plazas.",
+          art12Simple: "<strong>In simple terms:</strong> You may not leave a broken-down car in the street; the municipality puts a notice on it and gives 48 hours before towing it away (the 48-hour period is as explained in the post).",
+          art12Ref1: "Ministerial Decision No. 354 of 2023",
+          art12Ref2: "Municipal Waste Management & Public Cleanliness Regulation",
+          art12Ref3: "Text of Article 12",
+          art21Title: "Article 21 of the Charitable Work Regulation Law — Licence First Before Collecting Donations",
+          art21Text: "Persons are prohibited from running donation-collection campaigns except after obtaining a licence, with the exception of government legal persons, and with the approval of the Ministry of Foreign Affairs where such campaigns fund charitable and humanitarian activities outside the country.",
+          art21Simple: "<strong>In simple terms:</strong> You may not collect donations — even with good intentions, even via social media — without first obtaining a licence from the National Center for Charitable and Humanitarian Work. Government entities are exempt, and campaigns abroad need Foreign Ministry approval.",
+          art21Ref1: "Decree-Law No. 87 of 2026",
+          art21Ref2: "Charitable & Humanitarian Work Regulation Law",
+          art21Ref3: "Text of Article 21",
+          art13Title: "Article 13 of the Consumer Protection Law — Discounts Need a Licence",
+          art13Text: "The supplier, when displaying goods, must place the price on each item clearly and directly, and a service provider bears the same duty to state the price of the service he provides to the consumer. Under no circumstances may any temporary discounts or special offers be made on the prices of goods displayed to the public except with a licence from the Ministry of Commerce and Industry. It is prohibited to broadcast any commercial advertisements about such discounts or special offers without the licence referred to in the preceding paragraph, in a manner misleading to the consumer or contrary to the truth; the Executive Regulation sets out the procedures governing free-offer and discount periods.",
+          art13Simple: "<strong>In simple terms:</strong> A trader must display the price clearly on every item and may not run discounts or special offers without a licence from the Ministry of Commerce and Industry, nor advertise them in a misleading way. If you suspect the pre-discount price is not real, you can report it to the Consumer Protection Department.",
+          art13Ref1: "Law No. 39 of 2014",
+          art13Ref2: "Consumer Protection Law",
+          art13Ref3: "Text of Article 13",
+          art19Title: "Article 19 of the Foreigners' Residence Law — No Employment Outside the Purpose of Recruitment, No Withholding of Entitlements",
+          art19Text: "It is prohibited for the employer or the recruiter of a foreigner to employ him for a purpose other than that for which he was recruited, or to enable or facilitate his work for others without a licence from the Ministry of Interior, or to refrain without right from paying his entitlements. It is prohibited for the foreigner to work for others without permission from his government employer or from the competent authorities. In all cases, it is prohibited for others to shelter or employ a foreigner, whether his residence is valid or expired, and to house him if he has no valid residence in the country.",
+          art19Simple: "<strong>In simple terms:</strong> Your employer may not make you work in a job other than the one you were recruited for, let you work for someone else without a licence, or withhold your entitlements without right. And as a worker, you may not work for anyone other than your sponsor without permission.",
+          art19Ref1: "Decree-Law No. 114 of 2024",
+          art19Ref2: "Foreigners' Residence Law",
+          art19Ref3: "Text of Article 19",
+          faqTitle: "Frequently Asked Questions",
+          faqDesc: "Questions we are repeatedly asked on the page, with simplified answers.",
+          faqEmpty: 'No questions match your search right now. Try another word, or ask us directly through the <a href="consult.html">consultation form</a>.',
+          followTitle: "Follow Us on Social Media",
+          followDesc: "Daily content — short reels and Q&A cards — is published first on Facebook, TikTok and Instagram.",
+          fbTitle: "Facebook — Alqanun Balkuwaiti",
+          fbDesc: "A legal services page from Kuwait City, created on 1 November 2022, publishing a daily legal insight with the text of the article and the Court of Cassation judgment number.",
+          followers: "followers",
+          visitPage: "Visit the page",
+          ttTitle: "TikTok —",
+          ttDesc: "Kuwaiti law made simple: short videos answering legal questions from your daily life, in a “did you know” Q&A style.",
+          videos: "videos",
+          likes: "likes",
+          visitAccount: "Visit the account",
+          igTitle: "Instagram —",
+          igDesc: "A creator account under the name “Alqanun Balkuwaiti” (Kuwaiti Law): reels and simplified legal awareness cards, with the text of the article and the Cassation judgment number.",
+          dsTitle: "Brand Identity & Design System",
+          dsDesc: "The site's approved colour palette: a navy befitting the gravity of law, and a gold that stands for distinction and trust — with clear Arabic typefaces for headings and body text.",
+          sw1Name: "Primary Navy", sw1Use: "Headings, headers and formal backgrounds",
+          sw2Name: "Gold", sw2Use: "Buttons, highlights and logos",
+          sw3Name: "Deep Navy", sw3Use: "Dark section backgrounds and the footer",
+          sw4Name: "Warm Light Background", sw4Use: "Page background in light mode",
+          sw5Name: "Light Gold", sw5Use: "Gold text on dark backgrounds",
+          sw6Name: "WhatsApp Green", sw6Use: "WhatsApp contact buttons only",
+          typeTitle: "Fonts & Buttons",
+          typeHeadLabel: "Headings font — Cairo Bold",
+          typeHeadSample: "Kuwaiti law made simple",
+          typeBodyLabel: "Body font — Tajawal",
+          typeBodySample: "We explain your rights and duties in simple language, citing the text of the article and the Court of Cassation judgment number.",
+          typeBtnLabel: "Site buttons",
+          btnPrimary: "Primary button — Gold",
+          btnSecondary: "Secondary button — Navy",
+          dsNote: "The site automatically supports light and dark modes based on your device settings, and is available in Arabic (right-to-left) and English (left-to-right).",
+          consultTitle: "Contact Us & Request Your Consultation",
+          consultDesc: "Fill in the form and choose how to send it: WhatsApp or email, and we will read the details of your case carefully.",
+          infoPhoneTitle: "Phone & WhatsApp",
+          infoPhoneText: "Press the call button to reveal the number; it is also available for WhatsApp messages to request a consultation.",
+          infoMailTitle: "Email",
+          infoMailText: "Press the email button to reveal the address, then send your documents and case details to it.",
+          infoStepsTitle: "How to request a consultation",
+          step1T: "Fill in the form", step1D: "Write your name, phone number and a brief summary of your consultation topic.",
+          step2T: "Send via WhatsApp or email", step2D: "Your request is prepared as ready text and opened in the app you choose.",
+          step3T: "We review your case and contact you", step3D: "After reviewing the details, we will contact you about your consultation.",
+          formTitle: "Consultation Request Form",
+          formDesc: 'Fields marked with <span style="color:#B3261E">*</span> are required. Do not share sensitive data you do not need to in your first message.',
+          fNameLabel: "Full name", fNamePh: "Write your full name",
+          fPhoneLabel: "Phone number", fPhonePh: "Write your phone number",
+          fDeptLabel: "Branch of law", fDeptPlaceholder: "— Choose a section —",
+          fMsgLabel: "Case details", fMsgPh: "Briefly explain your case: what happened? When? And what exactly do you want to know?",
+          sendWa: "Send via WhatsApp",
+          sendMailBtn: "Send via email",
+          formNote: "When you press send, a ready message with your request opens in WhatsApp or your email app — review it, then send it yourself.",
+          disclaimer: "<strong>Important notice:</strong> All content published on this website and on our pages is general legal awareness. It is not legal advice and does not replace consulting a lawyer about your specific case, as every incident has its own circumstances and details.",
+          footBrandSub: "Lawyer & Legal Consultant — Kuwait City",
+          footDesc: "A daily legal insight with the text of the article and the Court of Cassation judgment number, in simple Kuwaiti language that explains your rights and duties without complication.",
+          footDeptsTitle: "Branches of Law",
+          footLinksTitle: "Quick Links",
+          flConsult: "Request a consultation",
+          flFb: "Our Facebook page",
+          flTt: "Our TikTok account",
+          flIg: "Our Instagram account",
+          callLabel: "Call:",
+          footRights: "© Alqanun Balkuwaiti — All rights reserved.",
+          footDisclaimer: "Content is general awareness, not legal advice.",
+          waAria: "Contact us on WhatsApp",
+          waLabel: "Chat on WhatsApp"
+        }
+      };
+
+      function setLang(next){
+        lang = next;
+        try { window.localStorage.setItem("qbk-lang", next); } catch (e) {}
+        var dict = I18N[next];
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === "en" ? "ltr" : "rtl";
+        document.title = dict.docTitle;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+          var k = el.getAttribute("data-i18n");
+          if (dict[k] != null) el.textContent = dict[k];
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function(el){
+          var k = el.getAttribute("data-i18n-html");
+          if (dict[k] != null) el.innerHTML = dict[k];
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function(el){
+          var k = el.getAttribute("data-i18n-ph");
+          if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-alt]"), function(el){
+          var k = el.getAttribute("data-i18n-alt");
+          if (dict[k] != null) el.setAttribute("alt", dict[k]);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function(el){
+          var k = el.getAttribute("data-i18n-aria");
+          if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
+        });
+        var toggle = document.getElementById("langToggle");
+        if (toggle) {
+          toggle.textContent = next === "en" ? "العربي" : "English";
+          toggle.setAttribute("aria-label", next === "en" ? "التبديل إلى العربية" : "Switch language to English");
+        }
+        renderDepts();
+        renderFootDepts();
+        renderDeptOptions();
+        renderFaqs();
+        renderLibrary();
+        applySearch(searchInput ? searchInput.value : "");
+        setPageTitle();
+      }
+      var __langToggle = document.getElementById("langToggle");
+      if (__langToggle) __langToggle.addEventListener("click", function(){
+        setLang(lang === "en" ? "ar" : "en");
+      });
+      if (lang === "en") setLang("en"); else setPageTitle();
+      applyPageQuery();
+    
