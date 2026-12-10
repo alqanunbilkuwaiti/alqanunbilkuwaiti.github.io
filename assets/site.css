@@ -95,7 +95,7 @@
       .brand .b-name{font-family:"Cairo",sans-serif;font-weight:800;font-size:clamp(1.02rem, 0.95rem + 0.6vw, 1.28rem);line-height:1.2}
       .brand .b-name{white-space:nowrap}
       .brand .b-sub{display:block;font-size:.78rem;color:#C8D4E0;line-height:1.3;white-space:nowrap}
-      nav.main{margin-inline-start:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+      nav.main{margin-inline-start:auto;display:flex;align-items:center;gap:10px 2px;flex-wrap:wrap}
       nav.main a{
         color:#E9EEF3;text-decoration:none;font-weight:500;font-size:.98rem;
         padding:10px 13px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center;
@@ -123,7 +123,7 @@
       /* ---------- Hero ---------- */
       .hero{background:var(--navy-deep);color:#fff;position:relative;overflow:hidden}
       .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,38px);align-items:center;padding-block:clamp(32px,6vw,58px)}
-      .hero h1{font-size:clamp(1.7rem, 1.15rem + 3.2vw, 2.55rem);font-weight:900;color:#fff}
+      .hero h1{font-size:clamp(1.7rem, 1.15rem + 3.2vw, 2.55rem);font-weight:900;color:#fff;line-height:1.5}
       .hero h1 .gold{color:var(--gold-2)}
       .hero .lede{margin-top:14px;font-size:clamp(1rem, 0.95rem + 0.35vw, 1.13rem);color:#D5DEE7;max-width:34em}
       .hero .slogan{
