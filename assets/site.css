@@ -602,3 +602,57 @@ footer.site h3::after{content:"";display:block;width:36px;height:3px;background:
 /* عدّاد زيارات الموقع في التذييل — يظهر فقط بعد تحميل الرقم */
 .foot-bottom [hidden]{display:none}
 .foot-bottom .visitor-count b{color:var(--gold);font-weight:700}
+
+      /* ---------- بوابة القانون بالكويتي ---------- */
+      .portal-verify{
+        display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+        border:1.5px solid var(--gold);color:var(--navy);background:var(--gold-soft);
+        border-radius:999px;padding:7px 16px;font-family:"Cairo",sans-serif;font-weight:700;font-size:.95rem;
+      }
+      @media (prefers-color-scheme: dark){.portal-verify{color:var(--gold-2);background:rgba(201,162,39,.15)}}
+      .portal-verify svg{width:18px;height:18px}
+      .portal-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+      .portal-card{
+        background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        padding:clamp(16px,4vw,24px);box-shadow:var(--shadow-sm);
+      }
+      .portal-card h3{font-size:1.25rem;font-weight:800}
+      .portal-card .f-field{margin-top:14px}
+      .auth-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+      .portal-soon{
+        margin-top:14px;border:1.5px dashed var(--gold);border-radius:10px;padding:12px 16px;
+        background:var(--gold-soft);color:var(--ink);font-size:.95rem;
+      }
+      @media (prefers-color-scheme: dark){.portal-soon{background:rgba(201,162,39,.12)}}
+      .auth-error{
+        margin-top:14px;border:1.5px solid #B3261E;border-radius:10px;padding:12px 16px;
+        background:rgba(179,38,30,.07);color:var(--ink);font-size:.95rem;
+      }
+      .acct-list{display:grid;gap:10px;margin-top:14px}
+      .acct-list>div{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:4px 14px;align-items:baseline}
+      .acct-list dt{font-weight:700;font-size:.93rem;color:var(--ink-soft)}
+      .acct-list dd{margin:0;overflow-wrap:break-word}
+      .sub-badge{font-family:"Cairo",sans-serif;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 12px;line-height:1.6}
+      .sub-badge.on{background:var(--wa);color:#fff}
+      .sub-badge.off{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line-strong)}
+      .portal-preview{
+        margin-top:10px;border-inline-start:3px solid var(--gold);background:var(--surface-2);
+        border-radius:8px;padding:12px 16px;
+      }
+      .portal-preview p{font-size:.93rem;color:var(--ink-soft);text-align:justify;text-justify:inter-word}
+      .portal-locked-note{
+        display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+        margin-top:22px;border:1.5px solid var(--gold);border-radius:12px;padding:14px 18px;
+        background:var(--gold-soft);font-size:.95rem;
+      }
+      @media (prefers-color-scheme: dark){.portal-locked-note{background:rgba(201,162,39,.12)}}
+      .portal-subhead{font-size:1.25rem;font-weight:800;margin-top:34px;color:var(--navy)}
+      @media (prefers-color-scheme: dark){.portal-subhead{color:#fff}}
+      .portal-subdesc{color:var(--ink-soft);margin-top:4px}
+      .portal-type-label{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+      .portal-type-sel{
+        border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface-2);
+        padding:9px 12px;font-size:.95rem;color:var(--ink);min-height:44px;
+      }
+      #portalEmpty h3{font-size:1.1rem;font-weight:800;color:var(--navy)}
+      @media (prefers-color-scheme: dark){#portalEmpty h3{color:var(--gold-2)}}

@@ -1542,13 +1542,13 @@
          صفحة «نتائج البحث» (#search) تعرض الأقسام والأسئلة وملفات المكتبة المطابقة معًا. */
       var ROUTE_LABEL = {
         home: "navHome", about: "navAbout", departments: "navDepts", latest: "navLatest", faq: "navFaq",
-        library: "navLibrary", follow: "navFollow", consult: "navConsult", search: "searchResultsTitle"
+        library: "navLibrary", portal: "navPortal", follow: "navFollow", consult: "navConsult", search: "searchResultsTitle"
       };
       var PAGE = document.body.getAttribute("data-page") || "home";
       /* وصف كل صفحة (SEO) بالعربي والإنجليزي — يُبدَّل مع اللغة */
       var PAGE_META = { home:"metaDesc", about:"metaDescAbout", departments:"metaDescDepts",
         latest:"metaDescLatest", faq:"metaDescFaq", library:"metaDescLibrary",
-        follow:"metaDescFollow", consult:"metaDescConsult" };
+        follow:"metaDescFollow", consult:"metaDescConsult", portal:"metaDescPortal" };
       function setSeoMeta(){
         if (typeof I18N === "undefined" || !I18N[lang]) return;
         var dict = I18N[lang];
@@ -1587,6 +1587,7 @@
           metaDescLatest: "أحدث مواضيعنا في القانون الكويتي: مواد قانونية مبسطة باللهجة الكويتية مع نص المادة ورقم حكم التمييز، تُحدَّث يوميًا.",
           metaDescFaq: "الأسئلة الشائعة في القانون الكويتي: إجابات مبسطة عن قانون العمل والإيجارات والأحوال الشخصية والمرور وغيرها، بنص المادة وحكم التمييز.",
           metaDescLibrary: "المكتبة القانونية: ملفات القوانين والتشريعات الكويتية وتعديلاتها بصيغة PDF — الدستور وقانون العمل والمدني والجزائي وغيرها — للاطلاع والتنزيل مجانًا.",
+          metaDescPortal: "بوابة القانون بالكويتي — مكتبة المذكرات والصيغ القانونية: مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت، منقّحة ومنسقة ومتحققة، مع معاينة مجانية والملف الكامل للمشتركين.",
           metaDescFollow: "تابع «القانون بالكويتي» على فيسبوك وتيك توك وإنستغرام: معلومة قانونية يومية بنص المادة ورقم حكم التمييز.",
           metaDescConsult: "اطلب استشارة قانونية من «القانون بالكويتي»: تواصل معنا عبر واتساب أو الهاتف أو البريد الإلكتروني، وسنرد عليك في أقرب وقت.",
           city: "مدينة الكويت",
@@ -1603,6 +1604,7 @@
           navFollow: "تابعنا",
           navDesign: "الهوية البصرية",
           navLibrary: "المكتبة القانونية",
+          navPortal: "بوابة القانون بالكويتي",
           libTitle: "المكتبة القانونية",
           libDesc: "ملفات القوانين والتشريعات الكويتية وتعديلاتها بصيغة PDF، وأحكام صدرت لنا — تُحدَّث المكتبة يوميًا بكل جديد، وكل ملف متاح للاطلاع بضغطة واحدة.",
           libFiltersAria: "تصنيفات المكتبة",
@@ -2143,6 +2145,7 @@
           metaDescLatest: "Our latest topics in Kuwaiti law: legal articles explained simply in Kuwaiti dialect, with the article text and Court of Cassation judgment number, updated daily.",
           metaDescFaq: "Frequently asked questions about Kuwaiti law: simple answers on labour law, rentals, personal status, traffic and more, with the article text and Court of Cassation judgments.",
           metaDescLibrary: "The Legal Library: Kuwaiti laws, legislation and amendments as PDF files — the Constitution, Labour Law, Civil Code, Penal Code and more — free to view and download.",
+          metaDescPortal: "Al-Qanun Bil-Kuwaiti Portal — library of legal memos and forms: memos, petitions, bundles and judgments from real legal practice in Kuwait, redacted, formatted and verified, with a free preview and the full file for subscribers.",
           metaDescFollow: "Follow Alqanun Balkuwaiti on Facebook, TikTok and Instagram: a daily legal insight with the article text and the Court of Cassation judgment number.",
           metaDescConsult: "Request a legal consultation from Alqanun Balkuwaiti: reach us on WhatsApp, by phone or by email, and we will reply as soon as possible.",
           city: "Kuwait City",
@@ -2159,6 +2162,7 @@
           navFollow: "Follow Us",
           navDesign: "Brand Identity",
           navLibrary: "Legal Library",
+          navPortal: "Al-Qanun Portal",
           libTitle: "Legal Library",
           libDesc: "Kuwaiti laws, legislation and their amendments in PDF format, plus judgments issued in our favour — the library is updated daily with everything new, and every file opens with a single click.",
           libFiltersAria: "Library categories",
@@ -2729,6 +2733,7 @@
         renderDeptOptions();
         renderFaqs();
         renderLibrary();
+        if (typeof window.renderPortal === "function") window.renderPortal();
         renderTopicShares();
         applySearch(searchInput ? searchInput.value : "");
         setPageTitle();
