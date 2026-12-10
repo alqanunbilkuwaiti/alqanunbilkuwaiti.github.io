@@ -1,23 +1,22 @@
 /* ============================================================
    إعدادات Firebase — بوابة القانون بالكويتي
    ------------------------------------------------------------
-   تُملأ هذه القيم بعد إنشاء مشروع Firebase من متصفح المستخدم:
-   console.firebase.google.com ← مشروع qanun-bilkuwaiti ←
-   إعدادات المشروع ← تطبيقاتك ← تطبيق ويب ← نسخ الإعدادات هنا.
+   مشروع Firebase: qanun-bilkuwaiti (خطة Spark المجانية).
    مفاتيح الويب هنا عامة بطبيعتها وليست سرًا؛ الأمان الحقيقي يأتي
    من قواعد Firestore وStorage، وليس من هذه القيم.
-   حتى تُملأ القيم، تبقى البوابة في وضع «قريبًا» (التسجيل متوقف
-   مؤقتًا، وزر الاشتراك عبر واتساب يعمل كالمعتاد).
+   أُنشئ المشروع وفُعّل التسجيل (بريد/كلمة مرور + Google) وقاعدة
+   Firestore بقواعدها بتاريخ 2026-12-10. Storage لم يُنشأ بعد —
+   يتطلب خطة Blaze؛ يُستكمل عند تجهيز الملفات المدفوعة.
    ============================================================ */
 (function () {
   "use strict";
-  window.QBK_FIREBASE_CONFIGURED = false;
+  window.QBK_FIREBASE_CONFIGURED = true;
   window.QBK_FIREBASE_CONFIG = {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyBig2f71h4GkTtaBV-RUFWETtDZVzU4byU",
+    authDomain: "qanun-bilkuwaiti.firebaseapp.com",
+    projectId: "qanun-bilkuwaiti",
+    storageBucket: "qanun-bilkuwaiti.firebasestorage.app",
+    messagingSenderId: "990096784736",
+    appId: "1:990096784736:web:ff4122974330f57c56b205"
   };
 })();
