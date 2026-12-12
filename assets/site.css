@@ -94,7 +94,6 @@
       .brand .mark svg{width:27px;height:27px;animation:mark-spin 10s linear infinite;transform-origin:center}
       @keyframes mark-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
       .brand:hover .mark svg{animation-play-state:paused}
-      @media (prefers-reduced-motion:reduce){.brand .mark svg{animation:none}}
       .brand .b-name{font-family:"Cairo",sans-serif;font-weight:800;font-size:clamp(1.02rem, 0.95rem + 0.6vw, 1.28rem);line-height:1.2}
       .brand .b-name{white-space:nowrap}
       .brand .b-sub{display:block;font-size:.78rem;color:#C8D4E0;line-height:1.3;white-space:nowrap}
