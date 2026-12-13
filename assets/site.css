@@ -498,7 +498,10 @@
       }
       @media (max-width:560px){
         body{font-size:16px}
-        .hero .slogan{display:flex;width:100%;justify-content:center;border-radius:18px;padding:10px 16px;font-size:.9rem;line-height:1.75}
+        .hero .slogan{display:flex;width:100%;justify-content:center;gap:7px;border-radius:18px;padding:9px 10px;font-size:.82rem;line-height:1.6}
+        .hero .slogan>span{white-space:nowrap}
+        html[lang="en"] .hero .slogan{font-size:.74rem}
+        html[lang="en"] .hero .slogan>span{white-space:normal;text-wrap:balance}
         .hero-cta .btn{flex:1 1 auto}
         .daily{grid-template-columns:1fr}
         .daily .stamp{width:60px;height:60px}
@@ -517,6 +520,10 @@
         .pdf-head h3{font-size:.95rem}
         .pdf-tools .btn{padding:8px 12px}
         .disclaimer,.lib-note{padding:14px 16px}
+      }
+      @media (max-width:360px){
+        .hero .slogan{gap:5px;padding:8px;font-size:.72rem}
+        .hero .slogan svg{width:14px;height:14px}
       }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
