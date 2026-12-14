@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=20261214l" />
+    <link rel="stylesheet" href="assets/site.css?v=20261214n" />
   
     <!-- ============================================================
          إحصائيات الزوار — Visitor analytics
@@ -200,10 +200,46 @@
             </article>
 
             <!-- رسوم الدعوى -->
-            <article class="tool-card">
-              <h3 data-ar="رسوم الدعوى وكفالات الطعن" data-en="Court Fees &amp; Appeal Deposits">رسوم الدعوى وكفالات الطعن</h3>
-              <p class="tool-src" data-ar="لا جدول رسوم في قوانين مكتبتنا — والموثق نصًا ما يلي" data-en="No fee schedule in our library laws — what the texts do state is below">لا جدول رسوم في قوانين مكتبتنا — والموثق نصًا ما يلي</p>
-              <p data-ar="راجعنا قوانين المكتبة القانونية بالموقع فلم نجد فيها جدولًا أو نسبة لحساب رسوم رفع الدعوى، لذلك لا نعرض حاسبة رسوم حتى لا نخترع أرقامًا؛ تُقدَّر الرسوم عند قيد الدعوى لدى إدارة كتاب المحكمة المختصة. والموثق نصًا: الدعاوى التي يرفعها العمال أو المستحقون عنهم معفاة من الرسوم القضائية، مع جواز الحكم بالمصروفات عند رفضها (قانون العمل 6/2010، مادة 144). أما كفالات الطعن فهي مبالغ تودع على سبيل الكفالة لا رسوم: الاستئناف 50 دينارًا إن صدر الحكم من محكمة جزئية و100 إن صدر من المحكمة الكلية (مرافعات 38/1980، مادة 137)، والتماس إعادة النظر 50 أو 150 دينارًا بحسب المحكمة (مادة 150)، والطعن بالتمييز 250 دينارًا أو 500 بحسب المحكمة مصدرة الحكم (مادة 153)، وتعفى الحكومة ومن يعفون من الرسوم القضائية، وتُصادر الكفالة في الأحوال المنصوص عليها." data-en="We reviewed the laws in the site's Legal Library and found no schedule or percentage for computing filing fees, so we do not offer a fee calculator rather than invent figures; fees are assessed when the claim is filed with the competent court's registry. What the texts do state: claims brought by workers or their beneficiaries are exempt from court fees, though costs may be awarded if the claim is dismissed (Labour Law 6/2010, Art. 144). Appeal deposits are security, not fees: appeal KD 50 (partial court) or KD 100 (Court of First Instance) (Civil Procedure 38/1980, Art. 137); reconsideration KD 50 or KD 150 depending on the court (Art. 150); cassation KD 250 or KD 500 depending on the issuing court (Art. 153). The government and those exempt from court fees are exempt, and the deposit is forfeited in the cases stated in the law.">راجعنا قوانين المكتبة القانونية بالموقع فلم نجد فيها جدولًا أو نسبة لحساب رسوم رفع الدعوى، لذلك لا نعرض حاسبة رسوم حتى لا نخترع أرقامًا؛ تُقدَّر الرسوم عند قيد الدعوى لدى إدارة كتاب المحكمة المختصة. والموثق نصًا: الدعاوى التي يرفعها العمال أو المستحقون عنهم معفاة من الرسوم القضائية، مع جواز الحكم بالمصروفات عند رفضها (قانون العمل 6/2010، مادة 144). أما كفالات الطعن فهي مبالغ تودع على سبيل الكفالة لا رسوم: الاستئناف 50 دينارًا إن صدر الحكم من محكمة جزئية و100 إن صدر من المحكمة الكلية (مرافعات 38/1980، مادة 137)، والتماس إعادة النظر 50 أو 150 دينارًا بحسب المحكمة (مادة 150)، والطعن بالتمييز 250 دينارًا أو 500 بحسب المحكمة مصدرة الحكم (مادة 153)، وتعفى الحكومة ومن يعفون من الرسوم القضائية، وتُصادر الكفالة في الأحوال المنصوص عليها.</p>
+            <article class="tool-card tools-wide" id="courtFees">
+              <h3 data-ar="الرسوم القضائية — حاسبة وجداول" data-en="Court Fees — Calculator &amp; Tables">الرسوم القضائية — حاسبة وجداول</h3>
+              <p class="tool-src" data-ar="حسب جدول الرسوم القضائية المعتمد لدينا عن آخر التعديلات على الرسوم القضائية" data-en="Per the approved court-fee schedule held by us on the latest amendments to court fees">حسب جدول الرسوم القضائية المعتمد لدينا عن آخر التعديلات على الرسوم القضائية</p>
+              <p data-ar="القاعدة: إذا كانت الدعوى تتضمن طلبًا ماليًا تُستوفى رسوم نسبية من قيمة المبلغ المطالب به حسب الشرائح التالية، وإذا كانت قيمة الدعوى غير محددة يُفرض رسم ثابت قدره 10 دنانير. أما الدعوى غير المالية فيُدفع عنها الرسم الثابت حسب المحكمة، وقد يجتمع النسبي والثابت إذا وُجدت طلبات أخرى كطلب تعيين خبير." data-en="The rule: where a claim includes a monetary request, a proportional fee is charged on the amount claimed per the brackets below; if the claim's value is unspecified, a fixed fee of KD 10 applies. A non-monetary claim pays the fixed fee for its court, and proportional and fixed fees may combine where there are other requests, such as appointing an expert.">القاعدة: إذا كانت الدعوى تتضمن طلبًا ماليًا تُستوفى رسوم نسبية من قيمة المبلغ المطالب به حسب الشرائح التالية، وإذا كانت قيمة الدعوى غير محددة يُفرض رسم ثابت قدره 10 دنانير. أما الدعوى غير المالية فيُدفع عنها الرسم الثابت حسب المحكمة، وقد يجتمع النسبي والثابت إذا وُجدت طلبات أخرى كطلب تعيين خبير.</p>
+              <table class="dl-table">
+                <thead><tr><th data-ar="الحالة" data-en="Case">الحالة</th><th data-ar="قيمة المطالبة" data-en="Amount claimed">قيمة المطالبة</th><th data-ar="النسبة المستحقة" data-en="Fee due">النسبة المستحقة</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td data-ar="من 1 إلى 200 د.ك" data-en="KD 1 to 200">من 1 إلى 200 د.ك</td><td data-ar="10 دنانير ثابتة" data-en="Fixed KD 10">10 دنانير ثابتة</td></tr>
+                  <tr><td>2</td><td data-ar="من 201 حتى 30,000" data-en="201 to 30,000">من 201 حتى 30,000</td><td data-ar="5% من القيمة" data-en="5% of the amount">5% من القيمة</td></tr>
+                  <tr><td>3</td><td data-ar="من 30,001 حتى 150,000" data-en="30,001 to 150,000">من 30,001 حتى 150,000</td><td>3.5%</td></tr>
+                  <tr><td>4</td><td data-ar="من 150,001 حتى 500,000" data-en="150,001 to 500,000">من 150,001 حتى 500,000</td><td>2.5%</td></tr>
+                  <tr><td>5</td><td data-ar="من 500,001 حتى 5,000,000" data-en="500,001 to 5,000,000">من 500,001 حتى 5,000,000</td><td>1.5%</td></tr>
+                  <tr><td>6</td><td data-ar="أكثر من 5,000,000" data-en="Over 5,000,000">أكثر من 5,000,000</td><td>1%</td></tr>
+                </tbody>
+              </table>
+              <table class="dl-table">
+                <thead><tr><th data-ar="الحالة (رسم ثابت)" data-en="Case (fixed fee)">الحالة (رسم ثابت)</th><th data-ar="الرسم الثابت" data-en="Fixed fee">الرسم الثابت</th><th data-ar="مثال" data-en="Example">مثال</th></tr></thead>
+                <tbody>
+                  <tr><td data-ar="الدعاوى أمام المحكمة الكلية" data-en="Claims before the Court of First Instance">الدعاوى أمام المحكمة الكلية</td><td data-ar="100 د.ك" data-en="KD 100">100 د.ك</td><td data-ar="مثل دعوى إلغاء قرار إداري" data-en="e.g. annulment of an administrative decision">مثل دعوى إلغاء قرار إداري</td></tr>
+                  <tr><td data-ar="الدعاوى أمام المحكمة الجزئية" data-en="Claims before the partial court">الدعاوى أمام المحكمة الجزئية</td><td data-ar="100 د.ك" data-en="KD 100">100 د.ك</td><td data-ar="مثل نزاع إيجارات أقل من الحد الأعلى" data-en="e.g. a rent dispute below the upper limit">مثل نزاع إيجارات أقل من الحد الأعلى</td></tr>
+                  <tr><td data-ar="الدعاوى المستعجلة" data-en="Urgent claims">الدعاوى المستعجلة</td><td data-ar="150 د.ك" data-en="KD 150">150 د.ك</td><td data-ar="مثل قضايا إخلاء مستعجل" data-en="e.g. urgent eviction cases">مثل قضايا إخلاء مستعجل</td></tr>
+                  <tr><td data-ar="طلبات تعيين خبير" data-en="Expert-appointment requests">طلبات تعيين خبير</td><td data-ar="300 د.ك" data-en="KD 300">300 د.ك</td><td data-ar="إذا طلبت ندب خبير أثناء نظر الدعوى" data-en="If you request an expert during the case">إذا طلبت ندب خبير أثناء نظر الدعوى</td></tr>
+                </tbody>
+              </table>
+              <label for="feeKind" data-ar="نوع الدعوى أو الاستئناف" data-en="Type of claim or appeal">نوع الدعوى أو الاستئناف</label>
+              <select id="feeKind">
+                <option value="money" data-ar="مالية محددة القيمة — رسم نسبي حسب الشريحة" data-en="Monetary, specified amount — proportional fee by bracket">مالية محددة القيمة — رسم نسبي حسب الشريحة</option>
+                <option value="unspecified" data-ar="مالية غير محددة القيمة — 10 دنانير ثابتة" data-en="Monetary, unspecified amount — fixed KD 10">مالية غير محددة القيمة — 10 دنانير ثابتة</option>
+                <option value="kulliya" data-ar="غير مالية أمام المحكمة الكلية — 100 د.ك" data-en="Non-monetary, Court of First Instance — KD 100">غير مالية أمام المحكمة الكلية — 100 د.ك</option>
+                <option value="juziya" data-ar="غير مالية أمام المحكمة الجزئية — 100 د.ك" data-en="Non-monetary, partial court — KD 100">غير مالية أمام المحكمة الجزئية — 100 د.ك</option>
+                <option value="urgent" data-ar="دعوى مستعجلة — 150 د.ك" data-en="Urgent claim — KD 150">دعوى مستعجلة — 150 د.ك</option>
+              </select>
+              <div id="feeAmountField">
+                <label for="feeAmount" data-ar="قيمة المطالبة / المبلغ المحكوم به (د.ك)" data-en="Amount claimed / awarded (KD)">قيمة المطالبة / المبلغ المحكوم به (د.ك)</label>
+                <input id="feeAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="1100">
+              </div>
+              <label class="tools-check"><input id="feeExpert" type="checkbox"><span data-ar="يوجد طلب تعيين/ندب خبير إضافي — 300 د.ك" data-en="Additional expert-appointment request — KD 300">يوجد طلب تعيين/ندب خبير إضافي — 300 د.ك</span></label>
+              <div class="t-out" id="feeOut" aria-live="polite"></div>
+              <p data-ar="ملاحظات من الجدول المعتمد: إذا كانت الدعوى مالية تُدفع الرسوم النسبية فقط، أما غير المالية فتُدفع الرسوم الثابتة حسب المحكمة. ولو كانت الطلبات متنوعة يُحسب كل طلب منفصل لو له رسم ثابت إضافي (مثل ندب خبير). وتُسدد الرسوم خلال مدة الاستئناف حتى لا يتم شطبه، وتُحسب على المبلغ المحكوم به وليس قيمة الطلب الابتدائي فقط. مثال الجدول: مبلغ 1100 دينار يقع في الشريحة الثانية، فرسمه النسبي 5% من 1100 = 55 د.ك فقط." data-en="Notes from the approved schedule: a monetary claim pays the proportional fee only; a non-monetary claim pays the fixed fee for its court. Varied requests are each counted separately where they carry an additional fixed fee (such as an expert). Fees are paid within the appeal period so the appeal is not struck off, and are computed on the amount awarded, not only the initial claim. Schedule example: KD 1,100 falls in the second bracket, so its proportional fee is 5% of 1,100 = KD 55 only.">ملاحظات من الجدول المعتمد: إذا كانت الدعوى مالية تُدفع الرسوم النسبية فقط، أما غير المالية فتُدفع الرسوم الثابتة حسب المحكمة. ولو كانت الطلبات متنوعة يُحسب كل طلب منفصل لو له رسم ثابت إضافي (مثل ندب خبير). وتُسدد الرسوم خلال مدة الاستئناف حتى لا يتم شطبه، وتُحسب على المبلغ المحكوم به وليس قيمة الطلب الابتدائي فقط. مثال الجدول: مبلغ 1100 دينار يقع في الشريحة الثانية، فرسمه النسبي 5% من 1100 = 55 د.ك فقط.</p>
+              <p data-ar="وتنبيه موثق نصًا: الدعاوى التي يرفعها العمال أو المستحقون عنهم معفاة من الرسوم القضائية، مع جواز الحكم بالمصروفات عند رفضها (قانون العمل 6/2010، مادة 144). أما كفالات الطعن فهي مبالغ تودع على سبيل الكفالة لا رسوم: الاستئناف 50 دينارًا إن صدر الحكم من محكمة جزئية و100 إن صدر من المحكمة الكلية (مرافعات 38/1980، مادة 137)، والتماس إعادة النظر 50 أو 150 دينارًا بحسب المحكمة (مادة 150)، والطعن بالتمييز 250 دينارًا أو 500 بحسب المحكمة مصدرة الحكم (مادة 153)، وتعفى الحكومة ومن يعفون من الرسوم القضائية، وتُصادر الكفالة في الأحوال المنصوص عليها." data-en="A documented note: claims brought by workers or their beneficiaries are exempt from court fees, though costs may be awarded if the claim is dismissed (Labour Law 6/2010, Art. 144). Appeal deposits are security, not fees: appeal KD 50 (partial court) or KD 100 (Court of First Instance) (Civil Procedure 38/1980, Art. 137); reconsideration KD 50 or KD 150 depending on the court (Art. 150); cassation KD 250 or KD 500 depending on the issuing court (Art. 153). The government and those exempt from court fees are exempt, and the deposit is forfeited in the cases stated in the law.">وتنبيه موثق نصًا: الدعاوى التي يرفعها العمال أو المستحقون عنهم معفاة من الرسوم القضائية، مع جواز الحكم بالمصروفات عند رفضها (قانون العمل 6/2010، مادة 144). أما كفالات الطعن فهي مبالغ تودع على سبيل الكفالة لا رسوم: الاستئناف 50 دينارًا إن صدر الحكم من محكمة جزئية و100 إن صدر من المحكمة الكلية (مرافعات 38/1980، مادة 137)، والتماس إعادة النظر 50 أو 150 دينارًا بحسب المحكمة (مادة 150)، والطعن بالتمييز 250 دينارًا أو 500 بحسب المحكمة مصدرة الحكم (مادة 153)، وتعفى الحكومة ومن يعفون من الرسوم القضائية، وتُصادر الكفالة في الأحوال المنصوص عليها.</p>
             </article>
 
             <!-- مهل الطعن -->
@@ -320,7 +356,7 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261214l"></script>
-    <script src="assets/tools.js?v=20261214l"></script>
-  <script src="assets/pwa-register.js?v=20261214l" defer></script></body>
+    <script src="assets/site.js?v=20261214n"></script>
+    <script src="assets/tools.js?v=20261214n"></script>
+  <script src="assets/pwa-register.js?v=20261214n" defer></script></body>
 </html>

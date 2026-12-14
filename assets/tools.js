@@ -17,7 +17,10 @@
       lastDay: "آخر يوم (قبل تعديل العطلة)", adjusted: "آخر يوم بعد امتداد العطلة التقديري", remaining: "المتبقي من اليوم",
       days: "يوم", passed: "انقضت هذه المهلة وفق التاريخ المدخل — راجع محاميًا فورًا للتحقق من بدء سريانها.",
       today: "اليوم هو آخر يوم وفق الحساب التقديري.", distance: "أُضيف ميعاد مسافة 60 يومًا (مادة 18 مرافعات).",
-      enter: "أدخل القيم لعرض النتيجة.", invalid: "تحقق من القيم المدخلة (أرقام موجبة وتاريخ صحيح)."
+      enter: "أدخل القيم لعرض النتيجة.", invalid: "تحقق من القيم المدخلة (أرقام موجبة وتاريخ صحيح).",
+      feeBracket: "الشريحة المطبقة", feeBase: "الرسم الأساسي", feeExpertRow: "طلب تعيين خبير (إضافي)", feeTotal: "إجمالي الرسم التقديري",
+      feeFixed10: "رسم ثابت 10 دنانير (قيمة غير محددة أو شريحة 1–200)",
+      feeNote: "حسب جدول الرسوم القضائية المعتمد لدينا؛ تُسدد الرسوم خلال مدة الاستئناف حتى لا يتم شطبه، وتُحسب على المبلغ المحكوم به لا قيمة الطلب الابتدائي فقط."
     },
     en: {
       kd: "KD", dailyWage: "Computed daily wage", first5: "First five years", after5: "Subsequent years",
@@ -30,7 +33,10 @@
       lastDay: "Last day (before holiday extension)", adjusted: "Last day after estimated holiday extension", remaining: "Remaining from today",
       days: "day(s)", passed: "This period has lapsed on the date entered — consult a lawyer immediately to verify when it started running.",
       today: "Today is the last day on this estimated calculation.", distance: "60-day distance period added (Civil Procedure Art. 18).",
-      enter: "Enter values to see the result.", invalid: "Check the values entered (positive numbers and a valid date)."
+      enter: "Enter values to see the result.", invalid: "Check the values entered (positive numbers and a valid date).",
+      feeBracket: "Bracket applied", feeBase: "Base fee", feeExpertRow: "Expert-appointment request (additional)", feeTotal: "Estimated total fee",
+      feeFixed10: "Fixed KD 10 (unspecified amount, or the 1–200 bracket)",
+      feeNote: "Per the approved court-fee schedule held by us; fees are paid within the appeal period so the appeal is not struck off, and are computed on the amount awarded, not only the initial claim."
     }
   };
 
@@ -152,7 +158,36 @@
     out.innerHTML = html;
   }
 
-  function recalc() { calcEOS(); calcLeave(); calcNotice(); calcFixed(); calcDeadline(); }
+
+  /* ===== الرسوم القضائية: جدول الرسوم المعتمد لدينا (آخر التعديلات) =====
+     نسبي: 1-200 ثابت 10؛ 201-30,000 ‏5%؛ 30,001-150,000 ‏3.5%؛
+     150,001-500,000 ‏2.5%؛ 500,001-5,000,000 ‏1.5%؛ أكثر 1%.
+     غير محددة القيمة 10؛ ثابت: كلية 100، جزئية 100، مستعجلة 150، خبير 300 إضافي. */
+  function calcFees() {
+    var out = $("feeOut"); if (!out) return;
+    var t = T[lang], kind = $("feeKind").value;
+    $("feeAmountField").hidden = kind !== "money";
+    var base, bracket;
+    if (kind === "money") {
+      var amt = num("feeAmount");
+      if (!(amt > 0)) { out.innerHTML = note(t.enter); return; }
+      if (amt <= 200) { base = 10; bracket = t.feeFixed10; }
+      else if (amt <= 30000) { base = amt * 0.05; bracket = "5%"; }
+      else if (amt <= 150000) { base = amt * 0.035; bracket = "3.5%"; }
+      else if (amt <= 500000) { base = amt * 0.025; bracket = "2.5%"; }
+      else if (amt <= 5000000) { base = amt * 0.015; bracket = "1.5%"; }
+      else { base = amt * 0.01; bracket = "1%"; }
+    } else if (kind === "unspecified") { base = 10; bracket = t.feeFixed10; }
+    else if (kind === "urgent") { base = 150; bracket = fmt(150) + " " + t.kd; }
+    else { base = 100; bracket = fmt(100) + " " + t.kd; }
+    var expert = $("feeExpert").checked ? 300 : 0;
+    out.innerHTML = row(t.feeBracket, bracket) + row(t.feeBase, fmt(base) + " " + t.kd)
+      + (expert ? row(t.feeExpertRow, fmt(expert) + " " + t.kd) : "")
+      + '<div class="t-total"><span>' + t.feeTotal + '</span><b>' + fmt(base + expert) + " " + t.kd + "</b></div>"
+      + note(t.feeNote) + note(DISCLAIMER[lang]);
+  }
+
+  function recalc() { calcEOS(); calcLeave(); calcNotice(); calcFixed(); calcFees(); calcDeadline(); }
   function applyLang(next) {
     lang = next;
     document.querySelectorAll("[data-ar]").forEach(function (el) {
@@ -169,7 +204,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    ["eosType", "eosReason", "noticeType", "dlKind"].forEach(function (id) { $(id).addEventListener("change", recalc); });
+    ["eosType", "eosReason", "noticeType", "dlKind", "feeKind"].forEach(function (id) { $(id).addEventListener("change", recalc); });
     document.querySelectorAll(".tools input").forEach(function (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); });
     $("eosType").addEventListener("change", function () {
       var m = this.value === "monthly";
