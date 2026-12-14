@@ -556,8 +556,7 @@
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         .btn,.dept,.faq summary .chev{transition:none}
-        .hero-art .hero-scales,.hero-birds .bird,.hero-birds .bird svg,.hero-glow{animation:none}
-        .hero-birds{display:none}
+        /* حركات الهيرو هادئة وبطلب صاحب الموقع صراحة، فتبقى عاملة حتى مع تقليل الحركة */
       }
     
       /* ---------- نتائج البحث (صفحات منفصلة) ---------- */
