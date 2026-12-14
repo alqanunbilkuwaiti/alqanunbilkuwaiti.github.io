@@ -71,10 +71,11 @@
   function showBar(text, onAction) {
     hideBar();
     bar = document.createElement("div");
+    bar.className = "qbk-pwa-bar";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", text);
     bar.style.cssText =
-      "position:fixed;inset-inline:12px;bottom:12px;z-index:90;max-width:520px;" +
+      "position:fixed;inset-inline:12px;bottom:calc(96px + env(safe-area-inset-bottom, 0px));z-index:90;max-width:520px;" +
       "margin-inline:auto;display:flex;gap:10px;align-items:center;" +
       "background:#0B2C4A;color:#fff;border:1px solid #C9A227;border-radius:14px;" +
       "padding:12px 14px;box-shadow:0 10px 30px rgba(11,44,74,.35);" +

@@ -817,6 +817,8 @@ footer.site h3::after{content:"";display:block;width:36px;height:3px;background:
         padding:8px 14px 11px;background:var(--surface-2);color:var(--ink-soft);
         font-size:.76rem;line-height:1.55;border-top:1px solid var(--line);
       }
+      /* شريط التثبيت فوق الأزرار العائمة، ويختفي عند فتح لوحة المساعد */
+      body:has(.qbk-asst-panel:not([hidden])) .qbk-pwa-bar{display:none!important}
       @media (max-width:560px){
         .qbk-asst-btn{inset-inline-end:16px;bottom:16px;width:54px;height:54px}
         .qbk-asst-panel{inset-inline-end:12px;bottom:82px;width:calc(100vw - 24px);max-height:calc(100dvh - 98px)}
