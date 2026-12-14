@@ -755,9 +755,11 @@ footer.site h3::after{content:"";display:block;width:36px;height:3px;background:
         border-radius:999px;padding:1px 8px;white-space:nowrap;line-height:1.5;
       }
       [dir="ltr"] .qbk-asst-beta{transform:translateX(-50%)}
+      .qbk-asst-head>div{flex:1;min-width:0}
+      .qbk-asst-title{display:flex!important;align-items:center;gap:14px;flex-wrap:nowrap}
       .qbk-asst-beta-chip{
         background:var(--gold);color:var(--navy-deep);font-size:.68rem;font-weight:800;
-        border-radius:999px;padding:1px 9px;vertical-align:middle;white-space:nowrap;
+        border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none;line-height:1.5;
       }
       .qbk-asst-forward{color:var(--wa-dark);font-weight:700;font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
       @media (prefers-color-scheme: dark){.qbk-asst-forward{color:#5BD98A}}

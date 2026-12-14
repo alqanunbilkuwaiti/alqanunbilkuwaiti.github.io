@@ -3696,24 +3696,20 @@
           .catch(function(){ /* العدّاد اختياري: يبقى مخفياً عند أي مشكلة */ });
       })();
 
-      /* ============ المساعد الذكي — Smart assistant ============
-         يرد من محتوى الموقع نفسه فقط (الموضوعات والأسئلة الشائعة والمكتبة)
-         ببحث واسترجاع داخل المتصفح: بلا مفاتيح API وبلا تكلفة،
-         ولا تُرسل أسئلة الزوار إلى أي جهة. إن لم يجد في المحتوى قال ذلك
-         ووجّه للاستشارة عبر واتساب. الرد توعية عامة وليست استشارة. */
+      /* ============ المساعد الذكي — Smart assistant ============ */
       (function initAssistant(){
         if (document.getElementById("qbkAssistantBtn")) return;
         var WA = "96551795131";
         var STR = {
           ar: {
             btn: "المساعد الذكي", beta: "تحت التجربة", title: "المساعد الذكي",
-            sub: "مساعد القانون بالكويتي — يرد من محتوى الموقع: الموضوعات والأسئلة الشائعة والمكتبة",
-            greet: "أهلًا بك في «القانون بالكويتي». هذا المساعد تحت التجربة، وقد لا يكون رده دقيقًا أو مقنعًا دائمًا.  اسألني عن أي موضوع قانوني منشور في الموقع، مثل الإجازة السنوية أو الشيك بدون رصيد أو زيادة الإيجار، وسأجيبك من محتوى الموقع مع رابط الموضوع.",
+            sub: "مساعد القانون بالكويتي — اسأل عن موضوعك القانوني",
+            greet: "أهلًا بك في «القانون بالكويتي». هذا المساعد تحت التجربة، وقد لا يكون رده دقيقًا أو مقنعًا دائمًا. اسألني عن أي موضوع قانوني، مثل الإجازة السنوية أو الشيك بدون رصيد أو زيادة الإيجار، وسأجيبك مع رابط الموضوع.",
             ph: "اكتب سؤالك القانوني…", send: "إرسال", close: "إغلاق المساعد",
-            disclaimer: "تنبيه: ردود المساعد توعية قانونية عامة من محتوى الموقع، وليست استشارة قانونية لحالتك.",
-            found: "من محتوى الموقع:", more: "موضوعات ذات صلة:", readMore: "اقرأ الموضوع كاملًا",
+            disclaimer: "تنبيه: ردود المساعد توعية قانونية عامة، وليست استشارة قانونية لحالتك.",
+            found: "الموضوع الأقرب لسؤالك:", more: "موضوعات ذات صلة:", readMore: "اقرأ الموضوع كاملًا",
             faqLink: "افتح السؤال في الأسئلة الشائعة", libLink: "افتح في المكتبة القانونية",
-            notFound: "لم أجد في محتوى الموقع ما يجيب عن سؤالك، ولا أخترع إجابات. يمكنك مراسلتنا واتساب لطلب استشارة، أو جرّب صياغة أخرى بكلمات أبسط.",
+            notFound: "لم أجد إجابة دقيقة عن سؤالك. يمكنك مراسلتنا واتساب لطلب استشارة، أو جرّب صياغة أخرى بكلمات أبسط.",
             wa: "اطلب استشارة عبر واتساب", waMsg: "السلام عليكم، عندي سؤال قانوني: ",
             chips: ["كم يوم إجازتي السنوية؟", "شيك بدون رصيد، ما العقوبة؟", "هل يجوز رفع الإيجار؟", "فصلوني من العمل، ما حقوقي؟", "مكافأة نهاية الخدمة كيف تُحسب؟"],
             kindTopic: "موضوع", kindFaq: "سؤال شائع", kindLib: "المكتبة القانونية",
@@ -3722,13 +3718,13 @@
           },
           en: {
             btn: "Smart Assistant", beta: "Beta", title: "Smart Assistant",
-            sub: "Alqanun Balkuwaiti assistant — answers from the site's own content: topics, FAQs and the legal library",
-            greet: "Welcome to Alqanun Balkuwaiti. This assistant is in beta and its replies may not always be accurate or convincing. Ask me about any legal topic published on the site — annual leave, a bounced cheque, a rent increase — and I will answer from the site's content with a link to the topic.",
+            sub: "Alqanun Balkuwaiti assistant — ask about your legal topic",
+            greet: "Welcome to Alqanun Balkuwaiti. This assistant is in beta and its replies may not always be accurate or convincing. Ask me about any legal topic — annual leave, a bounced cheque, a rent increase — and I will answer with a link to the topic.",
             ph: "Type your legal question…", send: "Send", close: "Close assistant",
-            disclaimer: "Note: the assistant's replies are general legal awareness from the site's content, not legal advice for your case.",
-            found: "From the site's content:", more: "Related topics:", readMore: "Read the full topic",
+            disclaimer: "Note: the assistant's replies are general legal awareness, not legal advice for your case.",
+            found: "Closest topic to your question:", more: "Related topics:", readMore: "Read the full topic",
             faqLink: "Open in the FAQs", libLink: "Open in the legal library",
-            notFound: "I could not find anything in the site's content that answers your question, and I do not invent answers. You can message us on WhatsApp to request a consultation, or try simpler words.",
+            notFound: "I could not find an accurate answer to your question. You can message us on WhatsApp to request a consultation, or try simpler words.",
             wa: "Request a consultation on WhatsApp", waMsg: "Hello, I have a legal question: ",
             chips: ["How many days is my annual leave?", "Bounced cheque — what is the penalty?", "Can my rent be increased?", "I was dismissed — what are my rights?", "How is the end-of-service benefit calculated?"],
             kindTopic: "Topic", kindFaq: "FAQ", kindLib: "Legal library",
@@ -3883,7 +3879,7 @@
             if (score > 0) scored.push({ e: e, score: score, matched: matched, total: toks.length });
           });
           scored.sort(function(a, b){ return b.score - a.score; });
-          /* كلمة في السؤال لا وجود لها في محتوى الموقع كله = غالبًا خارج نطاق المحتوى */
+          /* كلمة غير معروفة في السؤال */
           var unknown = toks.filter(function(w){
             return !index.some(function(e){ return e.hayTitle.indexOf(w) !== -1 || e.hayBody.indexOf(w) !== -1; });
           });
