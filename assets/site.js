@@ -3549,3 +3549,339 @@
           })
           .catch(function(){ /* العدّاد اختياري: يبقى مخفياً عند أي مشكلة */ });
       })();
+
+      /* ============ المساعد الذكي — Smart assistant ============
+         يرد من محتوى الموقع نفسه فقط (الموضوعات والأسئلة الشائعة والمكتبة)
+         ببحث واسترجاع داخل المتصفح: بلا مفاتيح API وبلا تكلفة،
+         ولا تُرسل أسئلة الزوار إلى أي جهة. إن لم يجد في المحتوى قال ذلك
+         ووجّه للاستشارة عبر واتساب. الرد توعية عامة وليست استشارة. */
+      (function initAssistant(){
+        if (document.getElementById("qbkAssistantBtn")) return;
+        var WA = "96551795131";
+        var STR = {
+          ar: {
+            btn: "اسأل المساعد الذكي", beta: "تحت التجربة", title: "مساعد القانون بالكويتي",
+            sub: "يرد من محتوى الموقع: الموضوعات والأسئلة الشائعة والمكتبة",
+            greet: "أهلًا بك في «القانون بالكويتي». هذا المساعد تحت التجربة، وقد لا يكون رده دقيقًا أو مقنعًا دائمًا.  اسألني عن أي موضوع قانوني منشور في الموقع، مثل الإجازة السنوية أو الشيك بدون رصيد أو زيادة الإيجار، وسأجيبك من محتوى الموقع مع رابط الموضوع.",
+            ph: "اكتب سؤالك القانوني…", send: "إرسال", close: "إغلاق المساعد",
+            disclaimer: "تنبيه: ردود المساعد توعية قانونية عامة من محتوى الموقع، وليست استشارة قانونية لحالتك.",
+            found: "من محتوى الموقع:", more: "موضوعات ذات صلة:", readMore: "اقرأ الموضوع كاملًا",
+            faqLink: "افتح السؤال في الأسئلة الشائعة", libLink: "افتح في المكتبة القانونية",
+            notFound: "لم أجد في محتوى الموقع ما يجيب عن سؤالك، ولا أخترع إجابات. يمكنك مراسلتنا واتساب لطلب استشارة، أو جرّب صياغة أخرى بكلمات أبسط.",
+            wa: "اطلب استشارة عبر واتساب", waMsg: "السلام عليكم، عندي سؤال قانوني: ",
+            chips: ["كم يوم إجازتي السنوية؟", "شيك بدون رصيد، ما العقوبة؟", "هل يجوز رفع الإيجار؟", "فصلوني من العمل، ما حقوقي؟", "مكافأة نهاية الخدمة كيف تُحسب؟"],
+            kindTopic: "موضوع", kindFaq: "سؤال شائع", kindLib: "المكتبة القانونية",
+            forward: "حوّل استفسارك للمستشار عبر واتساب",
+            trialEnd: "شكرًا لاستخدامك المساعد الذكي. الاستمرار في المحادثة متاح للمشتركين، ويمكنك مراسلتنا واتساب لطلب استشارة."
+          },
+          en: {
+            btn: "Ask the smart assistant", beta: "Beta", title: "Alqanun Balkuwaiti Assistant",
+            sub: "Answers from the site's own content: topics, FAQs and the legal library",
+            greet: "Welcome to Alqanun Balkuwaiti. This assistant is in beta and its replies may not always be accurate or convincing. Ask me about any legal topic published on the site — annual leave, a bounced cheque, a rent increase — and I will answer from the site's content with a link to the topic.",
+            ph: "Type your legal question…", send: "Send", close: "Close assistant",
+            disclaimer: "Note: the assistant's replies are general legal awareness from the site's content, not legal advice for your case.",
+            found: "From the site's content:", more: "Related topics:", readMore: "Read the full topic",
+            faqLink: "Open in the FAQs", libLink: "Open in the legal library",
+            notFound: "I could not find anything in the site's content that answers your question, and I do not invent answers. You can message us on WhatsApp to request a consultation, or try simpler words.",
+            wa: "Request a consultation on WhatsApp", waMsg: "Hello, I have a legal question: ",
+            chips: ["How many days is my annual leave?", "Bounced cheque — what is the penalty?", "Can my rent be increased?", "I was dismissed — what are my rights?", "How is the end-of-service benefit calculated?"],
+            kindTopic: "Topic", kindFaq: "FAQ", kindLib: "Legal library",
+            forward: "Forward your question to the consultant on WhatsApp",
+            trialEnd: "Thank you for using the smart assistant. Continuing the chat is available to subscribers; you can also message us on WhatsApp to request a consultation."
+          }
+        };
+        function T(){ return STR[lang === "en" ? "en" : "ar"]; }
+
+        /* مرادفات قانونية شائعة توسّع البحث */
+        var SYN = {
+          "اجازه": ["اجازه","عطله","leave"], "عطله": ["اجازه"], "راتب": ["اجر","راتب","salary","wage"],
+          "اجر": ["راتب","اجر"], "فصل": ["فصل","انهاء","تسريح","تعسفي","dismissal","termination"],
+          "تسريح": ["فصل","انهاء"], "طرد": ["فصل","اخلاء"], "اخلاء": ["اخلاء","eviction"],
+          "ايجار": ["ايجار","اجره","تاجير","موجر","مستاجر","rent","lease"], "رفع": ["زياده","رفع"], "زياده": ["زياده","رفع"], "اجره": ["ايجار","اجره"],
+          "شيك": ["شيك","cheque","check"], "سند": ["سند","promissory"],
+          "مخالصه": ["مخالصه","براءه ذمه","clearance"], "براءه": ["مخالصه","براءه"],
+          "حضانه": ["حضانه","custody"], "طلاق": ["طلاق","خلع","divorce"], "خلع": ["خلع","طلاق"],
+          "نفقه": ["نفقه","alimony"], "زواج": ["زواج","marriage"], "ميراث": ["ميراث","ارث","inheritance"],
+          "مخالفه": ["مخالفه","غرامه","fine"], "غرامه": ["غرامه","مخالفه","penalty"],
+          "حادث": ["حادث","accident"], "سياره": ["سياره","مركبه","car"],
+          "عقد": ["عقد","contract"], "تعويض": ["تعويض","compensation"],
+          "مكافاه": ["مكافاه","نهايه الخدمه","end of service"], "خدمه": ["نهايه الخدمه","مكافاه"],
+          "عامل": ["عامل","موظف","employee"], "موظف": ["عامل","موظف"],
+          "كفيل": ["كفيل","اقامه","sponsor"], "اقامه": ["اقامه","residence"],
+          "مستهلك": ["مستهلك","consumer"], "استرجاع": ["استرجاع","استبدال","return"],
+          "عربون": ["عربون","deposit"], "عيب": ["عيب","خفي","defect"],
+          "leave": ["اجازه","leave"], "annual": ["annual","سنويه","سنوي"], "salary": ["راتب","اجر","salary"], "rent": ["ايجار","rent"],
+          "cheque": ["شيك","cheque"], "check": ["شيك","cheque"], "dismissal": ["فصل","dismissal"],
+          "fired": ["فصل","dismissal"], "custody": ["حضانه","custody"], "divorce": ["طلاق","divorce"]
+        };
+        var STOP = {};
+        ("ما ماذا هل كيف متى اين لماذا من في على الى عن ان أن إن أو او و يا لا لم لن هو هي كان كانت يكون تكون عند بعد قبل مع هذا هذه ذلك التي الذي ما هي شو شنو كم ليه ليش ابي اريد عندي عليه عليّ فيه فيها منه منها به بها له لها لي لك لنا هل يجوز يمكن اقدر أقدر the a an is are was were what how when where why can could do does i my me to of in on for and or if it this that with from at be am have has days day قانونيا قانوني يوم ايام").split(" ").forEach(function(w){ STOP[normalize(w)] = 1; });
+
+        function stem(w){
+          w = normalize(w).replace(/[^a-z0-9ء-ي٠-٩]/g, "");
+          if (w.length > 4 && w.indexOf("ال") === 0) w = w.slice(2);
+          if (w.length > 3) w = w.replace(/(وني|تي|ها|هم|هن|نا|ني|ي)$/, "");
+          return w;
+        }
+        function tokens(s){
+          return normalize(s).split(/[^a-z0-9ء-ي٠-٩]+/).map(stem).filter(function(w){ return w.length > 1 && !STOP[w]; });
+        }
+        function expand(toks){
+          var out = {}, list = [];
+          toks.forEach(function(w){
+            if (!out[w]) { out[w] = 1; list.push({ w: w, weight: 1 }); }
+            (SYN[w] || []).forEach(function(s){
+              tokens(s).forEach(function(sw){
+                if (!out[sw]) { out[sw] = 1; list.push({ w: sw, weight: 0.6 }); }
+              });
+            });
+          });
+          return list;
+        }
+
+        /* فهرس المحتوى: أسئلة + مكتبة من بيانات الموقع، وموضوعات من صفحة الموضوعات نفسها */
+        var index = null, indexPromise = null;
+        function stripHtml(s){
+          var d = document.createElement("div"); d.innerHTML = s || "";
+          return (d.textContent || "").replace(/\s+/g, " ").trim();
+        }
+        function buildIndex(){
+          if (indexPromise) return indexPromise;
+          var entries = [];
+          FAQS.forEach(function(f){
+            entries.push({ kind: "faq", titleAr: f.q, titleEn: f.qEn, bodyAr: f.a, bodyEn: f.aEn,
+              simpleAr: "", simpleEn: "", refsAr: deptName(f.dept), refsEn: "",
+              url: "faq.html?q=" + encodeURIComponent(f.q.split(" ").slice(0, 4).join(" ")) });
+          });
+          LIBRARY.forEach(function(it){
+            entries.push({ kind: "lib", titleAr: it.title, titleEn: it.titleEn, bodyAr: it.desc, bodyEn: it.descEn,
+              simpleAr: "", simpleEn: "", refsAr: it.ref, refsEn: it.refEn,
+              url: "library.html?q=" + encodeURIComponent(it.title) });
+          });
+          function addTopics(doc){
+            Array.prototype.forEach.call(doc.querySelectorAll("article.daily"), function(art){
+              var h = art.querySelector("h3[id]"); if (!h) return;
+              var key = h.getAttribute("data-i18n") || "";
+              var bodyAr = [], bodyEn = [], simpleAr = "", simpleEn = "", refsAr = [], refsEn = [];
+              Array.prototype.forEach.call(art.querySelectorAll("blockquote, p"), function(el){
+                var txt = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!txt) return;
+                var k = el.getAttribute("data-i18n") || el.getAttribute("data-i18n-html") || "";
+                var en = k && I18N.en[k] ? stripHtml(I18N.en[k]) : "";
+                if (el.className.indexOf("simple") !== -1) { simpleAr = txt; simpleEn = en; }
+                else { bodyAr.push(txt); if (en) bodyEn.push(en); }
+              });
+              Array.prototype.forEach.call(art.querySelectorAll(".refs span"), function(el){
+                var txt = (el.textContent || "").trim(); if (txt) refsAr.push(txt);
+                var k = el.getAttribute("data-i18n") || "";
+                if (k && I18N.en[k]) refsEn.push(I18N.en[k]);
+              });
+              entries.push({ kind: "topic",
+                titleAr: (h.textContent || "").trim(),
+                titleEn: (key && I18N.en[key]) || (h.textContent || "").trim(),
+                bodyAr: bodyAr.join(" "), bodyEn: bodyEn.join(" "),
+                simpleAr: simpleAr, simpleEn: simpleEn,
+                refsAr: refsAr.join(" — "), refsEn: refsEn.join(" — "),
+                url: "topics.html#" + h.id });
+            });
+          }
+          var topicsReady;
+          if (document.querySelector("article.daily")) { addTopics(document); topicsReady = Promise.resolve(); }
+          else if (window.fetch) {
+            topicsReady = fetch("topics.html").then(function(r){ return r.text(); }).then(function(html){
+              addTopics(new DOMParser().parseFromString(html, "text/html"));
+            }).catch(function(){});
+          } else topicsReady = Promise.resolve();
+          indexPromise = topicsReady.then(function(){
+            entries.forEach(function(e){
+              e.hayTitle = normalize(e.titleAr + " " + e.titleEn);
+              e.hayRefs = normalize(e.refsAr + " " + e.refsEn);
+              e.hayBody = normalize(e.bodyAr + " " + e.simpleAr + " " + e.bodyEn + " " + e.simpleEn);
+            });
+            index = entries;
+            return entries;
+          });
+          return indexPromise;
+        }
+
+        function search(query){
+          var toks = tokens(query);
+          if (!toks.length || !index) return [];
+          var expanded = expand(toks);
+          var scored = [];
+          index.forEach(function(e){
+            var score = 0, matched = 0;
+            expanded.forEach(function(t){
+              var hit = false;
+              if (e.hayTitle.indexOf(t.w) !== -1) { score += 6 * t.weight; hit = true; }
+              if (e.hayRefs.indexOf(t.w) !== -1) { score += 3 * t.weight; hit = true; }
+              var i = e.hayBody.indexOf(t.w), c = 0;
+              while (i !== -1 && c < 4) { c++; i = e.hayBody.indexOf(t.w, i + t.w.length); }
+              if (c) { score += c * t.weight; hit = true; }
+              if (hit && t.weight === 1) matched++;
+            });
+            for (var bi = 0; bi + 1 < toks.length; bi++) {
+              var phrase = toks[bi] + " " + toks[bi + 1];
+              if (e.hayTitle.indexOf(phrase) !== -1) score += 8;
+              else if (e.hayBody.indexOf(phrase) !== -1) score += 5;
+            }
+            if (e.kind === "topic") score *= 1.15;
+            if (score > 0) scored.push({ e: e, score: score, matched: matched, total: toks.length });
+          });
+          scored.sort(function(a, b){ return b.score - a.score; });
+          /* كلمة في السؤال لا وجود لها في محتوى الموقع كله = غالبًا خارج نطاق المحتوى */
+          var unknown = toks.filter(function(w){
+            return !index.some(function(e){ return e.hayTitle.indexOf(w) !== -1 || e.hayBody.indexOf(w) !== -1; });
+          });
+          if (unknown.length && (!scored.length || scored[0].matched < 3)) return [];
+          /* عتبة صدق: لا إجابة إلا بتطابق حقيقي مع كلمات السؤال */
+          return scored.filter(function(s, i){
+            return s.score >= 4 && (s.matched >= 2 || (s.total === 1 && s.matched === 1) || s.score >= 12);
+          }).slice(0, 4);
+        }
+
+        function excerpt(e){
+          var en = lang === "en";
+          var txt = (en ? (e.simpleEn || e.bodyEn) : (e.simpleAr || e.bodyAr)) || (en ? e.bodyAr : e.bodyEn) || "";
+          txt = txt.replace(/^ببساطة:\s*/, "").replace(/^In simple terms:\s*/i, "");
+          if (txt.length > 420) {
+            var cut = txt.slice(0, 420);
+            var dot = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("۔"), cut.lastIndexOf("،"));
+            txt = (dot > 200 ? cut.slice(0, dot + 1) : cut) + " …";
+          }
+          return txt;
+        }
+        function articleRef(e){
+          var m = (e.titleAr + " " + e.refsAr).match(/الماد(?:ة|تان|تين)\s*\(?\d+\)?(?:\s*و\s*\(?\d+\)?)?/);
+          if (lang === "en") {
+            var me = (e.titleEn + " " + e.refsEn).match(/Articles?\s*\d+(?:\s*and\s*\d+)?/i);
+            return me ? me[0] : (m ? m[0] : "");
+          }
+          return m ? m[0] : "";
+        }
+
+        /* الواجهة */
+        var scaleSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>';
+        var btn = document.createElement("button");
+        btn.id = "qbkAssistantBtn"; btn.type = "button"; btn.className = "qbk-asst-btn";
+        btn.innerHTML = scaleSvg + '<span class="lbl qbk-asst-btn-label"></span><span class="qbk-asst-beta"></span>';
+        var panel = document.createElement("section");
+        panel.className = "qbk-asst-panel"; panel.hidden = true;
+        panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false");
+        panel.innerHTML =
+          '<header class="qbk-asst-head">' + scaleSvg +
+            '<div><strong class="qbk-asst-title"></strong><small class="qbk-asst-sub"></small></div>' +
+            '<button type="button" class="qbk-asst-close" aria-label="">×</button></header>' +
+          '<div class="qbk-asst-msgs" aria-live="polite"></div>' +
+          '<div class="qbk-asst-chips"></div>' +
+          '<form class="qbk-asst-form"><input type="text" class="qbk-asst-input" autocomplete="off">' +
+            '<button type="submit" class="qbk-asst-send"></button></form>' +
+          '<p class="qbk-asst-disclaimer"></p>';
+        document.body.appendChild(btn);
+        document.body.appendChild(panel);
+        var msgs = panel.querySelector(".qbk-asst-msgs");
+        var chipsBox = panel.querySelector(".qbk-asst-chips");
+        var input = panel.querySelector(".qbk-asst-input");
+        var greeted = false;
+
+        function renderChrome(){
+          var t = T();
+          btn.querySelector(".qbk-asst-btn-label").textContent = t.btn;
+          btn.querySelector(".qbk-asst-beta").textContent = t.beta;
+          btn.setAttribute("aria-label", t.btn);
+          panel.querySelector(".qbk-asst-title").innerHTML = esc(t.title) + ' <span class="qbk-asst-beta-chip">' + esc(t.beta) + '</span>';
+          panel.querySelector(".qbk-asst-sub").textContent = t.sub;
+          panel.querySelector(".qbk-asst-close").setAttribute("aria-label", t.close);
+          panel.querySelector(".qbk-asst-disclaimer").textContent = t.disclaimer;
+          input.placeholder = t.ph;
+          panel.querySelector(".qbk-asst-send").textContent = t.send;
+          panel.dir = lang === "en" ? "ltr" : "rtl";
+          chipsBox.innerHTML = "";
+          t.chips.forEach(function(c){
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "qbk-asst-chip"; b.textContent = c;
+            b.addEventListener("click", function(){ ask(c); });
+            chipsBox.appendChild(b);
+          });
+        }
+        function addMsg(cls, html){
+          var d = document.createElement("div");
+          d.className = "qbk-asst-msg " + cls;
+          d.innerHTML = html;
+          msgs.appendChild(d);
+          msgs.scrollTop = msgs.scrollHeight;
+          return d;
+        }
+        function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+        function kindLabel(k){ var t = T(); return k === "topic" ? t.kindTopic : (k === "faq" ? t.kindFaq : t.kindLib); }
+        function linkLabel(k){ var t = T(); return k === "topic" ? t.readMore : (k === "faq" ? t.faqLink : t.libLink); }
+
+        var TRIAL_MAX = 2;
+        function triesUsed(){
+          try { return parseInt(window.localStorage.getItem("qbk-asst-tries") || "0", 10) || 0; } catch (e) { return 0; }
+        }
+        function forwardHtml(query){
+          var t = T();
+          return '<p><a class="qbk-asst-forward" target="_blank" rel="noopener" href="https://wa.me/' + WA +
+            "?text=" + encodeURIComponent(t.waMsg + query) + '">' + esc(t.forward) + "</a></p>";
+        }
+        function answer(query){
+          var t = T(), en = lang === "en";
+          var hits = search(query);
+          if (!hits.length) {
+            addMsg("bot", "<p>" + esc(t.notFound) + '</p><p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
+              encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>");
+            return;
+          }
+          var top = hits[0].e;
+          var ref = articleRef(top);
+          var html = '<p class="qbk-asst-found">' + esc(t.found) + "</p>" +
+            '<p class="qbk-asst-ans-title">' + esc(en ? top.titleEn : top.titleAr) +
+            (ref ? ' <span class="qbk-asst-ref">' + esc(ref) + "</span>" : "") + "</p>" +
+            "<p>" + esc(excerpt(top)) + "</p>" +
+            '<p><a class="qbk-asst-link" href="' + top.url + '">' + esc(linkLabel(top.kind)) + "</a></p>";
+          if (hits.length > 1) {
+            html += '<p class="qbk-asst-more">' + esc(t.more) + "</p><ul class=\"qbk-asst-related\">";
+            hits.slice(1).forEach(function(h){
+              html += '<li><a href="' + h.e.url + '">' + esc(en ? h.e.titleEn : h.e.titleAr) +
+                '</a> <span class="qbk-asst-kind">' + esc(kindLabel(h.e.kind)) + "</span></li>";
+            });
+            html += "</ul>";
+          }
+          html += forwardHtml(query);
+          addMsg("bot", html);
+        }
+        function ask(query){
+          query = (query || "").trim(); if (!query) return;
+          addMsg("user", "<p>" + esc(query) + "</p>");
+          input.value = "";
+          if (triesUsed() >= TRIAL_MAX) {
+            var t = T();
+            addMsg("bot", "<p>" + esc(t.trialEnd) + '</p><p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' +
+              WA + "?text=" + encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>");
+            return;
+          }
+          try { window.localStorage.setItem("qbk-asst-tries", String(triesUsed() + 1)); } catch (e) {}
+          buildIndex().then(function(){ answer(query); });
+        }
+        function openPanel(){
+          panel.hidden = false;
+          btn.classList.add("open");
+          renderChrome();
+          buildIndex();
+          if (!greeted) { greeted = true; addMsg("bot", "<p>" + esc(T().greet) + "</p>"); }
+          input.focus();
+        }
+        function closePanel(){ panel.hidden = true; btn.classList.remove("open"); btn.focus(); }
+        btn.addEventListener("click", function(){ panel.hidden ? openPanel() : closePanel(); });
+        panel.querySelector(".qbk-asst-close").addEventListener("click", closePanel);
+        panel.querySelector(".qbk-asst-form").addEventListener("submit", function(ev){
+          ev.preventDefault(); ask(input.value);
+        });
+        document.addEventListener("keydown", function(ev){
+          if (ev.key === "Escape" && !panel.hidden) closePanel();
+        });
+        var lt = document.getElementById("langToggle");
+        if (lt) lt.addEventListener("click", function(){ setTimeout(renderChrome, 0); });
+        renderChrome();
+        window.__qbkAssistant = { search: search, buildIndex: buildIndex, tokens: tokens };
+      })();
