@@ -14,7 +14,7 @@
       leaveDays: "أيام الإجازة المستحقة عن الكسر", cash: "المقابل النقدي التقديري",
       noticeReq: "مهلة الإخطار المطلوبة", months: "شهر", shortfall: "المدة غير المراعاة", noticePay: "بدل مهلة الإخطار التقديري",
       ceiling: "الحد الأقصى للتعويض (أجر المدة المتبقية) — سقف لا مبلغ مستحق بذاته",
-      lastDay: "آخر يوم (قبل تعديل العطلة)", adjusted: "آخر يوم بعد امتداد العطلة التقديري", remaining: "المتبقي من اليوم",
+      lastDay: "آخر يوم (قبل تعديل العطلة)", adjusted: "آخر يوم بعد الامتداد لأول يوم عمل (عطلة أسبوعية/رسمية)", distanceNA: "ميعاد المسافة بالمادة 18 خاص بمهل المرافعات، فلم يُضف لهذه المهلة.", remaining: "المتبقي من اليوم",
       days: "يوم", passed: "انقضت هذه المهلة وفق التاريخ المدخل — راجع محاميًا فورًا للتحقق من بدء سريانها.",
       today: "اليوم هو آخر يوم وفق الحساب التقديري.", distance: "أُضيف ميعاد مسافة 60 يومًا (مادة 18 مرافعات).",
       enter: "أدخل القيم لعرض النتيجة.", invalid: "تحقق من القيم المدخلة (أرقام موجبة وتاريخ صحيح).",
@@ -30,7 +30,7 @@
       leaveDays: "Leave days accrued for the fraction", cash: "Estimated cash equivalent",
       noticeReq: "Required notice period", months: "month(s)", shortfall: "Unobserved period", noticePay: "Estimated pay in lieu of notice",
       ceiling: "Compensation ceiling (wages for the remaining term) — a cap, not an amount due by itself",
-      lastDay: "Last day (before holiday extension)", adjusted: "Last day after estimated holiday extension", remaining: "Remaining from today",
+      lastDay: "Last day (before holiday extension)", adjusted: "Last day after extension to the first working day (weekly/official holiday)", distanceNA: "The Art. 18 distance period applies to Procedure periods only, so it was not added here.", remaining: "Remaining from today",
       days: "day(s)", passed: "This period has lapsed on the date entered — consult a lawyer immediately to verify when it started running.",
       today: "Today is the last day on this estimated calculation.", distance: "60-day distance period added (Civil Procedure Art. 18).",
       enter: "Enter values to see the result.", invalid: "Check the values entered (positive numbers and a valid date).",
@@ -124,25 +124,49 @@
       + note(DISCLAIMER[lang]);
   }
 
-  /* ===== مهل الطعن =====
-     مرافعات 38/1980: استئناف 30ي م141، مستعجل 15ي م141، تمييز 60ي م153،
-     التماس 30ي م149، تظلم أمر أداء 10ي من الإعلان م170؛
-     عمل 6/2010: لا تُسمع دعوى العامل بمضي سنة من انتهاء العقد م144.
-     الحساب م17: لا يُحسب يوم البدء، ويمتد آخر الميعاد إن صادف عطلة رسمية. */
-  var DEADLINES = { appeal: 30, urgent: 15, cassation: 60, iltimas: 30, payorder: 10 };
+  /* ===== مواعيد الطعون والتظلمات =====
+     محصورة من قوانين مكتبة الموقع المنشورة فقط، وكل مهلة بمادتها في جدول الصفحة.
+     الحساب مرافعات م17: لا يُحسب يوم البدء، ويمتد آخر الميعاد إن صادف عطلة
+     رسمية أو أسبوعية (جمعة/سبت) إلى أول يوم عمل بعدها. */
+  var DEADLINES = {"appeal": {"u": "d", "n": 30, "dist": true}, "urgent": {"u": "d", "n": 15, "dist": true}, "cassation": {"u": "d", "n": 60, "dist": true}, "iltimas": {"u": "d", "n": 30, "dist": true}, "payorder": {"u": "d", "n": 10, "dist": true}, "judge-recusal": {"u": "d", "n": 5, "dist": true}, "costs": {"u": "d", "n": 8, "dist": true}, "arb-appeal": {"u": "d", "n": 30, "dist": true}, "arb-null": {"u": "d", "n": 30, "dist": true}, "auction": {"u": "d", "n": 7, "dist": true}, "distribution": {"u": "d", "n": 10, "dist": true}, "crim-opp": {"u": "d", "n": 7, "dist": false}, "crim-appeal": {"u": "d", "n": 20, "dist": false}, "crim-archive": {"u": "m", "n": 2, "dist": false}, "jud-inspect": {"u": "d", "n": 15, "dist": false}, "jud-warn": {"u": "d", "n": 15, "dist": false}, "pros-warn": {"u": "d", "n": 15, "dist": false}, "jud-disc": {"u": "d", "n": 60, "dist": false}, "jud-admin": {"u": "d", "n": 60, "dist": false}, "jud-admin-appeal": {"u": "d", "n": 60, "dist": false}, "const-serious": {"u": "m", "n": 1, "dist": false}, "const-dissolve": {"u": "d", "n": 10, "dist": false}, "bank85": {"u": "d", "n": 10, "dist": false}, "bank88": {"u": "d", "n": 10, "dist": false}, "bank111": {"u": "d", "n": 10, "dist": false}, "bank122": {"u": "d", "n": 10, "dist": false}, "bank209": {"u": "d", "n": 10, "dist": false}, "bank210": {"u": "d", "n": 10, "dist": false}, "bank226": {"u": "d", "n": 10, "dist": false}, "bank228": {"u": "d", "n": 10, "dist": false}, "bank269": {"u": "d", "n": 10, "dist": false}, "bank272a": {"u": "m", "n": 1, "dist": false}, "bank272b": {"u": "m", "n": 1, "dist": false}, "bank303": {"u": "d", "n": 10, "dist": false}, "labour91": {"u": "m", "n": 1, "dist": false}, "labour108": {"u": "d", "n": 30, "dist": false}, "labour1y": {"u": "y", "n": 1, "dist": false}, "civil824": {"u": "d", "n": 30, "dist": false}, "civil827": {"u": "d", "n": 60, "dist": false}, "maritime33": {"u": "d", "n": 10, "dist": false}, "comp123": {"u": "d", "n": 60, "dist": false}, "comp145": {"u": "wd", "n": 5, "dist": false}, "comp220a": {"u": "m", "n": 2, "dist": false}, "comp220b": {"u": "m", "n": 2, "dist": false}, "comp251": {"u": "d", "n": 60, "dist": false}, "comp252": {"u": "d", "n": 30, "dist": false}, "comp254": {"u": "d", "n": 30, "dist": false}, "comp258": {"u": "d", "n": 30, "dist": false}, "comp259": {"u": "d", "n": 30, "dist": false}, "comp261": {"u": "d", "n": 60, "dist": false}, "comp264": {"u": "d", "n": 30, "dist": false}, "cma36": {"u": "d", "n": 15, "dist": false}, "cma43": {"u": "d", "n": 15, "dist": false}, "cma61": {"u": "d", "n": 15, "dist": false}, "cma73": {"u": "d", "n": 15, "dist": false}, "cma91": {"u": "d", "n": 15, "dist": false}, "cma133": {"u": "d", "n": 20, "dist": false}, "cma134": {"u": "d", "n": 15, "dist": false}, "cma147": {"u": "d", "n": 15, "dist": false}, "ins52a": {"u": "d", "n": 2, "dist": false}, "ins52b": {"u": "d", "n": 14, "dist": false}, "ins107a": {"u": "d", "n": 30, "dist": false}, "ins107b": {"u": "d", "n": 30, "dist": false}};
+  /* عطل رسمية كويتية معروفة: ثابتة سنويًا + 2026 المعلنة + 2027 المتوقعة
+     للمناسبات الإسلامية (قد تتغير بقرارات مجلس الوزراء/رؤية الهلال). */
+  var HOLIDAYS_FIXED = ["01-01", "02-25", "02-26"];
+  var HOLIDAYS = {
+    "2026-01-18": 1, "2026-03-19": 1, "2026-03-20": 1, "2026-03-21": 1, "2026-03-22": 1, "2026-03-23": 1,
+    "2026-05-26": 1, "2026-05-27": 1, "2026-05-28": 1, "2026-05-29": 1, "2026-05-31": 1,
+    "2026-06-16": 1, "2026-08-27": 1,
+    "2027-01-03": 1, "2027-01-07": 1, "2027-03-09": 1, "2027-03-10": 1, "2027-03-11": 1,
+    "2027-05-15": 1, "2027-05-16": 1, "2027-05-17": 1, "2027-05-18": 1,
+    "2027-06-06": 1, "2027-08-14": 1, "2027-12-25": 1
+  };
+  function isoDay(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function isHoliday(d) {
+    var md = isoDay(d).slice(5);
+    return d.getDay() === 5 || d.getDay() === 6 ||
+      HOLIDAYS_FIXED.indexOf(md) !== -1 || !!HOLIDAYS[isoDay(d)];
+  }
   function calcDeadline() {
     var out = $("dlOut"), t = T[lang];
-    var val = $("dlDate").value, kind = $("dlKind").value;
-    if (!val) { out.innerHTML = note(t.enter); return; }
+    var val = $("dlDate").value, kind = $("dlKind").value, spec = DEADLINES[kind];
+    if (!val || !spec) { out.innerHTML = note(t.enter); return; }
     var p = val.split("-"), start = new Date(+p[0], +p[1] - 1, +p[2]);
     if (isNaN(start)) { out.innerHTML = note(t.invalid); return; }
-    var end;
-    if (kind === "labour1y") { end = new Date(start.getFullYear() + 1, start.getMonth(), start.getDate()); }
-    else { end = new Date(start); end.setDate(end.getDate() + DEADLINES[kind]); }
-    var dist = $("dlOutside").checked && kind !== "labour1y";
+    var end = new Date(start);
+    if (spec.u === "d") end.setDate(end.getDate() + spec.n);
+    else if (spec.u === "m") end.setMonth(end.getMonth() + spec.n);
+    else if (spec.u === "y") end.setFullYear(end.getFullYear() + spec.n);
+    else if (spec.u === "wd") {           /* أيام عمل: لا تُحسب العطل */
+      var left = spec.n;
+      while (left > 0) { end.setDate(end.getDate() + 1); if (!isHoliday(end)) left--; }
+    }
+    var dist = $("dlOutside").checked && spec.dist;
     if (dist) end.setDate(end.getDate() + 60);      /* م18: ميعاد مسافة لمن موطنه خارج الكويت */
     var raw = new Date(end), guard = 0;
-    while ((end.getDay() === 5 || end.getDay() === 6) && guard++ < 10) end.setDate(end.getDate() + 1);
+    while (isHoliday(end) && guard++ < 30) end.setDate(end.getDate() + 1);
     var fmtD = function (d) {
       return d.toLocaleDateString(lang === "en" ? "en-GB" : "ar-KW",
         { weekday: "long", year: "numeric", month: "long", day: "numeric" });
@@ -153,11 +177,11 @@
     if (end.getTime() !== raw.getTime()) html += row(t.adjusted, fmtD(end));
     html += row(t.remaining, remain + " " + t.days);
     if (dist) html += note(t.distance);
+    if ($("dlOutside").checked && !spec.dist) html += note(t.distanceNA);
     if (remain < 0) html += note(t.passed); else if (remain === 0) html += note(t.today);
     html += note(DISCLAIMER[lang]);
     out.innerHTML = html;
   }
-
 
   /* ===== الرسوم القضائية: جدول الرسوم المعتمد لدينا (آخر التعديلات) =====
      نسبي: 1-200 ثابت 10؛ 201-30,000 ‏5%؛ 30,001-150,000 ‏3.5%؛
