@@ -1,0 +1,157 @@
+/* ============================================================
+   القانون بالكويتي — وحدة مستقلة: وضع ليلي/نهاري + تكبير الخط
+   dev7-theme.css — تُربط بعد assets/site.css مباشرة.
+   لا تعدّل أي قاعدة قائمة: تفرض اختيار الزائر (data-qbk-theme
+   على <html>) فوق وضع نظام الجهاز، بنفس متغيرات site.css
+   وهوية كحلي #0B2C4A / ذهبي #C9A227.
+   ملاحظة: site.css أصلًا فاتح افتراضيًا وداكن مع نظام الجهاز؛
+   هذه الوحدة تجعل الاختيار بيد الزائر ويُحفظ محليًا.
+   ============================================================ */
+
+/* ---------- متغيرات الوضع النهاري (نفس قيم site.css الافتراضية) ---------- */
+html[data-qbk-theme="light"]{
+  color-scheme:light;
+  --bg:#F7F5EF;
+  --surface:#FFFFFF;
+  --surface-2:#FBFAF6;
+  --ink:#16283C;
+  --ink-soft:#4A5B6E;
+  --line:#E4DECF;
+  --line-strong:#CFC7AE;
+  --gold-soft:#F6ECD2;
+  --shadow:0 10px 30px rgba(11,44,74,.10);
+  --shadow-sm:0 3px 12px rgba(11,44,74,.08);
+}
+
+/* ---------- متغيرات الوضع الليلي (نفس قيم site.css الداكنة) ---------- */
+html[data-qbk-theme="dark"]{
+  color-scheme:dark;
+  --bg:#081A2C;
+  --surface:#0E2C47;
+  --surface-2:#0C2740;
+  --ink:#F2EEE2;
+  --ink-soft:#B9C6D2;
+  --line:#22425F;
+  --line-strong:#33597C;
+  --gold-soft:#233A22;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.3);
+}
+
+/* ---------- تحييد قواعد @media (prefers-color-scheme: dark) في site.css
+   عندما يفرض الزائر النهاري على جهاز داكن: تُعاد القيم الفاتحة الأصلية.
+   خصوصية html[data-...] أعلى من قواعد الوسائط، فتكفي دون !important. ---------- */
+html[data-qbk-theme="light"] .info-card .reveal-btn{color:var(--navy)}
+html[data-qbk-theme="light"] .search-inner h2{color:var(--navy)}
+html[data-qbk-theme="light"] .chip:hover{color:var(--navy)}
+html[data-qbk-theme="light"] #searchStatus b{color:var(--navy)}
+html[data-qbk-theme="light"] .sec-head h2{color:var(--navy)}
+html[data-qbk-theme="light"] .dept .go{color:var(--navy)}
+html[data-qbk-theme="light"] .faq summary .q-ic{color:#7A5E0B;background:var(--gold-soft)}
+html[data-qbk-theme="light"] .faq .a-body .cat{color:var(--navy);background:var(--gold-soft)}
+html[data-qbk-theme="light"] .info-card a.big{color:var(--navy)}
+html[data-qbk-theme="light"] .lib-badge.free{color:#7A5E0B;background:var(--gold-soft)}
+html[data-qbk-theme="light"] .lib-badge.paid{color:var(--navy);border-color:var(--navy)}
+html[data-qbk-theme="light"] .lib-ref{color:var(--navy)}
+html[data-qbk-theme="light"] .btn-outline-navy{color:var(--navy);border-color:var(--navy)}
+html[data-qbk-theme="light"] .btn-outline-navy:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+html[data-qbk-theme="light"] .pdf-count{color:var(--navy)}
+html[data-qbk-theme="light"] .search-results-head h2{color:var(--navy)}
+html[data-qbk-theme="light"] .search-results-head p b{color:var(--navy)}
+html[data-qbk-theme="light"] .lib-card .share-btn{color:var(--navy);border-color:var(--navy)}
+html[data-qbk-theme="light"] .lib-card .share-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+html[data-qbk-theme="light"] .lib-card .share-btn:hover svg{color:var(--gold-2)}
+html[data-qbk-theme="light"] .portal-verify{color:var(--navy);background:var(--gold-soft)}
+html[data-qbk-theme="light"] .portal-soon{background:var(--gold-soft)}
+html[data-qbk-theme="light"] .portal-locked-note{background:var(--gold-soft)}
+html[data-qbk-theme="light"] .portal-subhead{color:var(--navy)}
+html[data-qbk-theme="light"] #portalEmpty h3{color:var(--navy)}
+html[data-qbk-theme="light"] .qbk-asst-forward{color:var(--wa-dark)}
+html[data-qbk-theme="light"] .qbk-asst-ans-title{color:var(--navy)}
+html[data-qbk-theme="light"] .qbk-asst-ref{color:var(--navy)}
+html[data-qbk-theme="light"] .qbk-asst-link{color:var(--navy-2)}
+/* قواعد داكنة داخل صفحتي law.html وjudgments.html */
+html[data-qbk-theme="light"] .lv-field label{color:var(--navy)}
+html[data-qbk-theme="light"] .lv-index h3{color:var(--navy)}
+html[data-qbk-theme="light"] .lv-art-head h3{color:var(--navy)}
+html[data-qbk-theme="light"] .judg-field label{color:var(--navy)}
+
+/* ---------- تطبيق نفس لمسات الوضع الداكن عندما يفرض الزائر الليلي
+   على جهاز فاتح (نسخ قواعد وسائط site.css ببادئة الفرض) ---------- */
+html[data-qbk-theme="dark"] .info-card .reveal-btn{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .search-inner h2{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .chip:hover{color:var(--gold-2)}
+html[data-qbk-theme="dark"] #searchStatus b{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .sec-head h2{color:#fff}
+html[data-qbk-theme="dark"] .dept .go{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .faq summary .q-ic{color:var(--gold-2);background:rgba(201,162,39,.15)}
+html[data-qbk-theme="dark"] .faq .a-body .cat{color:var(--gold-2);background:rgba(201,162,39,.15)}
+html[data-qbk-theme="dark"] .info-card a.big{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .lib-badge.free{color:var(--gold-2);background:rgba(201,162,39,.15)}
+html[data-qbk-theme="dark"] .lib-badge.paid{color:#fff;border-color:rgba(255,255,255,.65)}
+html[data-qbk-theme="dark"] .lib-ref{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .btn-outline-navy{color:#fff;border-color:rgba(255,255,255,.55)}
+html[data-qbk-theme="dark"] .btn-outline-navy:hover{border-color:#fff}
+html[data-qbk-theme="dark"] .pdf-count{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .search-results-head h2{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .search-results-head p b{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .lib-card .share-btn{color:#fff;border-color:rgba(255,255,255,.55)}
+html[data-qbk-theme="dark"] .lib-card .share-btn:hover{background:#fff;color:var(--navy);border-color:#fff}
+html[data-qbk-theme="dark"] .lib-card .share-btn:hover svg{color:var(--navy)}
+html[data-qbk-theme="dark"] .portal-verify{color:var(--gold-2);background:rgba(201,162,39,.15)}
+html[data-qbk-theme="dark"] .portal-soon{background:rgba(201,162,39,.12)}
+html[data-qbk-theme="dark"] .portal-locked-note{background:rgba(201,162,39,.12)}
+html[data-qbk-theme="dark"] .portal-subhead{color:#fff}
+html[data-qbk-theme="dark"] #portalEmpty h3{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .qbk-asst-forward{color:#5BD98A}
+html[data-qbk-theme="dark"] .qbk-asst-ans-title{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .qbk-asst-ref{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .qbk-asst-link{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .lv-field label{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .lv-index h3{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .lv-art-head h3{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .judg-field label{color:var(--gold-2)}
+/* عنوان بطاقة التواصل المجهول كحلي في site.css بلا قاعدة داكنة —
+   يُقرأ ذهبيًا في الليلي المفروض (وفي داكن النظام يبقى كما هو اليوم) */
+html[data-qbk-theme="dark"] .anon-card h3{color:var(--gold-2)}
+
+/* ---------- تكبير الخط بدرجات: 100% / 112.5% / 125% ----------
+   أغلب الموقع بوحدات rem فيتدرج مع حجم خط الجذر؛ وحجم خط الجسم
+   في site.css ثابت بالبكسل فيُعاد حسابه بنفس صيغته مضروبة بالدرجة. */
+html[data-qbk-font="1"]{font-size:112.5%}
+html[data-qbk-font="2"]{font-size:125%}
+html[data-qbk-font="1"] body{font-size:calc(clamp(16px, 15px + 0.3vw, 17px) * 1.125)}
+html[data-qbk-font="2"] body{font-size:calc(clamp(16px, 15px + 0.3vw, 17px) * 1.25)}
+@media (max-width:560px){
+  html[data-qbk-font="1"] body{font-size:18px}
+  html[data-qbk-font="2"] body{font-size:20px}
+}
+
+/* ---------- زرّا التحكم داخل الترويسة (لا عناصر عائمة جديدة،
+   فلا تداخل مع واتساب والمساعد الذكي وأيقونتي التثبيت) ---------- */
+.qbk-theme-tools{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  margin-inline-start:auto;
+}
+.qbk-theme-tools button{
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  width:44px;height:44px;min-height:44px;padding:0;
+  background:transparent;color:#fff;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.55);border-radius:10px;
+  font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:1rem;line-height:1;
+}
+.qbk-theme-tools button:hover{border-color:var(--gold-2);color:var(--gold-2)}
+.qbk-theme-tools button svg{width:21px;height:21px;flex:none}
+.qbk-theme-tools .qbk-font-plus{font-size:.72rem;color:var(--gold-2);font-weight:800}
+/* عند وجود الأدوات يبقى التنقل بجانبها دون دفع مزدوج */
+header.site .nav:has(.qbk-theme-tools) nav.main{margin-inline-start:0}
+@media (max-width:560px){
+  .qbk-theme-tools{gap:6px}
+  .qbk-theme-tools button{width:40px;height:40px;min-height:40px;border-radius:9px}
+  .qbk-theme-tools button svg{width:19px;height:19px}
+}
+@media (prefers-reduced-motion: no-preference){
+  body,section.block.alt,.search-band,.faq,.lib-card,.dept,.info-card{
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+  }
+}

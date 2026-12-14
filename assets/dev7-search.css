@@ -1,0 +1,62 @@
+/* القانون بالكويتي — نتائج البحث المترابطة (dev7)
+   هوية الموقع: كحلي #0B2C4A / ذهبي #C9A227، مع متغيرات site.css
+   عند توفرها حتى يعمل الوضع الليلي كما في بقية الموقع. */
+.dev7-search-hint{
+  margin-top:10px;font-size:.92rem;color:var(--ink-soft,#4A5B6E);
+}
+.dev7-search .dev7-searching{
+  margin-top:16px;color:var(--ink-soft,#4A5B6E);font-size:.95rem;
+}
+.dev7-search .dev7-card{
+  display:block;padding:12px 14px;margin-bottom:8px;
+  background:var(--surface,#FFFFFF);
+  border:1px solid var(--line,#E4DECF);
+  border-inline-start:3px solid var(--gold,#C9A227);
+  border-radius:10px;
+}
+.dev7-search .dev7-card-title{
+  display:block;font-weight:700;color:var(--navy,#0B2C4A);
+  text-decoration:none;line-height:1.6;overflow-wrap:anywhere;
+}
+.dev7-search .dev7-card-title:hover{color:var(--navy-2,#123A5F);text-decoration:underline}
+@media (prefers-color-scheme:dark){
+  .dev7-search .dev7-card-title{color:var(--gold-2,#E3C766)}
+}
+.dev7-search .dev7-snippet{
+  margin-top:4px;font-size:.92rem;line-height:1.8;
+  color:var(--ink-soft,#4A5B6E);overflow-wrap:anywhere;
+}
+.dev7-search .dev7-chips{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
+}
+.dev7-search .dev7-chip{
+  display:inline-flex;align-items:center;min-height:2.5rem;
+  padding:4px 12px;border-radius:999px;text-decoration:none;
+  font-size:.88rem;font-weight:700;
+  color:var(--navy,#0B2C4A);
+  background:var(--gold-soft,#F6ECD2);
+  border:1px solid var(--gold,#C9A227);
+}
+.dev7-search .dev7-chip:hover{background:var(--gold,#C9A227);color:#23190A}
+.dev7-search .dev7-chip-judg{
+  background:var(--navy,#0B2C4A);border-color:var(--navy,#0B2C4A);color:#fff;
+}
+.dev7-search .dev7-chip-judg:hover{background:var(--navy-2,#123A5F);color:#fff}
+@media (prefers-color-scheme:dark){
+  .dev7-search .dev7-chip{color:var(--gold-2,#E3C766)}
+  .dev7-search .dev7-chip:hover{color:#23190A}
+}
+.dev7-search .dev7-formal-links{
+  display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;
+}
+.dev7-search .dev7-formal-links a{
+  color:var(--navy,#0B2C4A);font-weight:700;min-height:2.5rem;
+  display:inline-flex;align-items:center;
+}
+@media (prefers-color-scheme:dark){
+  .dev7-search .dev7-formal-links a{color:var(--gold-2,#E3C766)}
+}
+@media (max-width:640px){
+  .dev7-search .dev7-card{padding:10px 12px}
+  .dev7-search .dev7-chip{flex:1 1 auto;justify-content:center;text-align:center}
+}

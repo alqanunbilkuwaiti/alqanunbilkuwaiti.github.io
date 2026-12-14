@@ -1,0 +1,111 @@
+/* ============================================================
+   القانون بالكويتي — خريطة أقسام تفاعلية للزائر العام (dev7)
+   وحدة مستقلة: تُربط مع dev7-map.js في الرئيسية أو
+   departments.html. لا تعتمد على تعديل site.css.
+   الألوان: كحلي #0B2C4A / ذهبي #C9A227.
+   ============================================================ */
+.dev7-map{
+  font-family:"Cairo","Tajawal",sans-serif;
+  color:#16283A;
+}
+.dev7-map .dev7-map-head{margin-bottom:18px}
+.dev7-map .dev7-map-head h2{
+  margin:0 0 6px;font-size:clamp(1.35rem,1.1rem + 1.2vw,1.8rem);
+  font-weight:800;color:#0B2C4A;line-height:1.35;
+}
+.dev7-map .dev7-map-head p{
+  margin:0;color:#43586C;line-height:1.85;text-align:justify;text-align-last:start;
+}
+.dev7-map-search{margin:0 0 16px}
+.dev7-map-search input{
+  width:100%;box-sizing:border-box;min-height:50px;
+  padding:11px 16px;border-radius:12px;
+  border:1.5px solid #B9C6D4;background:#fff;color:#16283A;
+  font-family:inherit;font-size:1rem;
+}
+.dev7-map-search input:focus-visible{outline:3px solid #C9A227;outline-offset:1px;border-color:#0B2C4A}
+.dev7-map-cats{
+  display:grid;gap:10px;margin:0 0 18px;
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+}
+.dev7-map-cat{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  text-align:start;cursor:pointer;min-height:96px;
+  padding:14px;border-radius:14px;
+  border:1.5px solid #D5DEE7;background:#fff;color:#16283A;
+  font-family:inherit;
+  transition:border-color .15s ease,background .15s ease,transform .15s ease;
+}
+.dev7-map-cat:hover{border-color:#C9A227}
+.dev7-map-cat:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+.dev7-map-cat .dev7-map-ic{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px dashed #C9A227;color:#0B2C4A;background:#FBF6E3;
+}
+.dev7-map-cat .dev7-map-ic svg{width:20px;height:20px}
+.dev7-map-cat .dev7-map-name{font-weight:800;font-size:1rem;line-height:1.45;color:#0B2C4A}
+.dev7-map-cat .dev7-map-count{font-size:.84rem;color:#5B7186;font-weight:700}
+.dev7-map-cat[aria-pressed="true"]{
+  background:#0B2C4A;border-color:#0B2C4A;
+}
+.dev7-map-cat[aria-pressed="true"] .dev7-map-name{color:#fff}
+.dev7-map-cat[aria-pressed="true"] .dev7-map-count{color:#E3C766}
+.dev7-map-cat[aria-pressed="true"] .dev7-map-ic{background:transparent;color:#E3C766}
+.dev7-map-status{margin:0 0 10px;font-weight:700;color:#43586C;font-size:.94rem}
+.dev7-map-list{
+  list-style:none;margin:0;padding:0;display:grid;gap:9px;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+}
+.dev7-map-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  height:100%;box-sizing:border-box;
+  padding:13px 16px;border-radius:12px;text-decoration:none;
+  border:1px solid #D5DEE7;border-inline-start:4px solid #C9A227;
+  background:#fff;color:#16283A;font-weight:700;line-height:1.65;
+  transition:border-color .15s ease,background .15s ease;
+}
+.dev7-map-list a:hover{border-color:#0B2C4A;background:#F4F7FA}
+.dev7-map-list a:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+.dev7-map-list .dev7-map-arrow{flex:none;color:#C9A227;display:grid;place-items:center}
+.dev7-map-list .dev7-map-arrow svg{width:18px;height:18px}
+[dir="ltr"] .dev7-map-list .dev7-map-arrow svg{transform:scaleX(-1)}
+.dev7-map-empty{
+  padding:20px;border:1.5px dashed #B9C6D4;border-radius:12px;
+  color:#43586C;line-height:1.85;background:#F8FAFC;
+}
+.dev7-map-more{
+  margin-top:16px;min-height:46px;padding:10px 24px;border-radius:999px;cursor:pointer;
+  border:1.5px solid #0B2C4A;background:transparent;color:#0B2C4A;
+  font-family:inherit;font-weight:800;font-size:.95rem;
+}
+.dev7-map-more:hover{background:#0B2C4A;color:#fff}
+.dev7-map-more:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+.dev7-map-all{margin-top:16px}
+.dev7-map-all a{color:#0B2C4A;font-weight:800}
+@media (prefers-color-scheme:dark){
+  .dev7-map{color:#E8EDF2}
+  .dev7-map .dev7-map-head h2{color:#fff}
+  .dev7-map .dev7-map-head p,.dev7-map-status{color:#B9C6D4}
+  .dev7-map-search input{background:#0E2A45;border-color:#33506E;color:#fff}
+  .dev7-map-cat,.dev7-map-list a{background:#0E2A45;border-color:#33506E;color:#E8EDF2}
+  .dev7-map-cat .dev7-map-name{color:#fff}
+  .dev7-map-cat .dev7-map-count{color:#B9C6D4}
+  .dev7-map-cat .dev7-map-ic{color:#E3C766;background:transparent}
+  .dev7-map-cat[aria-pressed="true"]{background:#C9A227;border-color:#C9A227}
+  .dev7-map-cat[aria-pressed="true"] .dev7-map-name{color:#23190A}
+  .dev7-map-cat[aria-pressed="true"] .dev7-map-count{color:#4A3A08}
+  .dev7-map-cat[aria-pressed="true"] .dev7-map-ic{color:#23190A;border-color:#23190A}
+  .dev7-map-list a:hover{background:#123453}
+  .dev7-map-empty{background:#0E2A45;border-color:#33506E;color:#B9C6D4}
+  .dev7-map-more{border-color:#E3C766;color:#E3C766}
+  .dev7-map-more:hover{background:#C9A227;color:#23190A}
+  .dev7-map-all a{color:#E3C766}
+}
+@media (prefers-reduced-motion:reduce){
+  .dev7-map-cat,.dev7-map-list a{transition:none}
+}
+@media (max-width:560px){
+  .dev7-map-cats{grid-template-columns:repeat(2,1fr)}
+  .dev7-map-cat{min-height:88px;padding:12px}
+  .dev7-map-list{grid-template-columns:1fr}
+}
