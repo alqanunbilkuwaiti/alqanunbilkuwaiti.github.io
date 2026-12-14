@@ -1078,6 +1078,98 @@
           meta:"ملف PDF كامل — 3 صفحات", metaEn:"Complete PDF file — 3 pages" }
       ];
 
+
+      /* ============ ترتيب نتائج البحث بمسمى القانون ============
+         أمر المستشار: البحث العام بمسمى أي قانون (قانون العمل، جزاء، مدني،
+         مرافعات...) يُظهر القانون نفسه كاملًا من المكتبة أولًا، ثم تعديلاته
+         ومذكراته، ثم المواد المختارة والموضوعات والأسئلة. */
+      var LAW_ALIASES = {
+        "labour-6-2010.pdf": ["قانون العمل","العمل","العمل في القطاع الاهلي","labour law","labor law","private sector labour"],
+        "penal-16-1960.pdf": ["قانون الجزاء","الجزاء","جزاء","جنائي","القانون الجنائي","penal code","penal law","criminal law"],
+        "civil-code-67-1980.pdf": ["القانون المدني","المدني","مدني","civil code","civil law"],
+        "procedures-38-1980.pdf": ["قانون المرافعات","المرافعات","مرافعات","المرافعات المدنيه والتجاريه","civil and commercial procedures","procedures law"],
+        "evidence-39-1980.pdf": ["قانون الاثبات","الاثبات","اثبات","evidence law"],
+        "commerce-68-1980.pdf": ["قانون التجاره","التجاره","تجاره","القانون التجاري","commerce law","commercial code"],
+        "maritime-trade-28-1980.pdf": ["قانون التجاره البحريه","التجاره البحريه","تجاره بحريه","maritime trade","maritime commerce"],
+        "personal-status-51-1984.pdf": ["قانون الاحوال الشخصيه","الاحوال الشخصيه","احوال شخصيه","احوال","personal status"],
+        "companies-1-2016.pdf": ["قانون الشركات","الشركات","شركات","companies law"],
+        "traffic-67-1976.pdf": ["قانون المرور","المرور","مرور","traffic law"],
+        "social-insurance-61-1976.pdf": ["قانون التامينات الاجتماعيه","التامينات الاجتماعيه","تامينات","التامينات","social insurance"],
+        "disability-8-2010.pdf": ["قانون ذوي الاعاقه","ذوي الاعاقه","الاعاقه","اعاقه","حقوق الاشخاص ذوي الاعاقه","disability"],
+        "environment-42-2014.pdf": ["قانون حمايه البيئه","حمايه البيئه","البيئه","بيئه","environment law"],
+        "notarization-10-2020.pdf": ["قانون التوثيق","التوثيق","توثيق","notarization"],
+        "nationality-15-1959.pdf": ["قانون الجنسيه","الجنسيه","جنسيه","الجنسيه الكويتيه","nationality law"],
+        "residence-114-2024.pdf": ["قانون اقامه الاجانب","اقامه الاجانب","الاقامه","اقامه","residence law","foreigners residence"],
+        "domestic-workers-68-2015.pdf": ["قانون العماله المنزليه","العماله المنزليه","عماله منزليه","domestic workers"],
+        "constitution-1962.pdf": ["الدستور","دستور دوله الكويت","دستور","constitution"],
+        "family-court-12-2015.pdf": ["قانون محكمه الاسره","محكمه الاسره","family court"],
+        "capital-markets-7-2010.pdf": ["قانون هيئه اسواق المال","هيئه اسواق المال","اسواق المال","capital markets"],
+        "electronic-transactions-20-2014.pdf": ["قانون المعاملات الالكترونيه","المعاملات الالكترونيه","معاملات الكترونيه","electronic transactions"],
+        "anti-money-laundering-106-2013.pdf": ["قانون مكافحه غسل الاموال","غسل الاموال","anti money laundering","money laundering"],
+        "human-trafficking-91-2013.pdf": ["قانون مكافحه الاتجار بالاشخاص","الاتجار بالاشخاص","اتجار بالاشخاص","human trafficking"],
+        "child-rights-21-2015.pdf": ["قانون حقوق الطفل","حقوق الطفل","الطفل","child rights"],
+        "consumer-protection-39-2014.pdf": ["قانون حمايه المستهلك","حمايه المستهلك","المستهلك","consumer protection"],
+        "criminal-procedures-17-1960.pdf": ["قانون الاجراءات الجزائيه","الاجراءات الجزائيه","الاجراءات والمحاكمات الجزائيه","اجراءات جزائيه","criminal procedure"],
+        "bankruptcy-71-2020.pdf": ["قانون الافلاس","الافلاس","افلاس","bankruptcy"],
+        "constitutional-court-14-1973.pdf": ["قانون المحكمه الدستوريه","المحكمه الدستوريه","محكمه دستوريه","constitutional court"],
+        "judiciary-80-2026.pdf": ["قانون تنظيم القضاء","تنظيم القضاء","القضاء","judiciary"],
+        "cybercrime-63-2015.pdf": ["قانون مكافحه جرائم تقنيه المعلومات","جرائم تقنيه المعلومات","تقنيه المعلومات","الجرائم الالكترونيه","cybercrime"]
+      };
+      function lawFileKey(item){ return (item.pdf || "").split("/").pop(); }
+      function isFullLaw(item){ return !!LAW_ALIASES[lawFileKey(item)]; }
+      function cleanLawQuery(q){
+        return normalize(q).replace(/\s+/g, " ").trim()
+          .replace(/^(ابحث عن|بحث عن|اريد|عايز|هات|اعرض)\s+/, "")
+          .replace(/\s+(الكويتي|الكويت)$/, "").trim();
+      }
+      /* هل البحث مسمى قانون بصفة عامة؟ يعيد مفتاح ملف القانون الكامل أو "" */
+      function lawNameMatch(rawQ){
+        var q = cleanLawQuery(rawQ);
+        if (!q) return "";
+        var best = "", bestLen = -1;
+        Object.keys(LAW_ALIASES).forEach(function(key){
+          LAW_ALIASES[key].forEach(function(a){
+            var na = normalize(a);
+            if (q === na && na.length > bestLen) { best = key; bestLen = na.length; }
+          });
+        });
+        if (best) return best;
+        /* «قانون العمل كاملا» ونحوها: مسمى القانون داخل عبارة قصيرة */
+        if (q.split(" ").length <= 5) {
+          Object.keys(LAW_ALIASES).forEach(function(key){
+            LAW_ALIASES[key].forEach(function(a){
+              var na = normalize(a);
+              var pos = q.indexOf(na);
+              var after = pos === -1 ? "" : q.charAt(pos + na.length);
+              if (na.length >= 5 && pos !== -1 && !/[a-z0-9ء-ي]/.test(after) && na.length > bestLen) { best = key; bestLen = na.length; }
+            });
+          });
+        }
+        return best;
+      }
+      /* رتبة ملف مكتبة لبحث معين: القانون الكامل أولًا، ثم تعديلاته، ثم المواد */
+      function libRank(item, rawQ){
+        var key = lawNameMatch(rawQ);
+        var fk = lawFileKey(item);
+        if (key) {
+          if (fk === key) return 0;
+          var aliases = LAW_ALIASES[key];
+          var hay = normalize(item.title + " " + item.ref + " " + item.titleEn + " " + item.refEn);
+          var related = aliases.some(function(a){ return normalize(a).length >= 4 && hay.indexOf(normalize(a)) !== -1; });
+          if (related && item.cat === "amendments") return 1;
+          if (related) return 2;
+          return 5;
+        }
+        if (isFullLaw(item)) return 2;
+        if (item.cat === "amendments") return 3;
+        return 4;
+      }
+      function sortLibHits(hits, rawQ){
+        return hits.map(function(item, i){ return { item: item, i: i, r: libRank(item, rawQ) }; })
+          .sort(function(a, b){ return (a.r - b.r) || (a.i - b.i); })
+          .map(function(x){ return x.item; });
+      }
+
       var libGrid = document.getElementById("libGrid");
       var libEmpty = document.getElementById("libEmpty");
       var libSearchInput = document.getElementById("libSearch");
@@ -1085,15 +1177,29 @@
 
       function applyLibFilter(){
         if (!libGrid || !libSearchInput || !libEmpty) return;
-        var q = normalize(libSearchInput.value);
+        var rawQ = libSearchInput.value;
+        var q = normalize(rawQ);
+        var lawKey = lawNameMatch(rawQ);
         var visible = 0;
-        Array.prototype.forEach.call(libGrid.children, function(card){
+        var cards = Array.prototype.slice.call(libGrid.children);
+        cards.forEach(function(card){
+          var idx = parseInt(card.getAttribute("data-lib-idx"), 10);
+          var item = LIBRARY[idx] || {};
           var catOk = libFilter === "all" || card.getAttribute("data-cat") === libFilter;
-          var qOk = !q || normalize(card.getAttribute("data-search")).indexOf(q) !== -1;
+          var qOk = !q || normalize(card.getAttribute("data-search")).indexOf(q) !== -1 ||
+            (lawKey && libRank(item, rawQ) <= 2);
           var show = catOk && qOk;
           card.classList.toggle("hidden-by-filter", !show);
           if (show) visible++;
         });
+        /* القانون الكامل أولًا عند البحث بمسماه، ثم تعديلاته، ثم المواد */
+        if (q) {
+          cards.map(function(card, i){
+            var idx = parseInt(card.getAttribute("data-lib-idx"), 10);
+            return { card: card, i: i, r: libRank(LIBRARY[idx] || {}, rawQ) };
+          }).sort(function(a, b){ return (a.r - b.r) || (a.i - b.i); })
+            .forEach(function(x){ libGrid.appendChild(x.card); });
+        }
         libEmpty.classList.toggle("show", visible === 0);
       }
 
@@ -1121,6 +1227,7 @@
           var card = document.createElement("article");
           card.className = "lib-card";
           card.setAttribute("data-cat", item.cat);
+          card.setAttribute("data-lib-idx", idx);
           card.setAttribute("data-search", item.title + " " + item.ref + " " + item.desc + " " + item.titleEn + " " + item.refEn + " " + item.descEn + " " + LIB_CATS[item.cat].ar + " " + LIB_CATS[item.cat].en);
           card.innerHTML =
             '<div class="lib-top">' +
@@ -1527,10 +1634,12 @@
             var hay = normalize(f.q + " " + f.a + " " + f.qEn + " " + f.aEn + " " + deptName(f.dept));
             if (hay.indexOf(q) !== -1) faqHits.push(f);
           });
+          var lawKey = lawNameMatch(raw);
           LIBRARY.forEach(function(item){
             var hay = normalize(item.title + " " + item.ref + " " + item.desc + " " + item.titleEn + " " + item.refEn + " " + item.descEn);
-            if (hay.indexOf(q) !== -1) libHits.push(item);
+            if (hay.indexOf(q) !== -1 || (lawKey && libRank(item, raw) <= 2)) libHits.push(item);
           });
+          libHits = sortLibHits(libHits, raw);
         }
         var statusHtml = "";
         if (q !== "") {
@@ -1575,15 +1684,20 @@
             });
             list.appendChild(g);
           }
+          var libFirst = !!lawNameMatch(raw);
+          function addLibGroup(){
+            addGroup(lang === "en" ? "Library" : "المكتبة القانونية", libHits,
+              function(item){ return "library.html?q=" + encodeURIComponent(lang === "en" ? item.titleEn : item.title); },
+              function(item){ return lang === "en" ? item.titleEn : item.title; });
+          }
+          if (libFirst) addLibGroup();
           addGroup(lang === "en" ? "Sections" : "الأقسام", deptHits,
             function(d){ return "departments.html?q=" + encodeURIComponent(lang === "en" ? d.nameEn : d.name); },
             function(d){ return lang === "en" ? d.nameEn : d.name; });
           addGroup(lang === "en" ? "FAQs" : "الأسئلة الشائعة", faqHits,
             function(f){ return "faq.html?q=" + encodeURIComponent(lang === "en" ? f.qEn : f.q); },
             function(f){ return lang === "en" ? f.qEn : f.q; });
-          addGroup(lang === "en" ? "Library" : "المكتبة القانونية", libHits,
-            function(item){ return "library.html?q=" + encodeURIComponent(lang === "en" ? item.titleEn : item.title); },
-            function(item){ return lang === "en" ? item.titleEn : item.title; });
+          if (!libFirst) addLibGroup();
         }
         box.classList.add("show");
       }
@@ -3670,7 +3784,7 @@
               url: "faq.html?q=" + encodeURIComponent(f.q.split(" ").slice(0, 4).join(" ")) });
           });
           LIBRARY.forEach(function(it){
-            entries.push({ kind: "lib", titleAr: it.title, titleEn: it.titleEn, bodyAr: it.desc, bodyEn: it.descEn,
+            entries.push({ kind: "lib", libItem: it, titleAr: it.title, titleEn: it.titleEn, bodyAr: it.desc, bodyEn: it.descEn,
               simpleAr: "", simpleEn: "", refsAr: it.ref, refsEn: it.refEn,
               url: "library.html?q=" + encodeURIComponent(it.title) });
           });
@@ -3741,6 +3855,15 @@
               else if (e.hayBody.indexOf(phrase) !== -1) score += 5;
             }
             if (e.kind === "topic") score *= 1.15;
+            /* البحث بمسمى قانون بصفة عامة: القانون الكامل من المكتبة أولًا */
+            var lawKey = lawNameMatch(query);
+            if (lawKey && e.kind === "lib" && e.libItem) {
+              var r = libRank(e.libItem, query);
+              if (r === 0) score += 1000;
+              else if (r === 1) score += 500;
+              else if (r === 2) score += 250;
+              if (r <= 2 && matched === 0) matched = 1;
+            }
             if (score > 0) scored.push({ e: e, score: score, matched: matched, total: toks.length });
           });
           scored.sort(function(a, b){ return b.score - a.score; });
