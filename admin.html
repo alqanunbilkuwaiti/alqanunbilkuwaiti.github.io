@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>لوحة الرد على الاستفسارات المجهولة — القانون بالكويتي</title>
+<link rel="stylesheet" href="assets/site.css?v=20261214j" />
+<style>
+body{font-family:Tajawal,Cairo,sans-serif;margin:0;background:var(--bg,#0B2C4A14)}
+.wrap{max-width:860px;margin:0 auto;padding:20px}
+.card{background:var(--surface,#fff);border:1.5px solid var(--gold,#C9A227);border-radius:16px;padding:18px;margin:14px 0}
+input,textarea{width:100%;box-sizing:border-box;border:1.5px solid #999;border-radius:10px;padding:10px;margin:6px 0;font:inherit}
+textarea{min-height:90px}
+button{background:#0B2C4A;color:#F3E9C8;border:1.5px solid #C9A227;border-radius:999px;padding:9px 20px;font-weight:800;cursor:pointer;margin:4px}
+.bubble{padding:10px 14px;border-radius:14px;background:#00000008;margin:8px 0;max-width:85%}
+.bubble.admin{border:1.5px solid #C9A227}
+.bubble p{white-space:pre-wrap;margin:4px 0}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>الرد على الاستفسارات المجهولة</h1>
+<div class="card" id="loginCard">
+<h3>تسجيل دخول المستشار</h3>
+<input type="email" id="email" placeholder="البريد الإلكتروني" autocomplete="email" />
+<input type="password" id="password" placeholder="كلمة المرور" autocomplete="current-password" />
+<button id="loginBtn">دخول بالبريد</button>
+<button id="googleBtn">دخول بـ Google</button>
+<p id="loginStatus"></p>
+</div>
+<div id="panel" hidden>
+<button id="refreshBtn">تحديث القائمة</button>
+<button id="logoutBtn">تسجيل خروج</button>
+<p id="panelStatus"></p>
+<div id="list"></div>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script>
+(function(){
+"use strict";
+firebase.initializeApp(window.QBK_FIREBASE_CONFIG);
+var auth=firebase.auth(), db=firebase.firestore();
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+document.getElementById("loginBtn").onclick=function(){
+  auth.signInWithEmailAndPassword(document.getElementById("email").value.trim(),
+    document.getElementById("password").value)
+    .catch(function(e){document.getElementById("loginStatus").textContent="تعذّر الدخول: "+e.message;});
+};
+document.getElementById("googleBtn").onclick=function(){
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+    .catch(function(e){document.getElementById("loginStatus").textContent="تعذّر الدخول: "+e.message;});
+};
+document.getElementById("logoutBtn").onclick=function(){auth.signOut();};
+function load(){
+  var st=document.getElementById("panelStatus"); st.textContent="جارٍ التحميل…";
+  db.collection("anon_chats").orderBy("updatedAt","desc").limit(100).get().then(function(snap){
+    st.textContent="عدد المحادثات المعروضة: "+snap.size;
+    document.getElementById("list").innerHTML=snap.docs.map(function(doc){
+      var d=doc.data(), msgs=d.messages||[];
+      var bubbles=msgs.map(function(m){
+        return '<div class="bubble '+(m.from==="admin"?"admin":"")+'"><b>'+(m.from==="admin"?"أنت (المستشار)":"زائر مجهول")+
+          "</b><p>"+esc(m.text)+"</p><small>"+esc(new Date(m.at).toLocaleString("ar-KW"))+"</small></div>";
+      }).join("");
+      return '<div class="card" data-id="'+doc.id+'"><small>آخر تحديث: '+esc(new Date(d.updatedAt).toLocaleString("ar-KW"))+
+        " — الحالة: "+esc(d.status||"open")+"</small>"+bubbles+
+        '<textarea placeholder="اكتب ردك هنا…"></textarea><button data-reply>إرسال الرد</button>'+
+        '<button data-close>إغلاق المحادثة</button></div>';
+    }).join("")||"<p>لا استفسارات بعد.</p>";
+    document.querySelectorAll("[data-reply]").forEach(function(btn){
+      btn.onclick=function(){
+        var card=btn.closest(".card"), text=card.querySelector("textarea").value.trim();
+        if(!text)return;
+        var ref=db.collection("anon_chats").doc(card.dataset.id);
+        ref.get().then(function(s){
+          var msgs=(s.data().messages||[]).concat([{from:"admin",text:text,at:Date.now()}]);
+          return ref.update({messages:msgs,updatedAt:Date.now(),status:"answered"});
+        }).then(load).catch(function(e){alert("تعذّر الإرسال: "+e.message);});
+      };
+    });
+    document.querySelectorAll("[data-close]").forEach(function(btn){
+      btn.onclick=function(){
+        db.collection("anon_chats").doc(btn.closest(".card").dataset.id)
+          .update({status:"closed",updatedAt:Date.now()}).then(load);
+      };
+    });
+  }).catch(function(e){
+    st.textContent="لا صلاحية لعرض المحادثات بهذا الحساب. تأكد أن حسابك مسجل في مجموعة admins في Firestore. ("+e.message+")";
+  });
+}
+document.getElementById("refreshBtn").onclick=load;
+auth.onAuthStateChanged(function(user){
+  document.getElementById("loginCard").hidden=!!user;
+  document.getElementById("panel").hidden=!user;
+  if(user)load();
+});
+})();
+</script>
+</body>
+</html>

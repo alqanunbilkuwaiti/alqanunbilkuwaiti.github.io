@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=20261214i" />
+    <link rel="stylesheet" href="assets/site.css?v=20261214j" />
   
     <!-- ============================================================
          إحصائيات الزوار — Visitor analytics
@@ -175,6 +175,25 @@
             </form>
           </div>
 
+
+          <div class="anon-card" id="anonContact">
+            <h3 data-i18n="anonTitle">تواصل مجهول برمز متابعة</h3>
+            <p data-i18n="anonDesc">اكتب استفسارك من غير اسم ولا رقم ولا إيميل، وسيظهر لك رمز سري تحفظه، وبه ترى ردنا وتكمل المحادثة داخل الموقع. الرد توعية قانونية عامة وليست استشارة.</p>
+            <textarea data-anon-msg maxlength="2000" placeholder="اكتب استفسارك باختصار: شنو صار؟ ومتى؟ وشنو تبي تعرف؟" data-i18n-ph="anonMsgPh"></textarea>
+            <button type="button" class="btn btn-navy" data-anon-send data-i18n="anonSend">إرسال الاستفسار</button>
+            <p style="margin-top:16px" data-i18n="anonHaveCode">عندك رمز متابعة من قبل؟</p>
+            <div class="anon-row">
+              <input type="text" data-anon-code dir="ltr" placeholder="أدخل رمز المتابعة" data-i18n-ph="anonCodePh" />
+              <button type="button" class="btn btn-navy" data-anon-open data-i18n="anonOpen">فتح المحادثة</button>
+            </div>
+            <div class="anon-status" data-anon-status role="status"></div>
+            <div class="anon-thread" data-anon-thread hidden></div>
+            <div data-anon-reply-wrap hidden>
+              <textarea data-anon-reply-text maxlength="2000" placeholder="اكتب رسالة إضافية…" data-i18n-ph="anonReplyPh"></textarea>
+              <button type="button" class="btn btn-navy" data-anon-reply data-i18n="anonSend">إرسال الاستفسار</button>
+            </div>
+          </div>
+
           <div class="disclaimer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
             <p data-i18n-html="disclaimer"><strong>تنبيه مهم:</strong> كل المحتوى المنشور في هذا الموقع وعلى صفحاتنا هو توعية قانونية عامة، ولا يُعد استشارة قانونية ولا يغني عن مراجعة محامٍ في حالتك الخاصة، لأن لكل واقعة ظروفها وتفاصيلها.</p>
@@ -249,6 +268,10 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261214i"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="assets/firebase-config.js"></script>
+    <script src="assets/site.js?v=20261214j"></script>
+    <script src="assets/anon-contact.js?v=20261214j"></script>
   </body>
 </html>
