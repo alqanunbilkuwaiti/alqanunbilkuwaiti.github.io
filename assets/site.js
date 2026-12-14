@@ -3560,8 +3560,8 @@
         var WA = "96551795131";
         var STR = {
           ar: {
-            btn: "اسأل المساعد الذكي", beta: "تحت التجربة", title: "مساعد القانون بالكويتي",
-            sub: "يرد من محتوى الموقع: الموضوعات والأسئلة الشائعة والمكتبة",
+            btn: "المساعد الذكي", beta: "تحت التجربة", title: "المساعد الذكي",
+            sub: "مساعد القانون بالكويتي — يرد من محتوى الموقع: الموضوعات والأسئلة الشائعة والمكتبة",
             greet: "أهلًا بك في «القانون بالكويتي». هذا المساعد تحت التجربة، وقد لا يكون رده دقيقًا أو مقنعًا دائمًا.  اسألني عن أي موضوع قانوني منشور في الموقع، مثل الإجازة السنوية أو الشيك بدون رصيد أو زيادة الإيجار، وسأجيبك من محتوى الموقع مع رابط الموضوع.",
             ph: "اكتب سؤالك القانوني…", send: "إرسال", close: "إغلاق المساعد",
             disclaimer: "تنبيه: ردود المساعد توعية قانونية عامة من محتوى الموقع، وليست استشارة قانونية لحالتك.",
@@ -3575,8 +3575,8 @@
             trialEnd: "شكرًا لاستخدامك المساعد الذكي. الاستمرار في المحادثة متاح للمشتركين، ويمكنك مراسلتنا واتساب لطلب استشارة."
           },
           en: {
-            btn: "Ask the smart assistant", beta: "Beta", title: "Alqanun Balkuwaiti Assistant",
-            sub: "Answers from the site's own content: topics, FAQs and the legal library",
+            btn: "Smart Assistant", beta: "Beta", title: "Smart Assistant",
+            sub: "Alqanun Balkuwaiti assistant — answers from the site's own content: topics, FAQs and the legal library",
             greet: "Welcome to Alqanun Balkuwaiti. This assistant is in beta and its replies may not always be accurate or convincing. Ask me about any legal topic published on the site — annual leave, a bounced cheque, a rent increase — and I will answer from the site's content with a link to the topic.",
             ph: "Type your legal question…", send: "Send", close: "Close assistant",
             disclaimer: "Note: the assistant's replies are general legal awareness from the site's content, not legal advice for your case.",

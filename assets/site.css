@@ -735,7 +735,8 @@ footer.site h3::after{content:"";display:block;width:36px;height:3px;background:
       .qbk-asst-btn .lbl{
         position:absolute;inset-inline-end:70px;background:var(--navy);color:#fff;
         font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:8px;
-        white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease;
+        white-space:nowrap;opacity:1;pointer-events:none;transition:opacity .15s ease;
+        border:1px solid var(--gold);
       }
       .qbk-asst-btn:hover .lbl,.qbk-asst-btn:focus-visible .lbl{opacity:1}
       .qbk-asst-beta{
