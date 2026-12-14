@@ -174,8 +174,11 @@
         animation:hero-glow-pulse 6s ease-in-out infinite}
       @keyframes hero-glow-pulse{0%,100%{opacity:.62;transform:translate(-50%,-50%) scale(.97) rotate(0deg)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(7deg)}}
       /* طبقة الميزان منفصلة عن الخلفية: تأرجح خفيف حول قاعدته كتأرجح شعار الموقع */
-      .hero-art .hero-scales{position:absolute;left:32.25%;top:45.3%;width:35.5%;height:34.4%;object-fit:fill;aspect-ratio:auto;transform-origin:50% 98%;animation:hero-sway 5.5s ease-in-out infinite;pointer-events:none;will-change:transform}
-      @keyframes hero-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+      .hero-art .hero-scales,.hero-art .hero-pan{position:absolute;left:32.25%;top:45.3%;width:35.5%;height:34.4%;object-fit:fill;aspect-ratio:auto;pointer-events:none}
+      .hero-art .hero-pan{will-change:transform;animation:pan-sway 4.8s ease-in-out infinite alternate}
+      .hero-art .pan-left{transform-origin:14.1% 20%}
+      .hero-art .pan-right{transform-origin:86.1% 20%;animation-delay:-2.4s}
+      @keyframes pan-sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
       /* طيور صغيرة تطير في الخلفية ناحية أبراج الكويت وناطحة السحاب */
       .hero-birds{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#E8C766}
       .hero-birds .bird{position:absolute;opacity:0;will-change:transform,opacity}
