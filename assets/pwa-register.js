@@ -53,6 +53,7 @@
 
     var box = document.createElement("div");
     box.className = "qbk-store";
+    box.id = "appInstall";
 
     var title = document.createElement("p");
     title.className = "qbk-store-title";
@@ -125,6 +126,19 @@
   var scriptUrl = (document.currentScript && document.currentScript.src) || location.href;
   var swUrl = new URL("../sw.js", scriptUrl).href;
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register(swUrl).catch(function () {});
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register(swUrl).then(function (reg) {
+      if (reg.update) reg.update().catch(function () {});
+    }).catch(function () {});
+    /* عند تفعيل نسخة جديدة من عامل الخدمة على جهاز كان عنده نسخة
+       قديمة، إعادة تحميل واحدة حتى تظهر آخر نسخة من الموقع فورًا */
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem("qbk-sw-reloaded")) return;
+        sessionStorage.setItem("qbk-sw-reloaded", "1");
+      } catch (e) { return; }
+      location.reload();
+    });
   });
 })();

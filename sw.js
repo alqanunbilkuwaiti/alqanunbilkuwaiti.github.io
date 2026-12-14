@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v1-20261214";
+var VERSION = "qbk-v2-20261214t";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -157,8 +157,25 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* بقية أصول الموقع (CSS/JS/صور): المخزن أولًا مع تحديث خلفي.
-     ignoreSearch لأن الصفحات تطلب site.css?v=... وsite.js?v=... */
+  /* ملفات JS/CSS: الشبكة أولًا دائمًا حتى لا يعلق الهاتف على نسخة
+     قديمة من الكاش (كان ignoreSearch يقدّم النسخة المخزنة رغم
+     تغيير ?v= في الصفحات)، والكاش احتياطي دون اتصال فقط */
+  if (/\.(?:js|css)$/i.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(RUNTIME_CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true });
+      })
+    );
+    return;
+  }
+
+  /* بقية أصول الموقع (صور وغيرها): المخزن أولًا مع تحديث خلفي */
   event.respondWith(
     caches.open(RUNTIME_CACHE).then(function (cache) {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
