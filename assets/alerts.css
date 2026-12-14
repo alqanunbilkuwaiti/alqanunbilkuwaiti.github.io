@@ -1,0 +1,48 @@
+/* ============================================================
+   تنبيهات تشريعية — أنماط قسم الاشتراك البريدي
+   بهوية الموقع: كحلي #0B2C4A وذهبي #C9A227، ويستعمل متغيرات
+   assets/site.css (--navy/--gold/--surface...) فيعمل في الوضعين
+   الفاتح والداكن. يُربط بعد site.css أو تُدمج قواعده فيه.
+   ============================================================ */
+.alerts-card{
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,24px);align-items:start;
+  background:var(--navy);color:#fff;border:1px solid var(--navy-2);
+  border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);
+}
+.alerts-icon{
+  width:76px;height:76px;flex:none;border-radius:50%;
+  border:1.5px dashed var(--gold);display:grid;place-items:center;color:var(--gold-2);
+}
+.alerts-icon svg{width:36px;height:36px}
+.alerts-body{min-width:0}
+.alerts-body h2{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-weight:800;color:#fff}
+.alerts-body h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--gold);margin-top:10px}
+.alerts-body>p{margin-top:12px;color:#D5DEE7;text-align:justify;text-justify:inter-word;text-align-last:start}
+.alerts-topics{border:0;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 14px}
+.alerts-topics legend{font-family:"Cairo",sans-serif;font-weight:700;color:var(--gold-2);margin-bottom:8px;padding:0}
+.alerts-topics label{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-height:40px;
+  border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:6px 14px;color:#EDE7D3;
+}
+.alerts-topics label:has(input:checked){background:rgba(201,162,39,.18);border-color:var(--gold)}
+.alerts-topics input{accent-color:var(--gold);width:18px;height:18px;flex:none}
+.alerts-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:18px}
+.alerts-email-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.alerts-row input[type="email"]{
+  flex:1 1 260px;min-height:52px;border-radius:12px;border:1.5px solid rgba(201,162,39,.6);
+  background:rgba(255,255,255,.08);color:#fff;padding:10px 16px;font-size:1rem;text-align:left;
+}
+.alerts-row input[type="email"]::placeholder{color:#9FB3C8}
+.alerts-row input[type="email"]:focus{outline:3px solid var(--gold);outline-offset:2px}
+.alerts-submit{min-height:52px;border:0;cursor:pointer;font-family:"Cairo",sans-serif;font-weight:800}
+.alerts-submit:disabled{opacity:.6;cursor:wait}
+.alerts-hp{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
+.alerts-status{margin-top:12px;font-weight:700;min-height:1.6em}
+.alerts-status.is-ok{color:var(--gold-2)}
+.alerts-status.is-err{color:#FFB4A2}
+.alerts-note{margin-top:6px;font-size:.9rem;color:#B9C6D2;text-align:justify;text-justify:inter-word;text-align-last:start}
+@media (max-width:560px){
+  .alerts-card{grid-template-columns:1fr}
+  .alerts-icon{width:60px;height:60px}
+  .alerts-row input[type="email"],.alerts-submit{flex:1 1 100%}
+}

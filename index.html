@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/site.css?v=20261214k" />
+    <link rel="stylesheet" href="assets/site.css?v=20261214l" />
   
     <!-- ============================================================
          إحصائيات الزوار — Visitor analytics
@@ -35,7 +35,7 @@
          لا تضع هنا أي رقم تتبع وهمي — الكود لا يعمل إلا برقم
          حساب حقيقي من الخدمة.
          ============================================================ -->
-  </head>
+  <link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#0B2C4A" /><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" /><link rel="stylesheet" href="assets/alerts.css?v=20261214l" /></head>
 <body data-page="home">
 
 
@@ -83,6 +83,7 @@
           <a href="topics.html" data-i18n="navLatest">أحدث مواضيعنا</a>
           <a href="faq.html" data-i18n="navFaq">الأسئلة الشائعة</a>
           <a href="library.html" data-i18n="navLibrary">المكتبة القانونية</a>
+          <a href="tools.html">الأدوات القانونية</a>
           <a href="portal.html" data-i18n="navPortal">بوابة القانون بالكويتي</a>
           <a href="follow.html" data-i18n="navFollow">تابعنا</a>
           <a class="btn btn-gold" href="consult.html" data-i18n="navConsult">اطلب استشارة</a>
@@ -190,7 +191,51 @@
         </div>
       </div>
 
-    </main>
+    <section class="block alerts-block" id="legislativeAlerts" aria-labelledby="alertsTitle">
+  <div class="wrap">
+    <div class="alerts-card">
+      <div class="alerts-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </div>
+      <div class="alerts-body">
+        <h2 id="alertsTitle" data-alerts-i18n="title">تنبيهات التعديلات التشريعية</h2>
+        <p data-alerts-i18n="desc">اشترك ببريدك ليصلك تنبيه عند صدور تعديل تشريعي مهم في القانون الكويتي — بلا إزعاج، وبلا مشاركة بريدك مع أي طرف ثالث.</p>
+
+        <form data-alerts-form novalidate>
+          <fieldset class="alerts-topics">
+            <legend data-alerts-i18n="topicsLabel">مجالات تهمّك (اختياري):</legend>
+            <label><input type="checkbox" data-alerts-topic value="general" /> <span data-alerts-i18n="topicGeneral">كل التعديلات المهمة</span></label>
+            <label><input type="checkbox" data-alerts-topic value="labour" /> <span data-alerts-i18n="topicLabour">قانون العمل</span></label>
+            <label><input type="checkbox" data-alerts-topic value="personal-status" /> <span data-alerts-i18n="topicPersonal">الأحوال الشخصية</span></label>
+            <label><input type="checkbox" data-alerts-topic value="criminal" /> <span data-alerts-i18n="topicCriminal">القانون الجزائي</span></label>
+            <label><input type="checkbox" data-alerts-topic value="civil" /> <span data-alerts-i18n="topicCivil">المدني والعقود</span></label>
+            <label><input type="checkbox" data-alerts-topic value="rent" /> <span data-alerts-i18n="topicRent">الإيجارات</span></label>
+            <label><input type="checkbox" data-alerts-topic value="traffic" /> <span data-alerts-i18n="topicTraffic">المرور</span></label>
+            <label><input type="checkbox" data-alerts-topic value="consumer" /> <span data-alerts-i18n="topicConsumer">حماية المستهلك</span></label>
+          </fieldset>
+
+          <div class="alerts-row">
+            <label class="alerts-email-label" for="alertsEmail" data-alerts-i18n="emailLabel">البريد الإلكتروني</label>
+            <input id="alertsEmail" type="email" name="email" dir="ltr" autocomplete="email"
+                   inputmode="email" maxlength="254" required
+                   placeholder="name@example.com" data-alerts-email />
+            <button type="submit" class="btn btn-gold alerts-submit" data-alerts-submit
+                    data-alerts-i18n="subscribe">اشترك في التنبيهات</button>
+          </div>
+
+          <!-- حقل مصيدة مخفي للروبوتات — لا يُعرض ولا يُملأ من الإنسان -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off"
+                 aria-hidden="true" class="alerts-hp" data-alerts-hp />
+
+          <p class="alerts-status" data-alerts-status role="status" aria-live="polite"></p>
+          <p class="alerts-note" data-alerts-i18n="note">باشتراكك توافق على حفظ بريدك لغرض التنبيهات فقط. يمكنك طلب إلغاء الاشتراك في أي وقت بالتواصل معنا. المحتوى توعية عامة وليس استشارة قانونية.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
 
 
     <!-- التذييل -->
@@ -258,6 +303,6 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261214k"></script>
-  </body>
+    <script src="assets/site.js?v=20261214l"></script>
+  <script src="assets/pwa-register.js?v=20261214l" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="assets/firebase-config.js"></script><script src="assets/alerts.js?v=20261214l"></script></body>
 </html>
