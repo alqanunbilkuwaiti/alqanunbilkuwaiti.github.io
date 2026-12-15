@@ -65,8 +65,8 @@ html[data-qbk-theme="dark"] .dev8f-status{color:#8FE3A8}
 @media print{
   body.dev8f-printing *{visibility:hidden!important}
   body.dev8f-printing .dev8f-preview,
-  body.dev8f-printing .dev8f-preview *{visibility:visible!important}
-  body.dev8f-printing .dev8f-preview{position:absolute;inset:0 auto auto 0;
+  body.dev8f-printing .dev8f-preview *{visibility:visible!important;color:#16283C!important}
+  body.dev8f-printing .dev8f-preview{background:#fff!important;color:#16283C!important;position:absolute;inset:0 auto auto 0;
     width:100%;box-sizing:border-box;border:none;box-shadow:none;border-radius:0}
   body.dev8f-printing .dev8f-print-note{display:block;margin-top:28px;
     font-size:.8rem;color:#4A5B6E;text-align:center}

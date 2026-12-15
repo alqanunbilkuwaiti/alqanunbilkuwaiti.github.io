@@ -18,6 +18,8 @@
         --radius:14px;
         --shadow:0 10px 30px rgba(11,44,74,.10);
         --shadow-sm:0 3px 12px rgba(11,44,74,.08);
+        --card:var(--surface);
+        --muted:var(--ink-soft);
       }
       @media (prefers-color-scheme: dark){
         :root{
@@ -28,7 +30,7 @@
           --ink-soft:#B9C6D2;
           --line:#22425F;
           --line-strong:#33597C;
-          --gold-soft:#233A22;
+          --gold-soft:rgba(201,162,39,.16);
           --shadow:0 10px 30px rgba(0,0,0,.35);
           --shadow-sm:0 3px 12px rgba(0,0,0,.3);
         }

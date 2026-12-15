@@ -116,10 +116,8 @@
     tools.appendChild(themeBtn);
     tools.appendChild(fontBtn);
 
-    /* قبل زر قائمة الجوال إن وُجد، وإلا قبل التنقل الرئيسي */
-    var anchor = nav.querySelector(".nav-toggle") || nav.querySelector("nav.main");
-    if (anchor) nav.insertBefore(tools, anchor);
-    else nav.appendChild(tools);
+    /* أقصى يسار الترويسة بعد الأقسام، حتى لا تؤثر الأداتان على سطر الأقسام */
+    nav.appendChild(tools);
 
     paint();
 
