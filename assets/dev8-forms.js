@@ -238,9 +238,10 @@
   function triesUsed() {
     try { return parseInt(window.localStorage.getItem("qbk-forms-tries") || "0", 10) || 0; } catch (e) { return 0; }
   }
-  function trialDone() { return triesUsed() >= TRIAL_MAX; }
+  function unlimited(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&(s.isAdmin||s.status==="active"));}catch(e){return false;}}
+  function trialDone() { return !unlimited() && triesUsed() >= TRIAL_MAX; }
   function countGeneration() {
-    if (missingRequired(active)) return false;
+    if (unlimited() || missingRequired(active)) return false;
     try { window.localStorage.setItem("qbk-forms-tries", String(triesUsed() + 1)); } catch (e) {}
     return trialDone();
   }
@@ -428,6 +429,7 @@
     if (card.parentNode) mount(card);
   }
 
+  document.addEventListener("qbk-auth-changed", function () { if (host) render(); });
   window.QBKForms = { mount: mount };
 
   if (window.MutationObserver) {

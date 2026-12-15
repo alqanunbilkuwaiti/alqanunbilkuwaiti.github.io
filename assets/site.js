@@ -4433,6 +4433,7 @@
         function linkLabel(k){ var t = T(); return k === "topic" ? t.readMore : (k === "faq" ? t.faqLink : t.libLink); }
 
         var TRIAL_MAX = 2;
+        function unlimited(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&(s.isAdmin||s.status==="active"));}catch(e){return false;}}
         function triesUsed(){
           try { return parseInt(window.localStorage.getItem("qbk-asst-tries") || "0", 10) || 0; } catch (e) { return 0; }
         }
@@ -4471,13 +4472,13 @@
           query = (query || "").trim(); if (!query) return;
           addMsg("user", "<p>" + esc(query) + "</p>");
           input.value = "";
-          if (triesUsed() >= TRIAL_MAX) {
+          if (!unlimited() && triesUsed() >= TRIAL_MAX) {
             var t = T();
             addMsg("bot", "<p>" + esc(t.trialEnd) + '</p><p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' +
               WA + "?text=" + encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>");
             return;
           }
-          try { window.localStorage.setItem("qbk-asst-tries", String(triesUsed() + 1)); } catch (e) {}
+          if (!unlimited()) { try { window.localStorage.setItem("qbk-asst-tries", String(triesUsed() + 1)); } catch (e) {} }
           buildIndex().then(function(){ answer(query); });
         }
         function openPanel(){

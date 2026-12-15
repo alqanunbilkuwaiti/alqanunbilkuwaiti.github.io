@@ -46,6 +46,7 @@
       acctNameLabel: "الاسم",
       acctSubLabel: "حالة الاشتراك",
       subNone: "غير مشترك",
+      subAdmin: "مدير الموقع — مزايا كاملة",
       subActive: "مشترك حتى",
       subExpired: "انتهى الاشتراك",
       subUnknown: "—",
@@ -116,6 +117,7 @@
       acctNameLabel: "Name",
       acctSubLabel: "Subscription status",
       subNone: "Not subscribed",
+      subAdmin: "Site administrator — full benefits",
       subActive: "Subscribed until",
       subExpired: "Subscription expired",
       subUnknown: "—",
@@ -186,6 +188,7 @@
   var WA_INTL = "96551795131";
   var portalUser = null;
   var portalSub = null;
+  var portalIsAdmin = false;
   var portalFiles = [];
   var fBranch = "all";
   var fType = "all";
@@ -231,6 +234,7 @@
     return isNaN(d.getTime()) ? null : d;
   }
   function isSubscribed() {
+    if (portalUser && portalIsAdmin) return true;
     if (!portalUser || !portalSub) return false;
     if (portalSub.subscriptionStatus !== "active") return false;
     var d = expiryDate(portalSub);
@@ -238,6 +242,7 @@
   }
   function subStatusText() {
     if (!portalUser) return pt("noAccount");
+    if (portalIsAdmin) return pt("subAdmin");
     if (!portalSub) return pt("subUnknown");
     if (isSubscribed()) {
       var d = expiryDate(portalSub);
@@ -294,13 +299,16 @@
       var badge = el("acctSubBadge");
       if (badge) {
         badge.className = "sub-badge " + (isSubscribed() ? "on" : "off");
-        badge.textContent = isSubscribed() ? pt("subActive") : (portalSub && portalSub.subscriptionStatus === "active" ? pt("subExpired") : pt("subNone"));
+        badge.textContent = portalIsAdmin ? pt("subAdmin") : (isSubscribed() ? pt("subActive") : (portalSub && portalSub.subscriptionStatus === "active" ? pt("subExpired") : pt("subNone")));
       }
     }
     var wa = el("subWaBtn");
     if (wa) wa.href = waSubscribeUrl();
     var wa2 = el("subWaBtn2");
     if (wa2) wa2.href = waSubscribeUrl();
+    var fullAccess = isSubscribed();
+    ["subWaBtn", "subWaBtn2"].forEach(function (id) { var b = el(id); if (b) b.hidden = fullAccess; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pi='subWaNote'], [data-pi='subPriceTbd']"), function (n) { n.hidden = fullAccess; });
   }
 
   /* ---------- عرض الملفات ---------- */
@@ -502,6 +510,10 @@
       displayName: user.displayName || "",
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true }).catch(function () {});
+    db.collection("admins").doc(user.uid).get().then(function (snap) {
+      portalIsAdmin = snap.exists;
+      renderAuth(); renderFiles();
+    }).catch(function () {});
     if (subUnsub) subUnsub();
     subUnsub = ref.onSnapshot(function (snap) {
       portalSub = snap.exists ? snap.data() : null;
@@ -521,7 +533,7 @@
       auth.onAuthStateChanged(function (user) {
         portalUser = user;
         if (user) ensureUserDoc(user);
-        else { portalSub = null; if (subUnsub) { subUnsub(); subUnsub = null; } }
+        else { portalSub = null; portalIsAdmin = false; if (subUnsub) { subUnsub(); subUnsub = null; } }
         renderAuth();
         renderFiles();
       });

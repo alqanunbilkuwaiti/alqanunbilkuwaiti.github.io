@@ -687,7 +687,9 @@
     if (saved && typeof saved === "object") state.done = saved;
   } catch (e) {}
 
+  function unlimited(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&(s.isAdmin||s.status==="active"));}catch(e){return false;}}
   function triesUsed() {
+    if (unlimited()) return 0;
     try { return parseInt(window.localStorage.getItem("qbk-tool-tries-checker") || "0", 10) || 0; }
     catch (e) { return 0; }
   }

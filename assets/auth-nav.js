@@ -19,7 +19,7 @@
   var T = {
     ar: {
       account: "حسابي ومزايا الحساب",
-      admin: "مدير الموقع",
+      admin: "مدير الموقع — مزايا كاملة",
       active: "مشترك حتى",
       expired: "انتهى الاشتراك",
       none: "حساب مسجّل — غير مشترك",
@@ -31,7 +31,7 @@
     },
     en: {
       account: "My account & benefits",
-      admin: "Site administrator",
+      admin: "Site administrator — full benefits",
       active: "Subscribed until",
       expired: "Subscription expired",
       none: "Registered account — not subscribed",
@@ -132,6 +132,7 @@
 
   function saveState(st) {
     state = st;
+    try { document.dispatchEvent(new CustomEvent("qbk-auth-changed")); } catch (e) {}
     try {
       if (st) localStorage.setItem(CACHE_KEY, JSON.stringify(st));
       else localStorage.removeItem(CACHE_KEY);

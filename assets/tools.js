@@ -380,7 +380,9 @@
     { id: "delay", out: "delayOut", calc: calcDelay, fields: ["delayAmount","delayMonths","delayDate"] },
     { id: "injury", out: "injOut", calc: calcInjury, fields: ["injWageType","injWage","injDivisor","injDaily","injOutcome","injPct","injDiya"] }
   ];
+  function unlimited(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&(s.isAdmin||s.status==="active"));}catch(e){return false;}}
   function triesUsed(id) {
+    if (unlimited()) return 0;
     try { return parseInt(window.localStorage.getItem("qbk-tool-tries-" + id) || "0", 10) || 0; } catch (e) { return 0; }
   }
   function snapshot(tool) {
@@ -405,7 +407,7 @@
     timers[tool.id] = setTimeout(function () {
       if (snapshot(tool) !== snap || snap === lastCounted[tool.id]) return;
       lastCounted[tool.id] = snap;
-      try { window.localStorage.setItem("qbk-tool-tries-" + tool.id, String(triesUsed(tool.id) + 1)); } catch (e) {}
+      if (!unlimited()) { try { window.localStorage.setItem("qbk-tool-tries-" + tool.id, String(triesUsed(tool.id) + 1)); } catch (e) {} }
       /* تبقى نتيجة المرة الثانية ظاهرة؛ يُقفل عند محاولة تالية أو إعادة فتح الصفحة */
     }, 1200);
   }
@@ -442,6 +444,10 @@
     });
     $("injOutcome").addEventListener("change", function () {
       $("injPartialField").hidden = this.value !== "partial";
+    });
+    document.addEventListener("qbk-auth-changed", function () {
+      TOOLS.forEach(function (tool) { tool.fields.forEach(function (f) { var el = $(f); if (el) el.disabled = false; }); });
+      recalc();
     });
     applyLang(document.documentElement.lang === "en" ? "en" : lang);
     new MutationObserver(function () {

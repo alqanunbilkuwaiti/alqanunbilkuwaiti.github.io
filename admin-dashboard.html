@@ -80,7 +80,7 @@ a.btnlink{display:inline-block;background:#0B2C4A;color:#F3E9C8;border:1.5px sol
 "use strict";
 firebase.initializeApp(window.QBK_FIREBASE_CONFIG);
 var auth=firebase.auth(), db=firebase.firestore();
-var allUsers=[];
+var allUsers=[];var adminIds={};
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function $(id){return document.getElementById(id);}
 $("loginBtn").onclick=function(){
@@ -99,6 +99,7 @@ function expDate(d){
   return typeof d.subscriptionExpires.toDate==="function"?d.subscriptionExpires.toDate():new Date(d.subscriptionExpires);
 }
 function statusOf(d){
+  if(adminIds[d.id])return"مدير الموقع — مزايا كاملة";
   var e=expDate(d);
   if(d.subscriptionStatus==="active"&&e&&e>new Date())return"مشترك فعّال";
   if(d.subscriptionStatus==="active")return"منتهٍ";
@@ -113,7 +114,7 @@ function renderUsers(){
     var e=expDate(u);
     return "<tr><td><strong>"+esc(u.displayName||"—")+"</strong><br><small dir='ltr'>"+esc(u.email||"")+"</small></td>"+
       "<td>"+esc(statusOf(u))+"</td>"+
-      "<td>"+(e?esc(e.toLocaleDateString("ar-KW")):"—")+"</td>"+
+      "<td>"+(adminIds[u.id]?"—":(e?esc(e.toLocaleDateString("ar-KW")):"—"))+"</td>"+
       "<td><input type='date' data-date='"+esc(u.id)+"' /></td>"+
       "<td><button class='gold' data-activate='"+esc(u.id)+"'>تفعيل</button>"+
       "<button data-suspend='"+esc(u.id)+"'>إيقاف</button></td></tr>";
@@ -144,13 +145,17 @@ function load(){
   $("usersStatus").textContent="جارٍ التحميل…";
   db.collection("users").limit(500).get().then(function(snap){
     allUsers=snap.docs.map(function(doc){var d=doc.data();d.id=doc.id;return d;});
+    return db.collection("admins").get().then(function(as){
+      adminIds={};as.forEach(function(doc){adminIds[doc.id]=true;});
+    }).catch(function(){}).then(function(){
     var active=0,expired=0;
-    allUsers.forEach(function(u){var s=statusOf(u);if(s==="مشترك فعّال")active++;if(s==="منتهٍ")expired++;});
+    allUsers.forEach(function(u){var s=statusOf(u);if(s==="مشترك فعّال"||adminIds[u.id])active++;if(s==="منتهٍ")expired++;});
     $("stUsers").textContent=allUsers.length;
     $("stActive").textContent=active;
     $("stExpired").textContent=expired;
     $("usersStatus").textContent="";
     renderUsers();
+    });
   }).catch(function(e){
     $("usersStatus").textContent="لا صلاحية لعرض الحسابات بهذا الحساب بعد — تحتاج قاعدة Firestore تسمح للمدير بقراءة مجموعة users وتعديلها. ("+e.message+")";
   });
