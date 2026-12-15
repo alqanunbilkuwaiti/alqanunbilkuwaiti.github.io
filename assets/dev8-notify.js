@@ -30,11 +30,14 @@
 (function () {
   "use strict";
 
-  if (!("Notification" in window) || !window.fetch || !window.DOMParser) return;
+  /* آيفون داخل المتصفح (غير المثبّت) لا يوفّر Notification أصلًا:
+     لا نختفي بسببه — الجرس والشريط يظهران دائمًا، والضغط يشرح
+     طريقة التثبيت على الشاشة الرئيسية لتفعيل الإشعارات. */
+  var supported = ("Notification" in window);
 
   var KEY_OPT = "qbk-notify-optin";
   var KEY_KNOWN = "qbk-notify-known";
-  var KEY_BAR_HIDDEN = "qbk-notify-bar-hidden";
+  var KEY_BAR_HIDDEN = "qbk-notify-bar-hidden-v2";
 
   function store(k, v) {
     try {
@@ -54,6 +57,9 @@
       offState: "موقوفة — اضغط للتفعيل",
       denied: "الإشعارات محظورة من إعدادات متصفحك",
       deniedState: "اسمح بها من إعدادات المتصفح ثم أعد المحاولة",
+      unsupported: "إشعارات المواضيع الجديدة",
+      unsupportedState: "ثبّت الموقع على الشاشة الرئيسية لتفعيلها",
+      unsupportedTip: "إشعارات المواضيع الجديدة — ثبّت الموقع على الشاشة الرئيسية لتفعيلها",
       close: "إخفاء الشريط",
       tip: "إشعارات المواضيع الجديدة — اضغط للتفعيل",
       tipOn: "إشعارات المواضيع الجديدة مفعّلة — اضغط للإيقاف",
@@ -70,6 +76,9 @@
       offState: "Off — tap to turn on",
       denied: "Notifications are blocked in your browser settings",
       deniedState: "Allow them in your browser settings, then try again",
+      unsupported: "New-topic notifications",
+      unsupportedState: "Install the site on your home screen to turn them on",
+      unsupportedTip: "New-topic notifications — install the site on your home screen to turn them on",
       close: "Hide this bar",
       tip: "New-topic notifications — tap to turn on",
       tipOn: "New-topic notifications are on — tap to turn off",
@@ -130,18 +139,18 @@
   })();
 
   function render() {
-    var denied = Notification.permission === "denied";
-    var on = optedIn() && Notification.permission === "granted";
+    var denied = supported && Notification.permission === "denied";
+    var on = supported && optedIn() && Notification.permission === "granted";
     wrap.classList.toggle("is-on", on);
-    var tip = denied ? t().tipDenied : on ? t().tipOn : t().tip;
+    var tip = !supported ? t().unsupportedTip : denied ? t().tipDenied : on ? t().tipOn : t().tip;
     tipEl.textContent = tip;
     mainBtn.setAttribute("aria-label", tip);
     mainBtn.setAttribute("aria-pressed", on ? "true" : "false");
     /* الشريط الثابت بنهاية الصفحة يعكس الحالة نفسها */
     bar.classList.toggle("is-on", on);
     bar.hidden = store(KEY_BAR_HIDDEN) === "1";
-    barTitle.textContent = denied ? t().denied : t().enable;
-    barState.textContent = denied ? t().deniedState
+    barTitle.textContent = !supported ? t().unsupported : denied ? t().denied : t().enable;
+    barState.textContent = !supported ? t().unsupportedState : denied ? t().deniedState
       : on ? t().onState
       : (store(KEY_OPT) === "0" ? t().offState : t().enableState);
     barBtn.setAttribute("aria-label", t().bell + " — " + barState.textContent);
@@ -150,6 +159,7 @@
   }
 
   function toggleNotify() {
+    if (!supported) { render(); return; }
     if (optedIn() && Notification.permission === "granted") {
       store(KEY_OPT, "0"); /* إيقاف من جهتنا: لا فحص ولا إشعارات بعد الآن */
       render();
@@ -263,7 +273,7 @@
   }
 
   function checkForNew() {
-    if (!optedIn() || Notification.permission !== "granted") return;
+    if (!supported || !optedIn() || Notification.permission !== "granted") return;
     fetchTopics().then(function (topics) {
       if (!topics) return;
       var known = loadKnown();
