@@ -134,7 +134,8 @@ html[data-qbk-theme="dark"] .dev9-btn{border-color:var(--gold-2)}
 
 @media (max-width:560px){
   .dev9-tabs{gap:6px}
-  .dev9-tab{flex:1 1 calc(50% - 6px);padding:9px 10px;font-size:.92rem}
+  .dev9-tab{flex:1 1 calc(50% - 6px);min-width:0;padding:9px 10px;font-size:.92rem;text-align:center}
+  .dev9-chip{min-width:0}
   .dev9-card,.dev9-step,.dev9-check-item{padding:14px}
   .dev9-links a,.dev9-btn{flex:1 1 auto;justify-content:center}
 }

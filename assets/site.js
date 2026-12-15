@@ -1561,7 +1561,7 @@
          مقاس أكبر فتعود الحروف متقطعة */
       var pdfResizeTimer = null;
       window.addEventListener("resize", function(){
-        if (pdfModal.hidden || !pdfDoc) return;
+        if (!pdfModal || pdfModal.hidden || !pdfDoc) return;
         if (pdfResizeTimer) clearTimeout(pdfResizeTimer);
         pdfResizeTimer = setTimeout(function(){
           var w = Math.min(pdfPagesEl.clientWidth - 20, 880);
