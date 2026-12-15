@@ -20,6 +20,19 @@
       enter: "أدخل القيم لعرض النتيجة.", invalid: "تحقق من القيم المدخلة (أرقام موجبة وتاريخ صحيح).",
       feeBracket: "الشريحة المطبقة", feeBase: "الرسم الأساسي", feeExpertRow: "طلب تعيين خبير (إضافي)", feeTotal: "إجمالي الرسم التقديري",
       feeFixed10: "رسم ثابت 10 دنانير (قيمة غير محددة أو شريحة 1–200)",
+      presPeriod: "المدة المقررة", presYears: "سنة", presLast: "آخر يوم لسماع الدعوى عند الإنكار (بانقضائه تكمل المدة — مادة 444 مدني)",
+      presTortKnow: "ثلاث سنوات من العلم (مادة 253) تنتهي", presTortOcc: "خمس عشرة سنة من الوقوع (مادة 253) تنتهي",
+      presTortFirst: "المدة المنقضية أولًا هي المعتمدة (مادة 253)",
+      presWarn: "عدم السماع عند الإنكار فقط، والحاسبة لا تحسب الوقف أو الانقطاع (مواد 446–450 مدني) ولا تمدّ آخر يوم لعطلة. تحقق من بدء السريان ومن أي سند محرر بالحق (مادة 443) قبل الاعتماد على التاريخ.",
+      presPassed: "انقضت هذه المدة وفق التاريخ المدخل — لا يعني ذلك وحده سقوط حقك؛ راجع محاميًا فورًا للتحقق من الإنكار والوقف والانقطاع وبدء السريان.",
+      presToday: "اليوم هو آخر يوم وفق الحساب التقديري — تحرك فورًا.",
+      delayBase: "المستحقات المتأخرة", delayMonthsUsed: "شهور التأخير المحسوبة", delayComp: "تعويض التأخير التقديري (1% عن كل شهر)",
+      delayTotal: "المستحقات + تعويض التأخير التقديري",
+      delayWarn: "ليس تلقائيًا: يشترط أن يتبين للمحكمة تعنت صاحب العمل في صرف المستحقات وأن تقضي بالتعويض (مادة 146 عمل، فقرة أخيرة مضافة بالقانون 32/2016)، ويُحسب من تاريخ تقديم الطلب لإدارة العمل.",
+      delayFromDate: "حُسبت الشهور الكاملة المنقضية من تاريخ تقديم الطلب حتى اليوم، ولم يُحسب الشهر الجزئي.",
+      injDaily: "الأجر اليومي المحسوب", injByWage: "بديل الأجر", injByDiya: "بديل الدية", injGreater: "الأكبر منهما",
+      injTotalComp: "تعويض العجز الكلي (أساس النسبة)", injPctRow: "نسبة العجز الجزئي", injComp: "التعويض التقديري",
+      injDiyaWarn: "قيمة الدية المدخلة افتراضية قابلة للتعديل؛ تحقق من قيمتها المعمول بها وقت الاستحقاق. ويُتقاضى التعويض من المؤسسة العامة للتأمينات الاجتماعية أو شركة التأمين بحسب الأحوال (مادة 97 عمل).",
       trialEnd: "شكرًا لاستخدامك هذه الأداة. استخدامها أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.",
       wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن الاشتراك لاستخدام الأدوات القانونية.",
       feeNote: "حسب جدول الرسوم القضائية المعتمد لدينا؛ تُسدد الرسوم خلال مدة الاستئناف حتى لا يتم شطبه، وتُحسب على المبلغ المحكوم به لا قيمة الطلب الابتدائي فقط."
@@ -38,6 +51,19 @@
       enter: "Enter values to see the result.", invalid: "Check the values entered (positive numbers and a valid date).",
       feeBracket: "Bracket applied", feeBase: "Base fee", feeExpertRow: "Expert-appointment request (additional)", feeTotal: "Estimated total fee",
       feeFixed10: "Fixed KD 10 (unspecified amount, or the 1–200 bracket)",
+      presPeriod: "Prescribed period", presYears: "year(s)", presLast: "Last day the claim is heard if denied (period completes at its end — Civil Art. 444)",
+      presTortKnow: "Three years from knowledge (Art. 253) end", presTortOcc: "Fifteen years from the act (Art. 253) end",
+      presTortFirst: "The period expiring first governs (Art. 253)",
+      presWarn: "Non-hearing applies only where the right is denied; this calculator does not account for suspension or interruption (Civil Arts. 446–450) and does not extend the last day for a holiday. Verify the start date and any written instrument evidencing the right (Art. 443) before relying on this date.",
+      presPassed: "This period has lapsed on the date entered — that alone does not mean your right is lost; consult a lawyer immediately to verify denial, suspension, interruption and the start date.",
+      presToday: "Today is the last day on this estimated calculation — act immediately.",
+      delayBase: "Delayed entitlements", delayMonthsUsed: "Months of delay counted", delayComp: "Estimated delay compensation (1% per month)",
+      delayTotal: "Entitlements + estimated delay compensation",
+      delayWarn: "Not automatic: the court must find the employer was obstinate in paying the entitlements and must award the compensation (Labour Art. 146, final paragraph added by Law 32 of 2016), counted from the date the application was filed with the Labour Department.",
+      delayFromDate: "Completed months elapsed from the application date to today were counted; a partial month was not counted.",
+      injDaily: "Computed daily wage", injByWage: "Wage alternative", injByDiya: "Diya alternative", injGreater: "The greater of the two",
+      injTotalComp: "Total-disability compensation (basis for the percentage)", injPctRow: "Partial-disability percentage", injComp: "Estimated compensation",
+      injDiyaWarn: "The diya value entered is an editable default; verify the value in force when entitlement arose. Compensation is collected from the Public Institution for Social Security or the insurer, as the case may be (Labour Art. 97).",
       trialEnd: "Thank you for using this tool. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.",
       wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about subscribing to use the legal tools.",
       feeNote: "Per the approved court-fee schedule held by us; fees are paid within the appeal period so the appeal is not struck off, and are computed on the amount awarded, not only the initial claim."
@@ -222,6 +248,126 @@
   }
 
 
+  /* ===== التقادم وعدم سماع الدعوى عند الإنكار =====
+     عمل م144: سنة من انتهاء العقد. مدني م438: 15 سنة؛ م439: دوري متجدد 5؛
+     م440: مهن حرة 5؛ م441 (معدلة بالمرسوم بقانون 4/2025): ضرائب/رسوم دولة 10؛
+     م442: تجار/صناع وفنادق ومطاعم وخدم منازل سنة مع يمين م442/2؛
+     م253: عمل غير مشروع 3 من العلم أو 15 من الوقوع أيهما أول.
+     م444: يُغفل اليوم الأول وتكمل المدة بانقضاء آخر يوم، فآخر يوم هو الذكرى
+     السنوية لتاريخ البدء. لا يُحسب وقف/انقطاع (م446–450) ولا امتداد عطلة. */
+  var PRESCRIPTION = {
+    labour: { y: 1, ar: "سنة من انتهاء عقد العمل (عمل م144)", en: "1 year from contract end (Labour Art. 144)" },
+    civil15: { y: 15, ar: "15 سنة (مدني م438)", en: "15 years (Civil Art. 438)" },
+    periodic5: { y: 5, ar: "5 سنوات (مدني م439)", en: "5 years (Civil Art. 439)" },
+    professions5: { y: 5, ar: "5 سنوات (مدني م440)", en: "5 years (Civil Art. 440)" },
+    taxes10: { y: 10, ar: "10 سنوات (مدني م441 معدلة 2025)", en: "10 years (Civil Art. 441, amended 2025)" },
+    traders1: { y: 1, ar: "سنة واحدة مع يمين من يتمسك بعدم السماع (مدني م442)", en: "1 year, with the oath of whoever invokes non-hearing (Civil Art. 442)" }
+  };
+  function parseDay(id) {
+    var v = $(id).value; if (!v) return null;
+    var p = v.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d) ? null : d;
+  }
+  function addYears(d, y) { var e = new Date(d); e.setFullYear(e.getFullYear() + y); return e; }
+  function fmtDay(d) {
+    return d.toLocaleDateString(lang === "en" ? "en-GB" : "ar-KW",
+      { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  }
+  function calcPrescription() {
+    var out = $("presOut"); if (!out) return false;
+    var t = T[lang], kind = $("presKind").value;
+    $("presSecondField").hidden = kind !== "tort";
+    var start = parseDay("presStart");
+    if (!start) { out.innerHTML = note(t.enter); return false; }
+    var html = "", last;
+    if (kind === "tort") {
+      var occ = parseDay("presOccurrence");
+      if (!occ) { out.innerHTML = note(t.enter); return false; }
+      var byKnow = addYears(start, 3), byOcc = addYears(occ, 15);   /* م253/1: أي المدتين تنقضي أولًا */
+      last = byKnow < byOcc ? byKnow : byOcc;
+      html += row(t.presTortKnow, fmtDay(byKnow)) + row(t.presTortOcc, fmtDay(byOcc))
+        + note(t.presTortFirst);
+    } else {
+      var spec = PRESCRIPTION[kind]; if (!spec) { out.innerHTML = note(t.invalid); return false; }
+      last = addYears(start, spec.y);
+      html += row(t.presPeriod, spec[lang]);
+    }
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var remain = Math.round((last - today) / 86400000);
+    html += '<div class="t-total"><span>' + t.presLast + '</span><b>' + fmtDay(last) + "</b></div>"
+      + row(t.remaining, remain + " " + t.days)
+      + (remain < 0 ? note(t.presPassed) : remain === 0 ? note(t.presToday) : "")
+      + note(t.presWarn) + note(DISCLAIMER[lang]);
+    out.innerHTML = html;
+    return true;
+  }
+
+  /* ===== تعويض تأخير مستحقات العامل: عمل م146 فقرة أخيرة (قانون 32/2016) =====
+     1% من المستحقات عن كل شهر تأخير من تاريخ تقديم الطلب لإدارة العمل،
+     بشرط تعنت صاحب العمل وبقضاء المحكمة. حساب بسيط غير مركب. */
+  function completedMonths(from, to) {
+    var m = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (to.getDate() < from.getDate()) m--;
+    return m;
+  }
+  function calcDelay() {
+    var out = $("delayOut"); if (!out) return false;
+    var t = T[lang], amount = num("delayAmount"), months = num("delayMonths"), fromDate = false;
+    if (!(amount > 0)) { out.innerHTML = note(t.enter); return false; }
+    if (!(months >= 0)) {
+      var filed = parseDay("delayDate");
+      if (!filed) { out.innerHTML = note(t.enter); return false; }
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      months = completedMonths(filed, today); fromDate = true;
+      if (months < 0) { out.innerHTML = note(t.invalid); return false; }
+    }
+    var comp = amount * 0.01 * months;              /* م146: 1% عن كل شهر تأخير */
+    out.innerHTML = row(t.delayBase, fmt(amount) + " " + t.kd)
+      + row(t.delayMonthsUsed, months + " " + t.months)
+      + row(t.delayComp, fmt(comp) + " " + t.kd)
+      + '<div class="t-total"><span>' + t.delayTotal + '</span><b>' + fmt(amount + comp) + " " + t.kd + "</b></div>"
+      + (fromDate ? note(t.delayFromDate) : "")
+      + note(t.delayWarn) + note(DISCLAIMER[lang]);
+    return true;
+  }
+
+  /* ===== تعويض إصابة العمل: عمل م94 + قرار 204/ع/2011 =====
+     وفاة: أكبر أجر 1500 يوم أو الدية. عجز كلي: أكبر أجر 2000 يوم أو 4/3 الدية.
+     عجز جزئي: بنسبة العجز من تعويض العجز الكلي. الدية قيمة مدخلة افتراضية. */
+  function calcInjury() {
+    var out = $("injOut"); if (!out) return false;
+    var t = T[lang], daily;
+    if ($("injWageType").value === "monthly") {
+      var wage = num("injWage"), divisor = num("injDivisor");
+      if (!(wage > 0) || !(divisor > 0)) { out.innerHTML = note(t.enter); return false; }
+      daily = wage / divisor;
+    } else {
+      daily = num("injDaily");
+      if (!(daily > 0)) { out.innerHTML = note(t.enter); return false; }
+    }
+    var diya = num("injDiya"), outcome = $("injOutcome").value;
+    if (!(diya >= 0)) { out.innerHTML = note(t.enter); return false; }
+    var byWage, byDiya, total;
+    if (outcome === "death") { byWage = 1500 * daily; byDiya = diya; }
+    else { byWage = 2000 * daily; byDiya = diya * 4 / 3; }
+    total = Math.max(byWage, byDiya);
+    var html = row(t.injDaily, fmt(daily) + " " + t.kd)
+      + row(t.injByWage, fmt(byWage) + " " + t.kd)
+      + row(t.injByDiya, fmt(byDiya) + " " + t.kd)
+      + row(outcome === "partial" ? t.injTotalComp : t.injGreater, fmt(total) + " " + t.kd);
+    var comp = total;
+    if (outcome === "partial") {
+      var pct = num("injPct");
+      if (!(pct >= 0) || pct > 100) { out.innerHTML = note(t.enter); return false; }
+      comp = total * pct / 100;                     /* جزئي: بنسبة العجز من تعويض الكلي */
+      html += row(t.injPctRow, pct + "%");
+    }
+    html += '<div class="t-total"><span>' + t.injComp + '</span><b>' + fmt(comp) + " " + t.kd + "</b></div>"
+      + note(t.injDiyaWarn) + note(DISCLAIMER[lang]);
+    out.innerHTML = html;
+    return true;
+  }
+
   /* ===== مرتان مجانًا لكل أداة ثم الاشتراك ===== */
   var TOOLS = [
     { id: "eos", out: "eosOut", calc: calcEOS, fields: ["eosType","eosWage","eosDivisor","eosDaily","eosDaysYear","eosYears","eosMonths","eosReason","eosDebts"] },
@@ -229,7 +375,10 @@
     { id: "notice", out: "noticeOut", calc: calcNotice, fields: ["noticeType","noticeWage","noticeGiven"] },
     { id: "fixed", out: "fixedOut", calc: calcFixed, fields: ["fixedWage","fixedRemain"] },
     { id: "fees", out: "feeOut", calc: calcFees, fields: ["feeKind","feeAmount","feeExpert"] },
-    { id: "deadline", out: "dlOut", calc: calcDeadline, fields: ["dlKind","dlDate","dlOutside"] }
+    { id: "deadline", out: "dlOut", calc: calcDeadline, fields: ["dlKind","dlDate","dlOutside"] },
+    { id: "prescription", out: "presOut", calc: calcPrescription, fields: ["presKind","presStart","presOccurrence"] },
+    { id: "delay", out: "delayOut", calc: calcDelay, fields: ["delayAmount","delayMonths","delayDate"] },
+    { id: "injury", out: "injOut", calc: calcInjury, fields: ["injWageType","injWage","injDivisor","injDaily","injOutcome","injPct","injDiya"] }
   ];
   function triesUsed(id) {
     try { return parseInt(window.localStorage.getItem("qbk-tool-tries-" + id) || "0", 10) || 0; } catch (e) { return 0; }
@@ -278,11 +427,21 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    ["eosType", "eosReason", "noticeType", "dlKind", "feeKind"].forEach(function (id) { $(id).addEventListener("change", function () { recalc(true); }); });
+    ["eosType", "eosReason", "noticeType", "dlKind", "feeKind", "presKind", "injWageType", "injOutcome"].forEach(function (id) { $(id).addEventListener("change", function () { recalc(true); }); });
     document.querySelectorAll(".tools input").forEach(function (el) { el.addEventListener("input", function () { recalc(true); }); el.addEventListener("change", function () { recalc(true); }); });
     $("eosType").addEventListener("change", function () {
       var m = this.value === "monthly";
       $("eosMonthlyFields").hidden = !m; $("eosDailyFields").hidden = m;
+    });
+    $("presKind").addEventListener("change", function () {
+      $("presSecondField").hidden = this.value !== "tort";
+    });
+    $("injWageType").addEventListener("change", function () {
+      var m = this.value === "monthly";
+      $("injMonthlyFields").hidden = !m; $("injDailyFields").hidden = m;
+    });
+    $("injOutcome").addEventListener("change", function () {
+      $("injPartialField").hidden = this.value !== "partial";
     });
     applyLang(document.documentElement.lang === "en" ? "en" : lang);
     new MutationObserver(function () {

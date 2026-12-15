@@ -75,6 +75,44 @@
         .lv-layout{grid-template-columns:1fr}
         .lv-index{position:static;max-height:240px}
       }
+      .lv-related{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-strong,#cbbd8f);
+        display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+      .lv-rel-label{font-weight:800;color:var(--navy);font-size:.92rem}
+      @media (prefers-color-scheme:dark){.lv-rel-label{color:var(--gold-2)}}
+      html[data-qbk-theme="dark"] .lv-rel-label{color:var(--gold-2,#E3C766)}
+      html[data-qbk-theme="light"] .lv-rel-label{color:var(--navy,#0B2C4A)}
+      .lv-rel-chip{border:1.5px solid var(--gold);border-radius:999px;padding:4px 12px;
+        color:inherit;text-decoration:none;font-size:.9rem;font-weight:700;background:transparent}
+      .lv-rel-chip:hover,.lv-rel-chip:focus-visible{background:var(--gold-soft)}
+      .lv-rel-chip.lv-rel-nav{border-style:dashed;font-weight:600}
+      .lv-cmp-wrap{margin:4px 0 16px}
+      .lv-cmp-toggle{border:1.5px solid var(--gold);background:transparent;color:inherit;
+        border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+      .lv-cmp-toggle:hover{background:var(--gold-soft)}
+      .lv-cmp-panel{margin-top:12px;border:1.5px solid var(--line-strong,#cbbd8f);
+        border-radius:14px;padding:16px 18px;background:var(--card,#fff)}
+      .lv-cmp-panel[hidden]{display:none}
+      .lv-cmp-panel>h3{margin:0 0 6px;color:var(--navy)}
+      @media (prefers-color-scheme:dark){.lv-cmp-panel>h3{color:var(--gold-2)}}
+      html[data-qbk-theme="dark"] .lv-cmp-panel>h3{color:var(--gold-2,#E3C766)}
+      html[data-qbk-theme="light"] .lv-cmp-panel>h3{color:var(--navy,#0B2C4A)}
+      .lv-cmp-intro{margin:0 0 14px;color:var(--muted,#5a6472);line-height:1.85}
+      .lv-cmp-item{border-top:1px dashed var(--line-strong,#cbbd8f);padding:14px 0 4px}
+      .lv-cmp-item h4{margin:0 0 4px;font-size:1.02rem}
+      .lv-cmp-law{margin:0 0 10px;color:var(--muted,#5a6472);font-size:.92rem;line-height:1.8}
+      .lv-cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .lv-cmp-col{border:1.5px solid var(--line,#e4decf);border-radius:12px;padding:12px 14px}
+      .lv-cmp-col.lv-cmp-after{border-color:var(--gold)}
+      .lv-cmp-col h5{margin:0 0 8px;font-size:.95rem;color:var(--navy)}
+      @media (prefers-color-scheme:dark){.lv-cmp-col h5{color:var(--gold-2)}}
+      html[data-qbk-theme="dark"] .lv-cmp-col h5{color:var(--gold-2,#E3C766)}
+      html[data-qbk-theme="light"] .lv-cmp-col h5{color:var(--navy,#0B2C4A)}
+      .lv-cmp-col p{margin:0;white-space:pre-wrap;text-align:justify;line-height:1.9}
+      .lv-cmp-partial{margin:10px 0 0;color:var(--muted,#5a6472);font-size:.9rem;line-height:1.8}
+      .lv-cmp-open{margin-top:10px;border:1.5px solid var(--gold);background:transparent;color:inherit;
+        border-radius:10px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+      .lv-cmp-open:hover{background:var(--gold-soft)}
+      @media (max-width:700px){.lv-cmp-cols{grid-template-columns:1fr}}
     </style>
   <link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#0B2C4A" /><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" /></head>
 <body data-page="law">
@@ -220,7 +258,7 @@
           <span class="visitor-count" data-visitor-count-wrap hidden><span data-i18n="visitorsLabel">عدد زيارات الموقع:</span> <b data-visitor-count>…</b></span>
         </div>
       </div>
-    <div style="text-align:center;padding:8px"><a href="updates.html">جديد التشريعات</a> · <a href="quiz.html">اختبر معلوماتك القانونية</a></div>
+    <div style="text-align:center;padding:8px"><a href="guide.html" data-ar="دليلك القانوني" data-en="Legal Guide">دليلك القانوني</a> · <a href="updates.html" data-ar="جديد التشريعات" data-en="New Legislation">جديد التشريعات</a> · <a href="quiz.html" data-ar="اختبر معلوماتك القانونية" data-en="Test Your Legal Knowledge">اختبر معلوماتك القانونية</a></div>
     </footer>
 
 
@@ -241,11 +279,21 @@
           law:'اختر القانون',search:'ابحث داخل القانون',ph:'كلمة أو رقم مادة…',pdf:'ملف PDF الأصلي',
           index:'فهرس المواد',article:'المادة',copy:'نسخ المادة',copied:'تم النسخ ✓',copyFail:'تعذر النسخ',
           articles:'مادة',shown:'معروضة',none:'لا توجد مواد مطابقة لبحثك في هذا القانون.',
+          related:'مواد ذات صلة:',prev:'السابق',next:'التالي',
+          cmpBtn:'مقارنة المادة قبل التعديل وبعده',cmpTitle:'مقارنات موثقة: المادة قبل التعديل وبعده',
+          cmpIntro:'مقارنات من بيانات الموقع فقط (نصوص المواد وحواشيها ووصف المكتبة)، دون أي نص قديم مُختلق. حيث لا يتوفر النص القديم الكامل في بيانات الموقع يُصرَّح بذلك ويُعرض موضع التغيير الموثق فقط.',
+          cmpBefore:'قبل التعديل',cmpAfter:'بعد التعديل (النص الحالي)',cmpOpen:'افتح المادة في العارض',
+          cmpPartial:'النص القديم الكامل غير متاح في بيانات الموقع؛ المعروض أعلاه هو موضع التغيير الموثق فقط.',
           note:'النصوص مستخرجة من ملفات PDF المبنية في المكتبة القانونية، والمحتوى توعية عامة وليس استشارة قانونية، والعبرة عند أي اختلاف بالنص الرسمي المنشور في الجريدة الرسمية «الكويت اليوم».'},
         en:{title:'Law Viewer',desc:'Kuwaiti laws article by article: choose a law, search within its articles, and copy any article with one tap. Article texts are in Arabic as enacted.',
           law:'Choose a law',search:'Search within the law',ph:'A word or article number…',pdf:'Original PDF file',
           index:'Article index',article:'Article',copy:'Copy article',copied:'Copied ✓',copyFail:'Copy failed',
           articles:'articles',shown:'shown',none:'No articles match your search in this law.',
+          related:'Related articles:',prev:'Previous',next:'Next',
+          cmpBtn:'Compare article before / after amendment',cmpTitle:'Documented comparisons: before and after amendment',
+          cmpIntro:'Comparisons drawn only from this site\u2019s data (article texts, their footnotes and the library description) \u2014 no invented old text. Where the full old text is not available in the site data, this is stated and only the documented point of change is shown. Quoted texts are Arabic as enacted.',
+          cmpBefore:'Before amendment',cmpAfter:'After amendment (current text)',cmpOpen:'Open article in viewer',
+          cmpPartial:'The full old text is not available in the site data; only the documented point of change is shown above.',
           note:'Texts are extracted from the built PDF files in the Legal Library. Content is general awareness, not legal advice; in case of any discrepancy the official text published in the Official Gazette (Kuwait Al-Youm) prevails.'}
       };
       var lang = 'ar';
@@ -260,6 +308,141 @@
         .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).toLowerCase();}
       function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
       function lawTitle(l){return lang==='en'?l.titleEn:l.titleAr;}
+
+      /* ---------- مواد ذات صلة: إحالات داخل نص المادة + السابقتان/التاليتان ---------- */
+      function arDigits(str){return String(str).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
+      function refNumbers(text){
+        var out=[], seen={};
+        var re=/(?:المادة|المادتين|المواد|مادة)\s*(?:من\s*)?(?:\(\s*\)\s*)?\(?\s*([0-9٠-٩]+)(\s*مكرر[اًا]?(?:\s*\([أ-ي]\))?)?\s*\)?((?:\s*(?:و|،|,|إلى|الى)\s*\)?\s*(?:\(\s*\)\s*)?\(?\s*[0-9٠-٩]+(?:\s*مكرر[اًا]?(?:\s*\([أ-ي]\))?)?\s*\)?)*)/g;
+        var m;
+        while((m=re.exec(text||''))!==null){
+          /* إحالة لقانون آخر («من القانون المدني» ونحوه) لا تُربط داخل هذا القانون */
+          var tail=(text||'').slice(re.lastIndex,re.lastIndex+34);
+          if(/^\s*من\s+(?:القانون|قانون|المرسوم|الدستور)/.test(tail)) continue;
+          var nums=[arDigits(m[1])+(m[2]?' مكررًا':'')];
+          var rest=m[3]||'';
+          var isRange=/إلى|الى/.test(rest);
+          var extra=rest.match(/[0-9٠-٩]+(?:\s*مكرر[اًا]?(?:\s*\([أ-ي]\))?)?/g)||[];
+          extra.forEach(function(x){nums.push(arDigits(x).replace(/\s*مكرر[اًا]?/,' مكررًا'));});
+          if(isRange&&nums.length>=2){
+            var a=parseInt(nums[0],10),b=parseInt(nums[nums.length-1],10),exp=[];
+            if(b>a&&b-a<=12){for(var i=a;i<=b;i++)exp.push(String(i));nums=exp;}
+          }
+          nums.forEach(function(n){if(!seen[n]){seen[n]=1;out.push(n);}});
+          if(out.length>=24)break;
+        }
+        return out;
+      }
+      function relatedHtml(a,i){
+        var t=T[lang], byN={};
+        cur.articles.forEach(function(x){var k=arDigits(x.n).replace(/\s*مكرر[اًا]?/,' مكررًا').trim();
+          if(!byN[k])byN[k]=x;});
+        var chips=[], used={}; used[a.slug]=1;
+        refNumbers(a.text).forEach(function(n){
+          var target=byN[n]||byN[n.replace(/ مكررًا$/,'')];
+          if(!target||used[target.slug]||chips.length>=8)return;
+          used[target.slug]=1;
+          chips.push('<a class="lv-rel-chip" href="#art-'+target.slug+'" data-rel="'+target.slug+'">'
+            +esc(t.article+' '+target.n)+'</a>');
+        });
+        var nav=[];
+        [i-2,i-1].forEach(function(j){var x=cur.articles[j];
+          if(x&&!used[x.slug]){used[x.slug]=1;
+            nav.push('<a class="lv-rel-chip lv-rel-nav" href="#art-'+x.slug+'" data-rel="'+x.slug+'">'
+              +esc(t.prev+': '+t.article+' '+x.n)+'</a>');}});
+        [i+1,i+2].forEach(function(j){var x=cur.articles[j];
+          if(x&&!used[x.slug]){used[x.slug]=1;
+            nav.push('<a class="lv-rel-chip lv-rel-nav" href="#art-'+x.slug+'" data-rel="'+x.slug+'">'
+              +esc(t.next+': '+t.article+' '+x.n)+'</a>');}});
+        if(!chips.length&&!nav.length)return '';
+        return '<nav class="lv-related" aria-label="'+esc(t.related)+'">'
+          +'<span class="lv-rel-label">'+esc(t.related)+'</span>'
+          +chips.join('')+nav.join('')+'</nav>';
+      }
+
+      /* ---------- مقارنة قبل/بعد: موثقة من بيانات الموقع فقط ---------- */
+      function artOf(lawId,n){
+        var l=laws.filter(function(x){return x.id===lawId;})[0];
+        return l?l.articles.filter(function(x){return String(x.n)===String(n);})[0]:null;
+      }
+      function paras(lawId,n){var a=artOf(lawId,n);
+        return a?a.text.split(/\n\s*\n/).map(function(x){return x.trim();}).filter(Boolean):[];}
+      function comparisons(){
+        var c441=paras('civil-code-67-1980','441'), l146=paras('labour-6-2010','146'),
+            l70=paras('labour-6-2010','70'), l57=paras('labour-6-2010','57'),
+            e70=paras('evidence-39-1980','70');
+        var list=[];
+        if(c441.length)list.push({law:'civil-code-67-1980',n:'441',
+          titleAr:'القانون المدني — المادة 441',titleEn:'Civil Code — Article 441',
+          lawAr:'المرسوم بقانون رقم 4 لسنة 2025',lawEn:'Decree-Law No. 4 of 2025',
+          before:'العبارة الواردة في الفقرة الأولى قبل الاستبدال: «خمس سنوات».\n'+(c441[c441.length-1]||''),
+          after:c441[0]||'',partial:true});
+        if(l146.length)list.push({law:'labour-6-2010',n:'146',
+          titleAr:'قانون العمل في القطاع الأهلي — المادة 146',titleEn:'Private Sector Labour Law — Article 146',
+          lawAr:'القانون رقم 32 لسنة 2016 — إضافة فقرة أخيرة بتعويض 1% عن كل شهر تأخير',
+          lawEn:'Law No. 32 of 2016 — adding a final paragraph: 1% compensation per month of delay',
+          before:'المادة دون فقرة التعويض (الفقرة الأولى فقط):\n'+(l146[0]||''),
+          after:(l146[1]||'')+'\n'+(l146[l146.length-1]||''),partial:false});
+        if(l70.length)list.push({law:'labour-6-2010',n:'70',
+          titleAr:'قانون العمل في القطاع الأهلي — المادة 70 (الإجازة السنوية)',
+          titleEn:'Private Sector Labour Law — Article 70 (annual leave)',
+          lawAr:'القانون رقم 85 لسنة 2017 — النص الحالي: ثلاثين يوم عمل، والاستحقاق عن السنة الأولى بعد ستة أشهر',
+          lawEn:'Law No. 85 of 2017 — current text: thirty working days; first-year entitlement after six months',
+          before:'موضع التغيير الموثق: عُدّلت المادة بالقانون رقم 85 لسنة 2017 (حاشية المادة وبيانات الموقع).',
+          after:l70[0]||'',partial:true});
+        if(e70.length)list.push({law:'evidence-39-1980',n:'70',
+          titleAr:'قانون الإثبات — المادة 70 (تأدية اليمين)',titleEn:'Evidence Law — Article 70 (taking the oath)',
+          lawAr:'القانون رقم 107 لسنة 2013 — المعدِّل للمواد 31 و36 و43 و44 و70 (وصف المكتبة في بيانات الموقع)؛ الصيغة الحالية: «أقسم بالله العظيم»',
+          lawEn:'Law No. 107 of 2013 — amending Articles 31, 36, 43, 44 and 70 (library description in the site data); current formula: «أقسم بالله العظيم»',
+          before:'موضع التغيير الموثق: المادة 70 من المواد المعدَّلة بالقانون رقم 107 لسنة 2013.',
+          after:e70[0]||'',partial:true});
+        if(l57.length)list.push({law:'labour-6-2010',n:'57',
+          titleAr:'قانون العمل في القطاع الأهلي — المادة 57 (تحويل المستحقات بنكيًا)',
+          titleEn:'Private Sector Labour Law — Article 57 (bank transfer of entitlements)',
+          lawAr:'القانون رقم 32 لسنة 2016 (المادة الأولى) — استبدال نص المادة 57؛ الالتزام على صاحب العمل الذي يستخدم خمسة عمال فأكثر',
+          lawEn:'Law No. 32 of 2016 (Article One) — replacing the text of Article 57; duty on an employer with five or more workers',
+          before:'موضع التغيير الموثق: استُبدل نص المادة 57 بنص جديد بموجب المادة الأولى من القانون رقم 32 لسنة 2016.',
+          after:l57[0]||'',partial:true});
+        return list;
+      }
+      var cmpWrap=null;
+      function renderComparisons(){
+        var t=T[lang];
+        if(!cmpWrap){
+          cmpWrap=document.createElement('div'); cmpWrap.className='lv-cmp-wrap';
+          meta.parentNode.insertBefore(cmpWrap,meta.nextSibling);
+        }
+        var open=cmpWrap.getAttribute('data-open')==='1';
+        cmpWrap.innerHTML='<button type="button" class="lv-cmp-toggle" aria-expanded="'+open+'">'
+          +esc(t.cmpBtn)+'</button>'
+          +'<section class="lv-cmp-panel"'+(open?'':' hidden')+' aria-label="'+esc(t.cmpTitle)+'">'
+          +'<h3>'+esc(t.cmpTitle)+'</h3><p class="lv-cmp-intro">'+esc(t.cmpIntro)+'</p>'
+          +comparisons().map(function(c){
+            return '<div class="lv-cmp-item"><h4 dir="rtl" lang="ar">'+esc(lang==='en'?c.titleEn:c.titleAr)+'</h4>'
+              +'<p class="lv-cmp-law">'+esc(lang==='en'?c.lawEn:c.lawAr)+'</p>'
+              +'<div class="lv-cmp-cols">'
+              +'<div class="lv-cmp-col"><h5>'+esc(t.cmpBefore)+'</h5>'
+              +'<p dir="rtl" lang="ar">'+esc(c.before)+'</p></div>'
+              +'<div class="lv-cmp-col lv-cmp-after"><h5>'+esc(t.cmpAfter)+'</h5>'
+              +'<p dir="rtl" lang="ar">'+esc(c.after)+'</p></div></div>'
+              +(c.partial?'<p class="lv-cmp-partial">'+esc(t.cmpPartial)+'</p>':'')
+              +'<button type="button" class="lv-cmp-open" data-cmp-law="'+c.law+'" data-cmp-n="'+c.n+'">'
+              +esc(t.cmpOpen)+'</button></div>';
+          }).join('')+'</section>';
+        cmpWrap.querySelector('.lv-cmp-toggle').addEventListener('click',function(){
+          var now=cmpWrap.getAttribute('data-open')!=='1';
+          cmpWrap.setAttribute('data-open',now?'1':'0'); renderComparisons();
+        });
+        cmpWrap.querySelectorAll('[data-cmp-law]').forEach(function(btn){
+          btn.addEventListener('click',function(){
+            var a=artOf(btn.getAttribute('data-cmp-law'),btn.getAttribute('data-cmp-n'));
+            if(!a)return;
+            setLaw(btn.getAttribute('data-cmp-law'),false);
+            if(location.hash==='#art-'+a.slug)gotoHash(); else location.hash='art-'+a.slug;
+          });
+        });
+      }
+
       function fillSelect(){
         sel.innerHTML=laws.map(function(l){return '<option value="'+l.id+'">'+esc(lawTitle(l))+' ('+l.articles.length+')</option>';}).join('');
         if(cur) sel.value=cur.id;
@@ -273,19 +456,20 @@
         q.placeholder=t.ph; pdf.textContent=t.pdf;
         document.getElementById('lvNote').textContent=t.note;
         idx.setAttribute('aria-label',t.index);
-        fillSelect(); if(cur) render(false);
+        fillSelect(); renderComparisons(); if(cur) render(false);
       }
       function render(scroll){
         var t=T[lang];
         pdf.href=cur.pdf;
         idx.innerHTML='<h3>'+esc(t.index)+'</h3>'+cur.articles.map(function(a){
           return '<a href="#art-'+a.slug+'" data-slug="'+a.slug+'">'+esc(t.article+' '+a.n)+'</a>';}).join('');
-        box.innerHTML=cur.articles.map(function(a){
+        box.innerHTML=cur.articles.map(function(a,i){
           return '<article class="lv-art" id="art-'+a.slug+'" data-slug="'+a.slug+'">'
             +'<div class="lv-art-head"><h3 dir="rtl" lang="ar">المادة '+esc(a.n)
             +(a.heading?'<span class="lv-sec">'+esc(a.heading)+'</span>':'')+'</h3>'
             +'<button type="button" class="lv-copy" data-copy="'+a.slug+'">'+esc(t.copy)+'</button></div>'
-            +'<p class="lv-text" dir="rtl" lang="ar">'+esc(a.text)+'</p></article>';}).join('')
+            +'<p class="lv-text" dir="rtl" lang="ar">'+esc(a.text)+'</p>'
+            +relatedHtml(a,i)+'</article>';}).join('')
           +'<p class="lv-empty" id="lvEmpty" hidden>'+esc(t.none)+'</p>';
         filter();
         if(scroll) gotoHash();
@@ -329,6 +513,14 @@
       });
       q.addEventListener('input',filter);
       box.addEventListener('click',function(e){
+        var rel=e.target.closest('[data-rel]');
+        if(rel){
+          e.preventDefault();
+          if(q.value){q.value='';filter();}
+          var slug=rel.getAttribute('data-rel');
+          if(location.hash==='#art-'+slug)gotoHash(); else location.hash='art-'+slug;
+          return;
+        }
         var btn=e.target.closest('[data-copy]'); if(!btn) return;
         var a=cur.articles.filter(function(x){return x.slug===btn.getAttribute('data-copy');})[0];
         if(!a) return;
@@ -361,5 +553,6 @@
   <script src="assets/pwa-register.js?v=20261214w" defer></script>    <script src="assets/dev7-theme.js?v=20261215d" defer></script>
     <script src="assets/dev8-law-en.js?v=20261215c"></script>
     <script src="assets/dev8-notify.js?v=20261215e"></script>
-  </body>
+  <script>(function(){function f(){var en=document.documentElement.lang==="en";document.querySelectorAll("[data-ar][data-en]").forEach(function(el){if(el.closest(".tools")||el.closest("#tools"))return;var v=el.getAttribute(en?"data-en":"data-ar");if(v!=null&&el.children.length===0)el.textContent=v;});}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
+</body>
 </html>
