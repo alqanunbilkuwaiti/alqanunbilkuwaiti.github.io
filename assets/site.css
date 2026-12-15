@@ -945,5 +945,9 @@ header.site nav.main a.nav-register:hover{background:var(--gold-2,#E3C766);color
     padding:13px 10px;margin-top:10px;border-radius:11px;border-bottom:1.5px solid var(--gold);
   }
   header.site nav.main a.nav-login{order:-2}
-  header.site nav.main a.nav-register{order:-1}
+  header.site nav.main a.nav-register{order:-1;position:relative;margin-bottom:26px}
+  header.site nav.main a.nav-register::after{
+    content:"";position:absolute;inset-inline:0;bottom:-14px;height:1px;
+    background:linear-gradient(to left,transparent,rgba(227,199,102,.95),transparent);
+  }
 }
