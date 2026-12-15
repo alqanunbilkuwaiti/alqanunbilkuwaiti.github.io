@@ -1,0 +1,104 @@
+/* ============================================================
+   القانون بالكويتي — صفحة «جديد التشريعات» (dev8)
+   تُربط مع dev8-updates.js في updates.html بعد site.css.
+   لا تعدّل site.css؛ تعتمد متغيراته إن وُجدت مع بدائل آمنة.
+   الهوية: كحلي #0B2C4A / ذهبي #C9A227.
+   ============================================================ */
+.dev8-updates{
+  --d8-navy:#0B2C4A; --d8-gold:#C9A227;
+  font-family:"Tajawal",system-ui,sans-serif; color:var(--ink,#16283C); text-align:start;
+}
+.dev8-updates *, .dev8-updates *::before, .dev8-updates *::after{box-sizing:border-box}
+.dev8-updates .d8u-tools{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px;
+}
+.dev8-updates .d8u-search{flex:1 1 260px;min-width:0}
+.dev8-updates .d8u-search input,.dev8-updates .d8u-year select{
+  width:100%;min-height:50px;padding:11px 16px;border-radius:12px;
+  border:1.5px solid var(--line-strong,#CFC7AE);
+  background:var(--surface,#fff);color:var(--ink,#16283C);
+  font-family:inherit;font-size:1rem;
+}
+.dev8-updates .d8u-year{flex:0 1 180px}
+.dev8-updates input:focus-visible,.dev8-updates select:focus-visible,
+.dev8-updates button:focus-visible,.dev8-updates a:focus-visible{
+  outline:3px solid var(--d8-gold);outline-offset:2px;
+}
+.dev8-updates .d8u-filters{display:flex;flex-wrap:wrap;gap:8px}
+.dev8-updates .d8u-filter{
+  min-height:46px;padding:9px 20px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line-strong,#CFC7AE);
+  background:var(--surface,#fff);color:var(--ink,#16283C);
+  font-family:inherit;font-size:.98rem;font-weight:700;
+}
+.dev8-updates .d8u-filter:hover{border-color:var(--d8-gold)}
+.dev8-updates .d8u-filter[aria-pressed="true"]{
+  background:var(--d8-navy);border-color:var(--d8-navy);color:#fff;
+}
+.dev8-updates .d8u-count{margin:0 0 16px;color:var(--ink-soft,#4A5B6E);font-size:.95rem}
+.dev8-updates .d8u-grid{
+  display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+}
+.dev8-updates .d8u-card{
+  display:flex;flex-direction:column;gap:10px;padding:20px;
+  background:var(--surface,#fff);
+  border:1.5px solid var(--line,#E4DECF);border-top:5px solid var(--d8-gold);
+  border-radius:16px;box-shadow:var(--shadow-sm,0 3px 12px rgba(11,44,74,.08));
+}
+.dev8-updates .d8u-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dev8-updates .d8u-year-badge{
+  padding:3px 14px;border-radius:999px;background:var(--d8-navy);color:#fff;
+  font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:.95rem;
+}
+.dev8-updates .d8u-kind{
+  padding:3px 14px;border-radius:999px;
+  background:var(--gold-soft,#F6ECD2);color:var(--d8-navy);
+  border:1px solid var(--d8-gold);font-weight:700;font-size:.88rem;
+}
+html[data-qbk-theme="dark"] .dev8-updates .d8u-kind{color:var(--ink,#F2EEE2)}
+@media (prefers-color-scheme:dark){
+  .dev8-updates .d8u-kind{color:var(--ink,#F2EEE2)}
+  html[data-qbk-theme="light"] .dev8-updates .d8u-kind{color:var(--d8-navy)}
+}
+.dev8-updates .d8u-card h3{
+  margin:0;font-family:"Cairo","Tajawal",sans-serif;line-height:1.5;
+  font-size:1.12rem;color:var(--d8-navy);
+}
+html[data-qbk-theme="dark"] .dev8-updates .d8u-card h3{color:var(--ink,#F2EEE2)}
+@media (prefers-color-scheme:dark){
+  .dev8-updates .d8u-card h3{color:var(--ink,#F2EEE2)}
+  html[data-qbk-theme="light"] .dev8-updates .d8u-card h3{color:var(--d8-navy)}
+}
+.dev8-updates .d8u-ref{margin:0;font-weight:700;color:var(--ink-soft,#4A5B6E);font-size:.95rem}
+.dev8-updates .d8u-desc{
+  margin:0;color:var(--ink-soft,#4A5B6E);line-height:1.9;flex:1;
+  text-align:justify;text-align-last:start;
+}
+.dev8-updates .d8u-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;align-items:center}
+.dev8-updates .d8u-links a{
+  display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;
+  border-radius:999px;text-decoration:none;font-weight:800;font-size:.95rem;
+}
+.dev8-updates .d8u-links a.d8u-primary{background:var(--d8-navy);color:#fff}
+.dev8-updates .d8u-links a.d8u-primary:hover{background:#123A5F}
+.dev8-updates .d8u-links a.d8u-ghost{
+  border:1.5px solid var(--d8-gold);color:var(--d8-navy);background:transparent;
+}
+html[data-qbk-theme="dark"] .dev8-updates .d8u-links a.d8u-ghost{color:var(--ink,#F2EEE2)}
+@media (prefers-color-scheme:dark){
+  .dev8-updates .d8u-links a.d8u-ghost{color:var(--ink,#F2EEE2)}
+  html[data-qbk-theme="light"] .dev8-updates .d8u-links a.d8u-ghost{color:var(--d8-navy)}
+}
+.dev8-updates .d8u-empty{
+  padding:34px 20px;text-align:center;border-radius:16px;
+  border:1.5px dashed var(--line-strong,#CFC7AE);color:var(--ink-soft,#4A5B6E);
+}
+.dev8-updates .d8u-foot-note{
+  margin:26px 0 0;color:var(--ink-soft,#4A5B6E);line-height:1.9;
+  text-align:justify;text-align-last:start;
+}
+@media (max-width:640px){
+  .dev8-updates .d8u-grid{grid-template-columns:1fr}
+  .dev8-updates .d8u-year{flex:1 1 140px}
+  .dev8-updates .d8u-links a{flex:1 1 30%;justify-content:center;text-align:center}
+}

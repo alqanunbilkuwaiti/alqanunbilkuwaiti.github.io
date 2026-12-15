@@ -1,0 +1,74 @@
+/* القانون بالكويتي — مولّد الصيغ العامة (dev8) | كحلي #0B2C4A / ذهبي #C9A227 */
+.dev8-forms{border-top:4px solid #C9A227}
+.dev8f-h{color:var(--ink,#16283C);margin:0 0 6px;font-size:1.15rem;font-weight:800}
+.dev8f-desc{line-height:1.9;text-align:justify;margin:0 0 8px;color:var(--ink-soft,#4A5B6E)}
+.dev8f-privacy{line-height:1.9;margin:0 0 16px;font-size:.92rem;font-weight:700;color:#8a6d14}
+html[data-qbk-theme="dark"] .dev8f-privacy{color:#E3C766}
+@media (prefers-color-scheme:dark){
+  html:not([data-qbk-theme="light"]) .dev8f-privacy{color:#E3C766}
+}
+
+.dev8f-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dev8f-tab{font:inherit;font-weight:800;cursor:pointer;border-radius:999px;
+  padding:9px 20px;min-height:44px;border:1.5px solid var(--line-strong,#CFC7AE);
+  background:var(--surface-2,#FBFAF6);color:var(--ink,#16283C);
+  transition:border-color .15s ease,background .15s ease,color .15s ease}
+.dev8f-tab:hover{border-color:#C9A227}
+.dev8f-tab:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+.dev8f-tab.is-active{background:#0B2C4A;border-color:#0B2C4A;color:#F6ECD2}
+
+.dev8f-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:920px){
+  .dev8f-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .dev8f-side{position:sticky;top:16px}
+}
+.dev8f-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dev8f-field.is-full{grid-column:1/-1}
+.dev8f-field label{display:block;font-weight:700;margin:0 0 4px;color:var(--ink,#16283C)}
+.dev8f-field input,.dev8f-field textarea{width:100%;box-sizing:border-box;font:inherit;
+  line-height:1.8;padding:10px 12px;border:1px solid var(--line-strong,#CFC7AE);
+  border-radius:9px;background:transparent;color:inherit}
+.dev8f-field textarea{resize:vertical}
+.dev8f-field input:focus,.dev8f-field textarea:focus{outline:2px solid #C9A227;outline-offset:1px}
+@media (max-width:560px){.dev8f-fields{grid-template-columns:1fr}}
+
+.dev8f-preview-h{margin:0 0 10px;font-size:1.02rem;font-weight:800;color:var(--ink,#16283C)}
+.dev8f-preview{background:#fff;color:#16283C;border:1px solid #CFC7AE;
+  border-top:4px solid #0B2C4A;border-radius:10px;padding:clamp(16px,3.5vw,28px);
+  box-shadow:0 6px 22px rgba(11,44,74,.08)}
+.dev8f-line{margin:0 0 12px;line-height:2;text-align:justify}
+.dev8f-title{margin:0 0 18px;text-align:center;font-size:1.3rem;font-weight:900;
+  color:#0B2C4A;text-decoration:underline;text-underline-offset:6px;
+  text-decoration-color:#C9A227}
+.dev8f-sig{margin:0 0 6px;text-align:start}
+.dev8f-print-note{display:none}
+
+.dev8f-missing{margin:10px 0 0;font-size:.9rem;line-height:1.85;color:#8a6d14}
+html[data-qbk-theme="dark"] .dev8f-missing{color:#E3C766}
+.dev8f-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dev8f-status{margin:10px 0 0;min-height:1.4em;font-weight:700;color:#14532D}
+html[data-qbk-theme="dark"] .dev8f-status{color:#8FE3A8}
+@media (prefers-color-scheme:dark){
+  html:not([data-qbk-theme="light"]) .dev8f-status{color:#8FE3A8}
+}
+.dev8f-disclaimer{margin:20px 0 0;padding-top:14px;
+  border-top:1px dashed var(--line-strong,#CFC7AE);
+  font-size:.9rem;line-height:1.9;color:var(--ink-soft,#4A5B6E)}
+
+@media (max-width:560px){
+  .dev8f-actions .btn{flex:1 1 auto}
+  .dev8f-tab{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){.dev8f-tab{transition:none}}
+
+/* الطباعة: الصيغة وحدها على الورقة */
+@media print{
+  body.dev8f-printing *{visibility:hidden!important}
+  body.dev8f-printing .dev8f-preview,
+  body.dev8f-printing .dev8f-preview *{visibility:visible!important}
+  body.dev8f-printing .dev8f-preview{position:absolute;inset:0 auto auto 0;
+    width:100%;box-sizing:border-box;border:none;box-shadow:none;border-radius:0}
+  body.dev8f-printing .dev8f-print-note{display:block;margin-top:28px;
+    font-size:.8rem;color:#4A5B6E;text-align:center}
+  @page{margin:18mm}
+}

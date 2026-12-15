@@ -1,0 +1,100 @@
+/* ============================================================
+   القانون بالكويتي — وحدة مستقلة: إشعارات المواضيع الجديدة
+   dev8-notify.css — تُربط مع assets/dev8-notify.js.
+   زر عائم فوق زر واتساب (جهة البداية)، هوية كحلي #0B2C4A /
+   ذهبي #C9A227، يعمل على الهاتف والحاسوب وبالوضعين الليلي
+   والنهاري عبر متغيرات site.css نفسها، دون لمس site.css.
+   ============================================================ */
+
+.qbk-notify{
+  position:fixed;
+  inset-inline-start:20px;
+  bottom:92px; /* فوق زر واتساب العائم (60px + 20px) */
+  z-index:59;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  max-width:min(340px,calc(100vw - 110px));
+  background:var(--navy,#0B2C4A);
+  color:#fff;
+  border:1.5px solid var(--gold,#C9A227);
+  border-radius:999px;
+  box-shadow:0 10px 26px rgba(7,30,51,.35);
+  font:inherit;
+}
+.qbk-notify-main{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 8px 10px 16px;
+  padding-inline-start:16px;
+  padding-inline-end:8px;
+  background:transparent;
+  border:0;
+  color:inherit;
+  font:inherit;
+  font-weight:800;
+  font-size:.92rem;
+  line-height:1.35;
+  text-align:start;
+  cursor:pointer;
+  border-radius:999px;
+}
+.qbk-notify-main svg{
+  width:20px;height:20px;flex:none;color:var(--gold-2,#E3C766);
+}
+.qbk-notify-main .qbk-notify-state{
+  display:block;
+  font-weight:600;
+  font-size:.78rem;
+  color:var(--gold-2,#E3C766);
+}
+.qbk-notify-close{
+  flex:none;
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  background:transparent;
+  border:0;
+  border-radius:50%;
+  color:#fff;
+  font-size:1.05rem;
+  line-height:1;
+  cursor:pointer;
+  opacity:.85;
+}
+.qbk-notify-close:hover{opacity:1;background:rgba(201,162,39,.22)}
+.qbk-notify-main:hover{background:rgba(201,162,39,.14)}
+.qbk-notify-main:focus-visible,
+.qbk-notify-close:focus-visible{
+  outline:3px solid var(--gold,#C9A227);
+  outline-offset:2px;
+}
+
+/* بعد التصغير: جرس فقط، بلا نص */
+.qbk-notify.is-mini .qbk-notify-text,
+.qbk-notify.is-mini .qbk-notify-close{display:none}
+.qbk-notify.is-mini .qbk-notify-main{padding:11px}
+.qbk-notify.is-mini{border-radius:50%}
+
+/* مفعّلة: علامة ذهبية صغيرة على الجرس */
+.qbk-notify.is-on .qbk-notify-bell{position:relative}
+.qbk-notify.is-on .qbk-notify-bell::after{
+  content:"";
+  position:absolute;
+  top:-2px;inset-inline-end:-2px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--gold,#C9A227);
+  border:1.5px solid var(--navy,#0B2C4A);
+}
+
+@media (max-width:560px){
+  .qbk-notify{
+    inset-inline-start:16px;
+    bottom:84px; /* فوق زر واتساب المصغّر على الهاتف */
+    max-width:calc(100vw - 96px);
+  }
+  .qbk-notify-main{font-size:.86rem;padding-block:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .qbk-notify{transition:none}
+}

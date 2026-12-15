@@ -1,0 +1,65 @@
+/* ============================================================
+   القانون بالكويتي — حجز استشارة (dev8)
+   وحدة مستقلة: تُربط مع dev8-booking.js في صفحة الاستشارة.
+   لا تعدّل site.css؛ تعتمد متغيراته إن وُجدت مع بدائل آمنة.
+   الهوية: كحلي #0B2C4A / ذهبي #C9A227.
+   ============================================================ */
+.dev8-booking{
+  --d8-navy:#0B2C4A; --d8-gold:#C9A227; --d8-wa:#128C4A;
+  box-sizing:border-box; margin:28px 0; padding:clamp(18px,3vw,30px);
+  background:var(--surface,#fff); color:var(--ink,#16283C);
+  border:1.5px solid var(--line-strong,#CFC7AE); border-top:5px solid var(--d8-gold);
+  border-radius:16px; box-shadow:var(--shadow-sm,0 3px 12px rgba(11,44,74,.08));
+  font-family:"Tajawal",system-ui,sans-serif; text-align:start;
+}
+.dev8-booking *, .dev8-booking *::before, .dev8-booking *::after{box-sizing:border-box}
+.dev8-booking h2,.dev8-booking h3{
+  font-family:"Cairo","Tajawal",sans-serif; color:var(--d8-navy);
+  margin:0 0 8px; font-size:clamp(1.25rem,1.05rem + 1vw,1.6rem); line-height:1.4;
+}
+html[data-qbk-theme="dark"] .dev8-booking h2,
+html[data-qbk-theme="dark"] .dev8-booking h3{color:var(--ink,#F2EEE2)}
+@media (prefers-color-scheme:dark){
+  .dev8-booking h2,.dev8-booking h3{color:var(--ink,#F2EEE2)}
+  html[data-qbk-theme="light"] .dev8-booking h2,
+  html[data-qbk-theme="light"] .dev8-booking h3{color:var(--d8-navy)}
+}
+.dev8-booking .d8-lead{margin:0 0 18px;color:var(--ink-soft,#4A5B6E);line-height:1.85;text-align:justify;text-align-last:start}
+.dev8-booking .d8-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.dev8-booking .d8-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dev8-booking .d8-field.d8-full{grid-column:1 / -1}
+.dev8-booking label{font-weight:700;font-size:.95rem}
+.dev8-booking .d8-req{color:#B3261E}
+.dev8-booking input,.dev8-booking select,.dev8-booking textarea{
+  width:100%;min-height:50px;padding:11px 14px;border-radius:12px;
+  border:1.5px solid var(--line-strong,#CFC7AE);
+  background:var(--surface-2,#FBFAF6);color:var(--ink,#16283C);
+  font-family:inherit;font-size:1rem;line-height:1.6;
+}
+.dev8-booking textarea{min-height:110px;resize:vertical}
+.dev8-booking input:focus-visible,.dev8-booking select:focus-visible,
+.dev8-booking textarea:focus-visible{
+  outline:3px solid var(--d8-gold);outline-offset:1px;border-color:var(--d8-navy);
+}
+.dev8-booking [aria-invalid="true"]{border-color:#B3261E}
+.dev8-booking .d8-hint{font-size:.86rem;color:var(--ink-soft,#4A5B6E);line-height:1.7}
+.dev8-booking .d8-error{
+  display:none;margin:16px 0 0;padding:12px 16px;border-radius:12px;
+  background:#FDECEA;color:#7A1A14;border:1.5px solid #E5A49E;line-height:1.8;
+}
+.dev8-booking .d8-error.d8-show{display:block}
+.dev8-booking .d8-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dev8-booking .d8-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:12px 26px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--d8-wa);color:#fff;font-family:inherit;font-size:1.05rem;font-weight:800;
+  box-shadow:0 6px 18px rgba(18,140,74,.28);
+}
+.dev8-booking .d8-submit:hover{background:#0E7440}
+.dev8-booking .d8-submit:focus-visible{outline:3px solid var(--d8-gold);outline-offset:2px}
+.dev8-booking .d8-submit svg{width:22px;height:22px;flex:none}
+.dev8-booking .d8-note{margin:14px 0 0;font-size:.9rem;color:var(--ink-soft,#4A5B6E);line-height:1.85;text-align:justify;text-align-last:start}
+@media (max-width:640px){
+  .dev8-booking .d8-grid{grid-template-columns:1fr}
+  .dev8-booking .d8-submit{width:100%}
+}
