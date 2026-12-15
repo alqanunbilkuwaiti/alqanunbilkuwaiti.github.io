@@ -185,6 +185,14 @@
       .hero-birds{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#E8C766}
       .hero-birds .bird{position:absolute;opacity:0;will-change:transform,opacity}
       .hero-birds .bird svg{display:block;width:100%;height:auto;animation:bird-flap .5s ease-in-out infinite alternate}
+      
+      .hero-boats{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#E8C766;filter:drop-shadow(0 0 6px rgba(232,199,102,.35))}
+      .hero-boats .boat{position:absolute;bottom:9%;width:25%;will-change:transform;animation:boat-bob 5.6s ease-in-out infinite alternate}
+      .hero-boats .boat svg{display:block;width:100%;height:auto}
+      .hero-boats .boat-left{left:1.5%}
+      .hero-boats .boat-right{right:1.5%;animation-delay:-2.8s}
+      .hero-boats .boat-right svg{transform:scaleX(-1)}
+      @keyframes boat-bob{from{transform:translateY(0) rotate(-1.1deg)}to{transform:translateY(-5px) rotate(1.1deg)}}
       @keyframes bird-flap{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
       .hero-birds .b1{width:22px;left:1%;top:13%;animation:bird-fly-a 17s linear infinite;animation-delay:-4s}
       .hero-birds .b2{width:16px;left:-2%;top:19%;animation:bird-fly-a 21s linear infinite;animation-delay:-11s}
