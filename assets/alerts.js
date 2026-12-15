@@ -3,6 +3,10 @@
   "use strict";
   var root = document.getElementById("legislativeAlerts");
   if (!root) return;
+  var FORM_URLS = {
+    ar: "https://8d848d67.sibforms.com/serve/MUIFAGnnt-tgnZDB_qB8AB6sEyrO1ZGeueJktTDNjG1CBN15aWFqKs1FRUpLyPmNVFf4yaWAYsRPeDmYAvy7m0ohZu-a09s3dMVa_Xdw8XdVHqB7qFxrFpPPEMAU_NrsH56-34rdL3TgrTrXFEDPwb6_0rSinxPoDuWprKMQUQ0sFvcwh6z-Yz29HS9l0k_I9FKyCSBp45KOuMfsWw==",
+    en: "https://8d848d67.sibforms.com/serve/MUIFAG90gkbyn14EK_nO5dUsNQlH9xX7GLcXSDn3kW8pc3Qq-8UgxBdFJpJmn6eZew5sRjGnCYvSr7jC8MkAXQlQpDPGzRXCzPkYdzY6UlDOX-zdJkEYuCYL7xS9eyi_eSlI6f0PgtRjjgB35W_ZHYBrX4lSkV-m29HyYS3TfzFu2YGY6KzTIPjFwgGXEVB5A3XOhQV5iyosdHxAuA=="
+  };
   var T = {
     ar: {
       title: "تنبيهات التعديلات التشريعية",
@@ -23,6 +27,8 @@
       var k = el.getAttribute("data-alerts-i18n");
       if (T[lang][k] != null) el.textContent = T[lang][k];
     });
+    var cta = root.querySelector(".alerts-cta");
+    if (cta) cta.href = FORM_URLS[lang];
   }
   applyTexts();
   if (window.MutationObserver) {
