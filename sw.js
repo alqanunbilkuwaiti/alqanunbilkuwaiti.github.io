@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v2-20261215v";
+var VERSION = "qbk-v3-20261215w";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -122,7 +122,7 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   /* صفحة الإدارة لا تُخزَّن أبدًا */
-  if (/\/admin\.html$/.test(url.pathname)) return;
+  if (/\/admin(-dashboard)?\.html$/.test(url.pathname)) return;
 
   /* ملفات PDF: عند الطلب فقط، لا مسبقًا، وبحدود حجم وعدد */
   if (/\.pdf$/i.test(url.pathname)) {

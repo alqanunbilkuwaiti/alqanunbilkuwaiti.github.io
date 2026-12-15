@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>لوحة المدير — القانون بالكويتي</title>
 <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f)}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=20261215t" />
-<link rel="stylesheet" href="assets/dev7-theme.css?v=20261215p" />
+<link rel="stylesheet" href="assets/site.css?v=20261215w" />
+<link rel="stylesheet" href="assets/dev7-theme.css?v=20261215w" />
 <style>
 body{font-family:Tajawal,Cairo,sans-serif;margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:20px}
@@ -80,7 +80,7 @@ a.btnlink{display:inline-block;background:#0B2C4A;color:#F3E9C8;border:1.5px sol
 "use strict";
 firebase.initializeApp(window.QBK_FIREBASE_CONFIG);
 var auth=firebase.auth(), db=firebase.firestore();
-var allUsers=[];var adminIds={};
+var allUsers=[];var adminIds={};var currentAdminUid=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function $(id){return document.getElementById(id);}
 $("loginBtn").onclick=function(){
@@ -112,9 +112,14 @@ function renderUsers(){
     return !q||((u.displayName||"")+" "+(u.email||"")).toLowerCase().indexOf(q)>-1;
   }).map(function(u){
     var e=expDate(u);
+    if(adminIds[u.id]){
+      return "<tr><td><strong>"+esc(u.displayName||"—")+"</strong><br><small dir='ltr'>"+esc(u.email||"")+"</small></td>"+
+        "<td><strong>مدير الموقع — مزايا كاملة</strong></td>"+
+        "<td>بلا انتهاء</td><td>—</td><td>مزايا كاملة</td></tr>";
+    }
     return "<tr><td><strong>"+esc(u.displayName||"—")+"</strong><br><small dir='ltr'>"+esc(u.email||"")+"</small></td>"+
       "<td>"+esc(statusOf(u))+"</td>"+
-      "<td>"+(adminIds[u.id]?"—":(e?esc(e.toLocaleDateString("ar-KW")):"—"))+"</td>"+
+      "<td>"+(e?esc(e.toLocaleDateString("ar-KW")):"—")+"</td>"+
       "<td><input type='date' data-date='"+esc(u.id)+"' /></td>"+
       "<td><button class='gold' data-activate='"+esc(u.id)+"'>تفعيل</button>"+
       "<button data-suspend='"+esc(u.id)+"'>إيقاف</button></td></tr>";
@@ -145,9 +150,11 @@ function load(){
   $("usersStatus").textContent="جارٍ التحميل…";
   db.collection("users").limit(500).get().then(function(snap){
     allUsers=snap.docs.map(function(doc){var d=doc.data();d.id=doc.id;return d;});
+    adminIds={};if(currentAdminUid)adminIds[currentAdminUid]=true;
     return db.collection("admins").get().then(function(as){
-      adminIds={};as.forEach(function(doc){adminIds[doc.id]=true;});
+      as.forEach(function(doc){adminIds[doc.id]=true;});
     }).catch(function(){}).then(function(){
+    if(currentAdminUid)adminIds[currentAdminUid]=true;
     var active=0,expired=0;
     allUsers.forEach(function(u){var s=statusOf(u);if(s==="مشترك فعّال"||adminIds[u.id])active++;if(s==="منتهٍ")expired++;});
     $("stUsers").textContent=allUsers.length;
@@ -186,6 +193,7 @@ auth.onAuthStateChanged(function(user){
       $("loginStatus").textContent="هذا الحساب ليس حساب المدير.";
       return;
     }
+    currentAdminUid=user.uid;adminIds[user.uid]=true;
     $("loginCard").hidden=true;$("panel").hidden=false;
     $("myName").value=user.displayName||"";
     load();
@@ -198,6 +206,6 @@ auth.onAuthStateChanged(function(user){
 });
 })();
 </script>
-<script src="assets/dev7-theme.js?v=20261215p"></script>
+<script src="assets/dev7-theme.js?v=20261215w"></script>
 </body>
 </html>
