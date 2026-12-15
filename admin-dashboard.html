@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>لوحة المدير — القانون بالكويتي</title>
+<script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f)}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=20261215t" />
+<link rel="stylesheet" href="assets/dev7-theme.css?v=20261215p" />
+<style>
+body{font-family:Tajawal,Cairo,sans-serif;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:20px}
+.card{border:1.5px solid #C9A227;border-radius:16px;padding:18px;margin:14px 0;background:var(--surface,#fff);color:var(--ink,#16283C)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{border:1.5px solid #C9A227;border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:#C9A227}
+input,select{box-sizing:border-box;border:1.5px solid #999;border-radius:10px;padding:9px;margin:4px;font:inherit;background:var(--surface-2,#FBFAF6);color:var(--ink,#16283C)}
+button{background:#0B2C4A;color:#F3E9C8;border:1.5px solid #C9A227;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;margin:4px;font:inherit}
+button.gold{background:#C9A227;color:#0B2C4A}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border-bottom:1px solid rgba(201,162,39,.4);padding:8px;text-align:start;vertical-align:top}
+.tablewrap{overflow-x:auto}
+small{opacity:.75}
+a.btnlink{display:inline-block;background:#0B2C4A;color:#F3E9C8;border:1.5px solid #C9A227;border-radius:999px;padding:8px 18px;font-weight:800;text-decoration:none;margin:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>لوحة المدير</h1>
+<p><a href="index.html">← الموقع</a> · <a href="portal.html#account">حسابي</a></p>
+<div class="card" id="loginCard">
+<h3>تسجيل دخول المدير</h3>
+<input type="email" id="email" placeholder="البريد الإلكتروني" autocomplete="email" />
+<input type="password" id="password" placeholder="كلمة المرور" autocomplete="current-password" />
+<button id="loginBtn">دخول بالبريد</button>
+<button id="googleBtn">دخول بـ Google</button>
+<p id="loginStatus"></p>
+</div>
+<div id="panel" hidden>
+<div class="card">
+<h3>نظرة عامة</h3>
+<div class="stats">
+<div class="stat"><b id="stUsers">—</b>حساب مسجّل</div>
+<div class="stat"><b id="stActive">—</b>مشترك فعّال</div>
+<div class="stat"><b id="stExpired">—</b>اشتراك منتهٍ</div>
+<div class="stat"><b id="stChats">—</b>رسالة مجهولة</div>
+</div>
+<p id="statsStatus"></p>
+<div>
+<a class="btnlink" href="admin.html">الرسائل المجهولة والرد عليها</a>
+<button id="refreshBtn">تحديث البيانات</button>
+<button id="logoutBtn">تسجيل خروج</button>
+</div>
+</div>
+<div class="card" id="subscribers">
+<h3>المشتركون وتفعيلهم</h3>
+<input type="search" id="search" placeholder="ابحث بالاسم أو البريد…" style="width:min(420px,100%)" />
+<p id="usersStatus"></p>
+<div class="tablewrap"><table>
+<thead><tr><th>الاسم / البريد</th><th>الحالة</th><th>ينتهي في</th><th>تفعيل حتى</th><th>إجراء</th></tr></thead>
+<tbody id="usersBody"></tbody>
+</table></div>
+</div>
+<div class="card">
+<h3>إعدادات حسابي</h3>
+<label>الاسم <input type="text" id="myName" autocomplete="name" /></label>
+<button id="myNameBtn">حفظ الاسم</button>
+<button id="myPassBtn">إرسال رابط تغيير كلمة المرور</button>
+<p id="myStatus"></p>
+</div>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script>
+(function(){
+"use strict";
+firebase.initializeApp(window.QBK_FIREBASE_CONFIG);
+var auth=firebase.auth(), db=firebase.firestore();
+var allUsers=[];
+function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+$("loginBtn").onclick=function(){
+  auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)
+    .catch(function(e){$("loginStatus").textContent="تعذّر الدخول: "+e.message;});
+};
+$("googleBtn").onclick=function(){
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+    .catch(function(e){$("loginStatus").textContent="تعذّر الدخول: "+e.message;});
+};
+$("logoutBtn").onclick=function(){auth.signOut();};
+$("refreshBtn").onclick=load;
+$("search").addEventListener("input",renderUsers);
+function expDate(d){
+  if(!d||!d.subscriptionExpires)return null;
+  return typeof d.subscriptionExpires.toDate==="function"?d.subscriptionExpires.toDate():new Date(d.subscriptionExpires);
+}
+function statusOf(d){
+  var e=expDate(d);
+  if(d.subscriptionStatus==="active"&&e&&e>new Date())return"مشترك فعّال";
+  if(d.subscriptionStatus==="active")return"منتهٍ";
+  if(d.subscriptionStatus==="suspended")return"موقوف";
+  return"غير مشترك";
+}
+function renderUsers(){
+  var q=($("search").value||"").trim().toLowerCase();
+  var rows=allUsers.filter(function(u){
+    return !q||((u.displayName||"")+" "+(u.email||"")).toLowerCase().indexOf(q)>-1;
+  }).map(function(u){
+    var e=expDate(u);
+    return "<tr><td><strong>"+esc(u.displayName||"—")+"</strong><br><small dir='ltr'>"+esc(u.email||"")+"</small></td>"+
+      "<td>"+esc(statusOf(u))+"</td>"+
+      "<td>"+(e?esc(e.toLocaleDateString("ar-KW")):"—")+"</td>"+
+      "<td><input type='date' data-date='"+esc(u.id)+"' /></td>"+
+      "<td><button class='gold' data-activate='"+esc(u.id)+"'>تفعيل</button>"+
+      "<button data-suspend='"+esc(u.id)+"'>إيقاف</button></td></tr>";
+  }).join("");
+  $("usersBody").innerHTML=rows||"<tr><td colspan='5'>لا حسابات مطابقة.</td></tr>";
+  document.querySelectorAll("[data-activate]").forEach(function(btn){
+    btn.onclick=function(){
+      var id=btn.getAttribute("data-activate");
+      var input=document.querySelector("[data-date='"+id+"']");
+      if(!input||!input.value){alert("اختر تاريخ انتهاء الاشتراك أولًا.");return;}
+      btn.disabled=true;
+      db.collection("users").doc(id).update({
+        subscriptionStatus:"active",
+        subscriptionExpires:firebase.firestore.Timestamp.fromDate(new Date(input.value+"T23:59:59"))
+      }).then(load).catch(function(e){btn.disabled=false;alert("تعذّر التفعيل: "+e.message);});
+    };
+  });
+  document.querySelectorAll("[data-suspend]").forEach(function(btn){
+    btn.onclick=function(){
+      if(!confirm("إيقاف اشتراك هذا الحساب؟"))return;
+      db.collection("users").doc(btn.getAttribute("data-suspend"))
+        .update({subscriptionStatus:"suspended"})
+        .then(load).catch(function(e){alert("تعذّر الإيقاف: "+e.message);});
+    };
+  });
+}
+function load(){
+  $("usersStatus").textContent="جارٍ التحميل…";
+  db.collection("users").limit(500).get().then(function(snap){
+    allUsers=snap.docs.map(function(doc){var d=doc.data();d.id=doc.id;return d;});
+    var active=0,expired=0;
+    allUsers.forEach(function(u){var s=statusOf(u);if(s==="مشترك فعّال")active++;if(s==="منتهٍ")expired++;});
+    $("stUsers").textContent=allUsers.length;
+    $("stActive").textContent=active;
+    $("stExpired").textContent=expired;
+    $("usersStatus").textContent="";
+    renderUsers();
+  }).catch(function(e){
+    $("usersStatus").textContent="لا صلاحية لعرض الحسابات بهذا الحساب بعد — تحتاج قاعدة Firestore تسمح للمدير بقراءة مجموعة users وتعديلها. ("+e.message+")";
+  });
+  db.collection("anon_chats").limit(500).get().then(function(snap){
+    $("stChats").textContent=snap.size;
+  }).catch(function(){$("stChats").textContent="—";});
+}
+$("myNameBtn").onclick=function(){
+  var user=auth.currentUser,name=$("myName").value.trim();
+  if(!user||!name)return;
+  user.updateProfile({displayName:name}).then(function(){
+    return db.collection("users").doc(user.uid).set({displayName:name},{merge:true}).catch(function(){});
+  }).then(function(){$("myStatus").textContent="تم حفظ الاسم.";})
+    .catch(function(e){$("myStatus").textContent="تعذّر الحفظ: "+e.message;});
+};
+$("myPassBtn").onclick=function(){
+  var user=auth.currentUser;
+  if(!user||!user.email)return;
+  auth.sendPasswordResetEmail(user.email)
+    .then(function(){$("myStatus").textContent="أرسلنا رابط تغيير كلمة المرور إلى بريدك.";})
+    .catch(function(e){$("myStatus").textContent="تعذّر الإرسال: "+e.message;});
+};
+auth.onAuthStateChanged(function(user){
+  if(!user){$("loginCard").hidden=false;$("panel").hidden=true;return;}
+  db.collection("admins").doc(user.uid).get().then(function(snap){
+    if(!snap.exists){
+      $("loginCard").hidden=false;$("panel").hidden=true;
+      $("loginStatus").textContent="هذا الحساب ليس حساب المدير.";
+      return;
+    }
+    $("loginCard").hidden=true;$("panel").hidden=false;
+    $("myName").value=user.displayName||"";
+    load();
+    if(location.hash==="#subscribers"){
+      document.getElementById("subscribers").scrollIntoView();
+    }
+  }).catch(function(e){
+    $("loginStatus").textContent="تعذّر التحقق من صلاحية المدير: "+e.message;
+  });
+});
+})();
+</script>
+<script src="assets/dev7-theme.js?v=20261215p"></script>
+</body>
+</html>

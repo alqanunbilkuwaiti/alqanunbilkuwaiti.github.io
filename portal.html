@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font'),l=localStorage.getItem('qbk-lang');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f);if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-qbk-lang-pending','en')}}catch(e){}</script>
-    <link rel="stylesheet" href="assets/site.css?v=20261215s" />
+    <link rel="stylesheet" href="assets/site.css?v=20261215t" />
     <link rel="stylesheet" href="assets/dev7-theme.css?v=20261215p" />
   
     <!-- ============================================================
@@ -173,7 +173,45 @@
                   <dt data-pi="acctSubLabel">حالة الاشتراك</dt>
                   <dd><span class="sub-badge off" id="acctSubBadge" data-pi="subNone">غير مشترك</span> <span id="acctSub"></span></dd>
                 </div>
+                <div>
+                  <dt data-ar="عضو منذ" data-en="Member since">عضو منذ</dt>
+                  <dd id="acctCreated">—</dd>
+                </div>
               </dl>
+              <p class="form-note" id="acctAdminBadge" hidden><strong data-ar="حساب مدير الموقع" data-en="Site administrator account">حساب مدير الموقع</strong></p>
+              <div id="acctAdminLinks" hidden>
+                <h4 data-ar="خانات الإدارة" data-en="Administration">خانات الإدارة</h4>
+                <div class="f-actions">
+                  <a class="btn btn-outline-navy" href="admin-dashboard.html" data-ar="لوحة المدير" data-en="Admin dashboard">لوحة المدير</a>
+                  <a class="btn btn-outline-navy" href="admin.html" data-ar="الرسائل المجهولة" data-en="Anonymous messages">الرسائل المجهولة</a>
+                  <a class="btn btn-outline-navy" href="admin-dashboard.html#subscribers" data-ar="تفعيل المشتركين" data-en="Activate subscribers">تفعيل المشتركين</a>
+                </div>
+              </div>
+              <h4 data-ar="مزايا حسابك" data-en="Your account benefits">مزايا حسابك</h4>
+              <ul class="acct-benefits">
+                <li data-ar="تصفّح ملفات البوابة ومعاينة الصفحة الأولى مجانًا" data-en="Browse portal files and preview the first page for free">تصفّح ملفات البوابة ومعاينة الصفحة الأولى مجانًا</li>
+                <li data-ar="الملف الكامل بصيغة Word للمشترك الفعّال" data-en="The full Word file for active subscribers">الملف الكامل بصيغة Word للمشترك الفعّال</li>
+                <li data-ar="حالة اشتراكك وتاريخ انتهائه يظهران هنا دائمًا" data-en="Your subscription status and expiry always show here">حالة اشتراكك وتاريخ انتهائه يظهران هنا دائمًا</li>
+                <li data-ar="الأدوات القانونية والمساعد الذكي من حسابك نفسه" data-en="Legal tools and the smart assistant from the same account">الأدوات القانونية والمساعد الذكي من حسابك نفسه</li>
+              </ul>
+              <h4 data-ar="إعدادات الحساب" data-en="Account settings">إعدادات الحساب</h4>
+              <div class="acct-settings">
+                <label>
+                  <span data-ar="تغيير الاسم" data-en="Change name">تغيير الاسم</span>
+                  <input type="text" id="setName" autocomplete="name" />
+                </label>
+                <div class="f-actions">
+                  <button type="button" class="btn btn-outline-navy" id="setNameBtn" data-ar="حفظ الاسم" data-en="Save name">حفظ الاسم</button>
+                  <button type="button" class="btn btn-outline-navy" id="setPassBtn" data-ar="إرسال رابط تغيير كلمة المرور" data-en="Email me a password-change link">إرسال رابط تغيير كلمة المرور</button>
+                </div>
+                <p class="form-note" id="setMsg" role="status"></p>
+                <h5 data-ar="تفضيلات الموقع" data-en="Site preferences">تفضيلات الموقع</h5>
+                <div class="f-actions">
+                  <button type="button" class="btn btn-outline-navy" data-pref="lang" data-ar="تبديل اللغة" data-en="Switch language">تبديل اللغة</button>
+                  <button type="button" class="btn btn-outline-navy" data-pref="theme" data-ar="الوضع الداكن / الفاتح" data-en="Dark / light mode">الوضع الداكن / الفاتح</button>
+                  <button type="button" class="btn btn-outline-navy" data-pref="font" data-ar="حجم الخط" data-en="Font size">حجم الخط</button>
+                </div>
+              </div>
               <p class="form-note" data-pi="subPriceTbd">الاشتراك: السعر والمدة يُحدَّدان لاحقًا — سجّل حسابك الآن وسيصلك الخبر فور تحديدهما.</p>
               <div class="f-actions">
                 <a class="btn btn-wa" id="subWaBtn" href="#" target="_blank" rel="noopener" data-pi="subWaBtn">اشترك عبر واتساب</a>
@@ -309,8 +347,10 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
     <script src="assets/firebase-config.js"></script>
-    <script src="assets/site.js?v=20261215s"></script>
-    <script src="assets/portal.js?v=20261215s"></script>
+    <script src="assets/site.js?v=20261215t"></script>
+    <script src="assets/auth-nav.js?v=20261215t" defer></script>
+    <script src="assets/portal.js?v=20261215t"></script>
+    <script src="assets/account.js?v=20261215t" defer></script>
   <script src="assets/pwa-register.js?v=20261214w" defer></script>    <script src="assets/dev7-theme.js?v=20261215p" defer></script>
       <script src="assets/dev8-notify.js?v=20261215q" defer></script>
   <script>(function(){function f(){var en=document.documentElement.lang==="en";document.querySelectorAll("[data-ar][data-en]").forEach(function(el){if(el.closest(".tools")||el.closest("#tools"))return;var v=el.getAttribute(en?"data-en":"data-ar");if(v!=null&&el.children.length===0)el.textContent=v;});}f();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
