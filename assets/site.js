@@ -4107,6 +4107,7 @@
         renderTopicShares();
         applySearch(searchInput ? searchInput.value : "");
         setPageTitle();
+        document.documentElement.removeAttribute("data-qbk-lang-pending");
       }
       var __langToggle = document.getElementById("langToggle");
       if (__langToggle) __langToggle.addEventListener("click", function(){

@@ -72,9 +72,9 @@
 
   function build() {
     var nav = document.querySelector("header.site .nav");
-    if (!nav || nav.querySelector(".qbk-theme-tools")) return;
+    if (!nav || nav.querySelector(".qbk-theme-btn")) return;
 
-    var tools = document.createElement("span");
+    var tools = document.getElementById("qbkThemeTools") || document.createElement("span");
     tools.className = "qbk-theme-tools";
 
     var themeBtn = document.createElement("button");
@@ -116,8 +116,8 @@
     tools.appendChild(themeBtn);
     tools.appendChild(fontBtn);
 
-    /* أقصى يسار الترويسة بعد الأقسام، حتى لا تؤثر الأداتان على سطر الأقسام */
-    nav.appendChild(tools);
+    /* المكان محجوز في HTML من أول رسم حتى لا تتحرك الأقسام */
+    if (!tools.parentNode) nav.appendChild(tools);
 
     paint();
 
