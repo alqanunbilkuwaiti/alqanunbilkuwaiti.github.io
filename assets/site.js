@@ -2051,6 +2051,11 @@
           navFollow: "تابعنا",
           navDesign: "الهوية البصرية",
           navLibrary: "المكتبة القانونية",
+          navTools: "الأدوات القانونية",
+          navGuide: "دليلك القانوني",
+          navUpdates: "جديد التشريعات",
+          navQuiz: "اختبر معلوماتك القانونية",
+          navJudgments: "أحكام التمييز",
           navPortal: "بوابة القانون بالكويتي",
           libTitle: "المكتبة القانونية",
           libDesc: "ملفات القوانين والتشريعات الكويتية وتعديلاتها بصيغة PDF، وأحكام صدرت لنا — تُحدَّث المكتبة يوميًا بكل جديد، وكل ملف متاح للاطلاع بضغطة واحدة.",
@@ -3065,6 +3070,11 @@
           navFollow: "Follow Us",
           navDesign: "Brand Identity",
           navLibrary: "Legal Library",
+          navTools: "Legal Tools",
+          navGuide: "Legal Guide",
+          navUpdates: "New Legislation",
+          navQuiz: "Test Your Legal Knowledge",
+          navJudgments: "Cassation Judgments",
           navPortal: "Al-Qanun Portal",
           libTitle: "Legal Library",
           libDesc: "Kuwaiti laws, legislation and their amendments in PDF format, plus judgments issued in our favour — the library is updated daily with everything new, and every file opens with a single click.",
@@ -4063,6 +4073,9 @@
         Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
           var k = el.getAttribute("data-i18n");
           if (dict[k] != null) el.textContent = dict[k];
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-ar][data-en]"), function(el){
+          el.textContent = el.getAttribute(next === "en" ? "data-en" : "data-ar");
         });
         Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function(el){
           var k = el.getAttribute("data-i18n-html");
