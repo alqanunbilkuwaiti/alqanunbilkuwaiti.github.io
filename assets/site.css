@@ -498,7 +498,7 @@
         padding:16px 10px 24px;-webkit-overflow-scrolling:touch;
       }
       .pdf-page{
-        margin:0 auto 14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);
+        margin:0 auto 14px;background:var(--surface-2);box-shadow:0 4px 18px rgba(0,0,0,.35);
         position:relative;
       }
       .pdf-page canvas{display:block;width:100%;height:auto;direction:ltr;unicode-bidi:isolate}
@@ -509,7 +509,7 @@
       .pdf-page .pg-loading{
         position:absolute;inset:0;display:grid;place-items:center;color:#4A5B6E;font-size:.9rem;padding:12px;text-align:center;
       }
-      #pdfFrame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+      #pdfFrame{flex:1;width:100%;border:0;background:var(--surface-2);min-height:0}
       #pdfFrame[hidden]{display:none}
       @media (max-width:640px){
         .pdf-modal{padding:0}
@@ -670,8 +670,8 @@ footer.site h3::after{content:"";display:block;width:36px;height:3px;background:
 /* الوضع الداكن: زر المشاركة في بطاقة المكتبة فاتح ليبقى مقروءًا */
 @media (prefers-color-scheme: dark){
   .lib-card .share-btn{color:#fff;border-color:rgba(255,255,255,.55)}
-  .lib-card .share-btn:hover{background:#fff;color:var(--navy);border-color:#fff}
-  .lib-card .share-btn:hover svg{color:var(--navy)}
+  .lib-card .share-btn:hover{background:var(--gold);color:#23190A;border-color:var(--gold)}
+  .lib-card .share-btn:hover svg{color:#23190A}
 }
 @media (max-width:560px){.share-btn{padding:7px 12px;font-size:.85rem}}
 

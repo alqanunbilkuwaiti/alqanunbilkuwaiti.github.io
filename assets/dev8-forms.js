@@ -29,7 +29,10 @@
       cleared: "تم مسح البيانات المدخلة.",
       missing: "أكمل الحقول المعلّمة بـ * لتظهر الصيغة كاملة؛ الفراغات تظهر في المعاينة كنقاط.",
       optional: "(اختياري)",
-      printNote: "نموذج عام من «القانون بالكويتي» — يُنصح بمراجعة محامٍ قبل الاستخدام."
+      printNote: "نموذج عام من «القانون بالكويتي» — يُنصح بمراجعة محامٍ قبل الاستخدام.",
+      trialEnd: "شكرًا لاستخدامك مولّد الصيغ. توليد صيغ إضافية متاح للمشتركين، ويمكنك مراسلتنا واتساب لطلب صياغة مطابقة لحالتك وأوراقك.",
+      wa: "راسلنا واتساب",
+      waMsg: "مرحبًا، أرغب في طلب صياغة قانونية مطابقة لحالتي."
     },
     en: {
       title: "General Legal Forms Generator",
@@ -45,7 +48,10 @@
       cleared: "The entered details have been cleared.",
       missing: "Complete the fields marked * for the full form; blanks appear as dotted lines in the preview.",
       optional: "(optional)",
-      printNote: "نموذج عام من «القانون بالكويتي» — يُنصح بمراجعة محامٍ قبل الاستخدام."
+      printNote: "نموذج عام من «القانون بالكويتي» — يُنصح بمراجعة محامٍ قبل الاستخدام.",
+      trialEnd: "Thank you for using the forms generator. Generating additional forms is available to subscribers; you can also message us on WhatsApp to request drafting tailored to your case and documents.",
+      wa: "Message us on WhatsApp",
+      waMsg: "Hello, I would like to request legal drafting tailored to my case."
     }
   };
 
@@ -227,6 +233,18 @@
     return TYPES[type].fields.some(function (f) { return f.required && !val(type, f.id); });
   }
 
+  /* توليدان مجانيان ثم الاشتراك، مثل المساعد الذكي */
+  var TRIAL_MAX = 2;
+  function triesUsed() {
+    try { return parseInt(window.localStorage.getItem("qbk-forms-tries") || "0", 10) || 0; } catch (e) { return 0; }
+  }
+  function trialDone() { return triesUsed() >= TRIAL_MAX; }
+  function countGeneration() {
+    if (missingRequired(active)) return false;
+    try { window.localStorage.setItem("qbk-forms-tries", String(triesUsed() + 1)); } catch (e) {}
+    return trialDone();
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -254,6 +272,19 @@
     host.appendChild(el("h3", "dev8f-h", t.title));
     host.appendChild(el("p", "dev8f-desc", t.desc));
     host.appendChild(el("p", "dev8f-privacy", t.privacy));
+
+    if (trialDone()) {
+      var locked = el("div", "dev8f-locked");
+      locked.appendChild(el("p", "dev8f-locked-msg", t.trialEnd));
+      var wa = el("a", "btn btn-wa", t.wa);
+      wa.href = "https://wa.me/96551795131?text=" + encodeURIComponent(t.waMsg);
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      locked.appendChild(wa);
+      host.appendChild(locked);
+      host.appendChild(el("p", "dev8f-disclaimer", t.disclaimer));
+      return;
+    }
 
     var tabs = el("div", "dev8f-tabs");
     tabs.setAttribute("role", "tablist");
@@ -316,7 +347,10 @@
     copyBtn.type = "button";
     copyBtn.addEventListener("click", function () {
       var text = plainText(active);
-      function done(ok) { setStatus(ok ? t.copied : t.copyFail); }
+      function done(ok) {
+        if (ok && countGeneration()) { render(); return; }
+        setStatus(ok ? t.copied : t.copyFail);
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
       } else fallback();
@@ -338,8 +372,12 @@
     var printBtn = el("button", "btn btn-navy", t.print);
     printBtn.type = "button";
     printBtn.addEventListener("click", function () {
+      var lockAfter = countGeneration();
       document.body.classList.add("dev8f-printing");
-      function cleanup() { document.body.classList.remove("dev8f-printing"); }
+      function cleanup() {
+        document.body.classList.remove("dev8f-printing");
+        if (lockAfter) render();
+      }
       window.addEventListener("afterprint", cleanup, { once: true });
       window.print();
       setTimeout(cleanup, 1000);

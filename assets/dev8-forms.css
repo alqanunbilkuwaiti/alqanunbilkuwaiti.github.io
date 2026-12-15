@@ -87,3 +87,9 @@ html[data-qbk-theme="dark"] .dev8f-title{color:#E3C766}
     box-shadow:0 6px 22px rgba(0,0,0,.35)}
   html:not([data-qbk-theme="light"]) .dev8f-title{color:#E3C766}
 }
+
+/* رسالة انتهاء التوليد المجاني */
+.dev8f-locked{margin-top:18px;padding:22px;border:1.5px solid #C9A227;border-radius:14px;
+  background:var(--surface-2,#FBFAF6);color:var(--ink,#16283C);text-align:center}
+.dev8f-locked-msg{margin:0 0 16px;line-height:1.95;font-weight:700}
+.dev8f-locked .btn{min-height:52px}

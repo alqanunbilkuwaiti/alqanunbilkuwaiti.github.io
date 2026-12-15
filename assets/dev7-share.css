@@ -27,7 +27,7 @@
 .daily .dev7-btn:hover svg{color:#23190A}
 @media (prefers-color-scheme:dark){
   .dev7-btn{border-color:rgba(255,255,255,.55);color:#fff}
-  .dev7-btn:hover{background:#fff;color:#0B2C4A}
+  .dev7-btn:hover{background:#C9A227;border-color:#C9A227;color:#23190A}
   .daily .dev7-btn{border-color:rgba(201,162,39,.75);color:#EDE7D3}
   .daily .dev7-btn:hover{background:#C9A227;color:#23190A}
 }
