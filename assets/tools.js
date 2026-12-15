@@ -20,6 +20,8 @@
       enter: "أدخل القيم لعرض النتيجة.", invalid: "تحقق من القيم المدخلة (أرقام موجبة وتاريخ صحيح).",
       feeBracket: "الشريحة المطبقة", feeBase: "الرسم الأساسي", feeExpertRow: "طلب تعيين خبير (إضافي)", feeTotal: "إجمالي الرسم التقديري",
       feeFixed10: "رسم ثابت 10 دنانير (قيمة غير محددة أو شريحة 1–200)",
+      trialEnd: "شكرًا لاستخدامك هذه الأداة. استخدامها أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.",
+      wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن الاشتراك لاستخدام الأدوات القانونية.",
       feeNote: "حسب جدول الرسوم القضائية المعتمد لدينا؛ تُسدد الرسوم خلال مدة الاستئناف حتى لا يتم شطبه، وتُحسب على المبلغ المحكوم به لا قيمة الطلب الابتدائي فقط."
     },
     en: {
@@ -36,6 +38,8 @@
       enter: "Enter values to see the result.", invalid: "Check the values entered (positive numbers and a valid date).",
       feeBracket: "Bracket applied", feeBase: "Base fee", feeExpertRow: "Expert-appointment request (additional)", feeTotal: "Estimated total fee",
       feeFixed10: "Fixed KD 10 (unspecified amount, or the 1–200 bracket)",
+      trialEnd: "Thank you for using this tool. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.",
+      wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about subscribing to use the legal tools.",
       feeNote: "Per the approved court-fee schedule held by us; fees are paid within the appeal period so the appeal is not struck off, and are computed on the amount awarded, not only the initial claim."
     }
   };
@@ -55,19 +59,19 @@
     var out = $("eosOut"), t = T[lang];
     var type = $("eosType").value, years = num("eosYears"), months = num("eosMonths") || 0;
     var reason = $("eosReason").value, debts = num("eosDebts") || 0;
-    if (!(years >= 0) || months < 0 || months > 11 || debts < 0) { out.innerHTML = note(t.invalid); return; }
+    if (!(years >= 0) || months < 0 || months > 11 || debts < 0) { out.innerHTML = note(t.invalid); return false; }
     var service = years + months / 12, first = Math.min(service, 5), rest = Math.max(service - 5, 0);
     var a, b, cap, daily;
     if (type === "monthly") {
       var wage = num("eosWage"), divisor = num("eosDivisor");
-      if (!(wage > 0) || !(divisor > 0)) { out.innerHTML = note(t.enter); return; }
+      if (!(wage > 0) || !(divisor > 0)) { out.innerHTML = note(t.enter); return false; }
       daily = wage / divisor;                       /* م67: قسمة الراتب على أيام العمل الفعلية */
       a = first * 15 * daily;                       /* م51/ب: أجر 15 يومًا عن كل سنة من الخمس الأولى */
       b = rest * wage;                              /* م51/ب: أجر شهر عن كل سنة تالية */
       cap = 18 * wage;                              /* م51/ب: لا تزيد عن أجر سنة ونصف */
     } else {
       daily = num("eosDaily"); var dpy = num("eosDaysYear");
-      if (!(daily > 0) || !(dpy > 0)) { out.innerHTML = note(t.enter); return; }
+      if (!(daily > 0) || !(dpy > 0)) { out.innerHTML = note(t.enter); return false; }
       a = first * 10 * daily;                       /* م51/أ: أجر 10 أيام عن كل سنة من الخمس الأولى */
       b = rest * 15 * daily;                        /* م51/أ: 15 يومًا عن كل سنة تالية */
       cap = dpy * daily;                            /* م51/أ: لا تزيد على أجر سنة */
@@ -86,22 +90,24 @@
       + '<div class="t-total"><span>' + t.net + '</span><b>' + fmt(net) + " " + t.kd + "</b></div>"
       + (factor === 0 ? note(t.noEnt) : "") + note(DISCLAIMER[lang]);
     out.innerHTML = html;
+    return true;
   }
 
   /* ===== بدل الإجازات: قانون العمل م70 (30 يوم عمل) + م73 (مقابل نقدي) ===== */
   function calcLeave() {
     var out = $("leaveOut"), t = T[lang];
     var wage = num("leaveWage"), divisor = num("leaveDivisor"), days = num("leaveDays"), fracMonths = num("leaveFracMonths");
-    if (!(wage > 0) || !(divisor > 0)) { out.innerHTML = note(t.enter); return; }
+    if (!(wage > 0) || !(divisor > 0)) { out.innerHTML = note(t.enter); return false; }
     var daily = wage / divisor, html = row(t.dailyWage, fmt(daily) + " " + t.kd);
     if (isFinite(fracMonths) && fracMonths > 0) {
       var accrued = 30 * Math.min(fracMonths, 12) / 12;  /* م70: إجازة عن كسور السنة بنسبة ما قضاه */
       html += row(t.leaveDays, (Math.round(accrued * 100) / 100) + " " + t.days);
       if (!(days >= 0)) days = accrued;
     }
-    if (!(days >= 0)) { out.innerHTML = note(t.enter); return; }
+    if (!(days >= 0)) { out.innerHTML = note(t.enter); return false; }
     html += '<div class="t-total"><span>' + t.cash + '</span><b>' + fmt(days * daily) + " " + t.kd + "</b></div>" + note(DISCLAIMER[lang]);
     out.innerHTML = html;
+    return true;
   }
 
   /* ===== بدل الإخطار م44 + سقف تعويض العقد محدد المدة م47 ===== */
@@ -109,19 +115,21 @@
     var out = $("noticeOut"), t = T[lang];
     var wage = num("noticeWage"), given = num("noticeGiven") || 0;
     var required = $("noticeType").value === "monthly" ? 3 : 1;  /* م44/أ: 3 أشهر شهري؛ م44/ب: شهر لغيرهم */
-    if (!(wage > 0) || given < 0) { out.innerHTML = note(t.enter); return; }
+    if (!(wage > 0) || given < 0) { out.innerHTML = note(t.enter); return false; }
     var short = Math.max(required - given, 0);
     out.innerHTML = row(t.noticeReq, required + " " + t.months)
       + row(t.shortfall, short + " " + t.months)
       + '<div class="t-total"><span>' + t.noticePay + '</span><b>' + fmt(short * wage) + " " + t.kd + "</b></div>"
       + note(DISCLAIMER[lang]);
+    return true;
   }
   function calcFixed() {
     var out = $("fixedOut"), t = T[lang];
     var wage = num("fixedWage"), remain = num("fixedRemain");
-    if (!(wage > 0) || !(remain >= 0)) { out.innerHTML = note(t.enter); return; }
+    if (!(wage > 0) || !(remain >= 0)) { out.innerHTML = note(t.enter); return false; }
     out.innerHTML = '<div class="t-total"><span>' + t.ceiling + '</span><b>' + fmt(wage * remain) + " " + t.kd + "</b></div>"
       + note(DISCLAIMER[lang]);
+    return true;
   }
 
   /* ===== مواعيد الطعون والتظلمات =====
@@ -152,9 +160,9 @@
   function calcDeadline() {
     var out = $("dlOut"), t = T[lang];
     var val = $("dlDate").value, kind = $("dlKind").value, spec = DEADLINES[kind];
-    if (!val || !spec) { out.innerHTML = note(t.enter); return; }
+    if (!val || !spec) { out.innerHTML = note(t.enter); return false; }
     var p = val.split("-"), start = new Date(+p[0], +p[1] - 1, +p[2]);
-    if (isNaN(start)) { out.innerHTML = note(t.invalid); return; }
+    if (isNaN(start)) { out.innerHTML = note(t.invalid); return false; }
     var end = new Date(start);
     if (spec.u === "d") end.setDate(end.getDate() + spec.n);
     else if (spec.u === "m") end.setMonth(end.getMonth() + spec.n);
@@ -181,6 +189,7 @@
     if (remain < 0) html += note(t.passed); else if (remain === 0) html += note(t.today);
     html += note(DISCLAIMER[lang]);
     out.innerHTML = html;
+    return true;
   }
 
   /* ===== الرسوم القضائية: جدول الرسوم المعتمد لدينا (آخر التعديلات) =====
@@ -194,7 +203,7 @@
     var base, bracket;
     if (kind === "money") {
       var amt = num("feeAmount");
-      if (!(amt > 0)) { out.innerHTML = note(t.enter); return; }
+      if (!(amt > 0)) { out.innerHTML = note(t.enter); return false; }
       if (amt <= 200) { base = 10; bracket = t.feeFixed10; }
       else if (amt <= 30000) { base = amt * 0.05; bracket = "5%"; }
       else if (amt <= 150000) { base = amt * 0.035; bracket = "3.5%"; }
@@ -209,9 +218,50 @@
       + (expert ? row(t.feeExpertRow, fmt(expert) + " " + t.kd) : "")
       + '<div class="t-total"><span>' + t.feeTotal + '</span><b>' + fmt(base + expert) + " " + t.kd + "</b></div>"
       + note(t.feeNote) + note(DISCLAIMER[lang]);
+    return true;
   }
 
-  function recalc() { calcEOS(); calcLeave(); calcNotice(); calcFixed(); calcFees(); calcDeadline(); }
+
+  /* ===== مرتان مجانًا لكل أداة ثم الاشتراك ===== */
+  var TOOLS = [
+    { id: "eos", out: "eosOut", calc: calcEOS, fields: ["eosType","eosWage","eosDivisor","eosDaily","eosDaysYear","eosYears","eosMonths","eosReason","eosDebts"] },
+    { id: "leave", out: "leaveOut", calc: calcLeave, fields: ["leaveWage","leaveDivisor","leaveDays","leaveFracMonths"] },
+    { id: "notice", out: "noticeOut", calc: calcNotice, fields: ["noticeType","noticeWage","noticeGiven"] },
+    { id: "fixed", out: "fixedOut", calc: calcFixed, fields: ["fixedWage","fixedRemain"] },
+    { id: "fees", out: "feeOut", calc: calcFees, fields: ["feeKind","feeAmount","feeExpert"] },
+    { id: "deadline", out: "dlOut", calc: calcDeadline, fields: ["dlKind","dlDate","dlOutside"] }
+  ];
+  function triesUsed(id) {
+    try { return parseInt(window.localStorage.getItem("qbk-tool-tries-" + id) || "0", 10) || 0; } catch (e) { return 0; }
+  }
+  function snapshot(tool) {
+    return tool.fields.map(function (f) { var el = $(f); return el ? (el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value) : ""; }).join("|");
+  }
+  function lockTool(tool) {
+    var out = $(tool.out); if (!out) return;
+    var t = T[lang];
+    tool.fields.forEach(function (f) { var el = $(f); if (el) el.disabled = true; });
+    out.innerHTML = '<p class="t-note">' + t.trialEnd + '</p>'
+      + '<p style="margin:12px 0 4px"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/96551795131?text='
+      + encodeURIComponent(t.waMsg) + '">' + t.wa + "</a></p>";
+  }
+  var lastCounted = {}, timers = {};
+  function runTool(tool, countUse) {
+    if (triesUsed(tool.id) >= 2) { lockTool(tool); return; }
+    var ok = tool.calc();
+    if (!ok || !countUse) return;
+    var snap = snapshot(tool);
+    if (snap === lastCounted[tool.id]) return;
+    clearTimeout(timers[tool.id]);
+    timers[tool.id] = setTimeout(function () {
+      if (snapshot(tool) !== snap || snap === lastCounted[tool.id]) return;
+      lastCounted[tool.id] = snap;
+      try { window.localStorage.setItem("qbk-tool-tries-" + tool.id, String(triesUsed(tool.id) + 1)); } catch (e) {}
+      /* تبقى نتيجة المرة الثانية ظاهرة؛ يُقفل عند محاولة تالية أو إعادة فتح الصفحة */
+    }, 1200);
+  }
+  function recalc(countUse) { TOOLS.forEach(function (tool) { runTool(tool, !!countUse); }); }
+
   function applyLang(next) {
     lang = next;
     document.querySelectorAll("[data-ar]").forEach(function (el) {
@@ -228,8 +278,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    ["eosType", "eosReason", "noticeType", "dlKind", "feeKind"].forEach(function (id) { $(id).addEventListener("change", recalc); });
-    document.querySelectorAll(".tools input").forEach(function (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); });
+    ["eosType", "eosReason", "noticeType", "dlKind", "feeKind"].forEach(function (id) { $(id).addEventListener("change", function () { recalc(true); }); });
+    document.querySelectorAll(".tools input").forEach(function (el) { el.addEventListener("input", function () { recalc(true); }); el.addEventListener("change", function () { recalc(true); }); });
     $("eosType").addEventListener("change", function () {
       var m = this.value === "monthly";
       $("eosMonthlyFields").hidden = !m; $("eosDailyFields").hidden = m;
