@@ -39,7 +39,7 @@
          لا تضع هنا أي رقم تتبع وهمي — الكود لا يعمل إلا برقم
          حساب حقيقي من الخدمة.
          ============================================================ -->
-  <link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#0B2C4A" /><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" /><link rel="stylesheet" href="assets/alerts.css?v=20261214w" /></head>
+  <link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#0B2C4A" /><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" /><link rel="stylesheet" href="assets/alerts.css?v=20261215a" /></head>
 <body data-page="home">
 
 
@@ -205,35 +205,12 @@
         <h2 id="alertsTitle" data-alerts-i18n="title">تنبيهات التعديلات التشريعية</h2>
         <p data-alerts-i18n="desc">اشترك ببريدك ليصلك تنبيه عند صدور تعديل تشريعي مهم في القانون الكويتي — بلا إزعاج، وبلا مشاركة بريدك مع أي طرف ثالث.</p>
 
-        <form data-alerts-form novalidate>
-          <fieldset class="alerts-topics">
-            <legend data-alerts-i18n="topicsLabel">مجالات تهمّك (اختياري):</legend>
-            <label><input type="checkbox" data-alerts-topic value="general" /> <span data-alerts-i18n="topicGeneral">كل التعديلات المهمة</span></label>
-            <label><input type="checkbox" data-alerts-topic value="labour" /> <span data-alerts-i18n="topicLabour">قانون العمل</span></label>
-            <label><input type="checkbox" data-alerts-topic value="personal-status" /> <span data-alerts-i18n="topicPersonal">الأحوال الشخصية</span></label>
-            <label><input type="checkbox" data-alerts-topic value="criminal" /> <span data-alerts-i18n="topicCriminal">القانون الجزائي</span></label>
-            <label><input type="checkbox" data-alerts-topic value="civil" /> <span data-alerts-i18n="topicCivil">المدني والعقود</span></label>
-            <label><input type="checkbox" data-alerts-topic value="rent" /> <span data-alerts-i18n="topicRent">الإيجارات</span></label>
-            <label><input type="checkbox" data-alerts-topic value="traffic" /> <span data-alerts-i18n="topicTraffic">المرور</span></label>
-            <label><input type="checkbox" data-alerts-topic value="consumer" /> <span data-alerts-i18n="topicConsumer">حماية المستهلك</span></label>
-          </fieldset>
-
-          <div class="alerts-row">
-            <label class="alerts-email-label" for="alertsEmail" data-alerts-i18n="emailLabel">البريد الإلكتروني</label>
-            <input id="alertsEmail" type="email" name="email" dir="ltr" autocomplete="email"
-                   inputmode="email" maxlength="254" required
-                   placeholder="name@example.com" data-alerts-email />
-            <button type="submit" class="btn btn-gold alerts-submit" data-alerts-submit
-                    data-alerts-i18n="subscribe">اشترك في التنبيهات</button>
-          </div>
-
-          <!-- حقل مصيدة مخفي للروبوتات — لا يُعرض ولا يُملأ من الإنسان -->
-          <input type="text" name="website" tabindex="-1" autocomplete="off"
-                 aria-hidden="true" class="alerts-hp" data-alerts-hp />
-
-          <p class="alerts-status" data-alerts-status role="status" aria-live="polite"></p>
-          <p class="alerts-note" data-alerts-i18n="note">باشتراكك توافق على حفظ بريدك لغرض التنبيهات فقط. يمكنك طلب إلغاء الاشتراك في أي وقت بالتواصل معنا. المحتوى توعية عامة وليس استشارة قانونية.</p>
-        </form>
+        <div class="alerts-row">
+          <a class="btn btn-gold alerts-submit alerts-cta" target="_blank" rel="noopener"
+             href="https://8d848d67.sibforms.com/serve/MUIFAGnnt-tgnZDB_qB8AB6sEyrO1ZGeueJktTDNjG1CBN15aWFqKs1FRUpLyPmNVFf4yaWAYsRPeDmYAvy7m0ohZu-a09s3dMVa_Xdw8XdVHqB7qFxrFpPPEMAU_NrsH56-34rdL3TgrTrXFEDPwb6_0rSinxPoDuWprKMQUQ0sFvcwh6z-Yz29HS9l0k_I9FKyCSBp45KOuMfsWw=="
+             data-alerts-i18n="subscribe">اشترك في التنبيهات</a>
+        </div>
+        <p class="alerts-note" data-alerts-i18n="note">بعد الاشتراك سيصلك بريد لتأكيد اشتراكك. يمكنك إلغاء الاشتراك في أي وقت من رابط الإلغاء في رسائلنا. المحتوى توعية عامة وليس استشارة قانونية.</p>
       </div>
     </div>
   </div>
@@ -311,6 +288,6 @@
     <script src="assets/site.js?v=20261214w"></script>
     <script src="assets/dev7-map.js?v=20261214w"></script>
     <script src="assets/dev7-search.js?v=20261214w"></script>
-  <script src="assets/pwa-register.js?v=20261214w" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="assets/firebase-config.js"></script><script src="assets/alerts.js?v=20261214w"></script>    <script src="assets/dev7-theme.js?v=20261214w" defer></script>
+  <script src="assets/pwa-register.js?v=20261214w" defer></script><script src="assets/alerts.js?v=20261215a"></script>    <script src="assets/dev7-theme.js?v=20261214w" defer></script>
   </body>
 </html>
