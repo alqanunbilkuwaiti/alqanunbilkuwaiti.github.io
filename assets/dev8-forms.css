@@ -72,3 +72,18 @@ html[data-qbk-theme="dark"] .dev8f-status{color:#8FE3A8}
     font-size:.8rem;color:#4A5B6E;text-align:center}
   @page{margin:18mm}
 }
+
+/* الوضع الداكن على الشاشة: المعاينة تتبعه كسائر البطاقات،
+   والبياض للطباعة فقط (قاعدة @media print أعلاه) */
+html[data-qbk-theme="dark"] .dev8f-preview{
+  background:var(--surface,#0E2C47);color:var(--ink,#F2EEE2);
+  border-color:var(--line-strong,#33597C);border-top-color:#C9A227;
+  box-shadow:0 6px 22px rgba(0,0,0,.35)}
+html[data-qbk-theme="dark"] .dev8f-title{color:#E3C766}
+@media (prefers-color-scheme:dark){
+  html:not([data-qbk-theme="light"]) .dev8f-preview{
+    background:var(--surface,#0E2C47);color:var(--ink,#F2EEE2);
+    border-color:var(--line-strong,#33597C);border-top-color:#C9A227;
+    box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  html:not([data-qbk-theme="light"]) .dev8f-title{color:#E3C766}
+}

@@ -2,6 +2,10 @@
    القانون بالكويتي — وحدة مستقلة: إشعارات المواضيع الجديدة
    dev8-notify.js + dev8-notify.css — بلا خادم دفع وبلا لمس
    site.js / site.css.
+   الواجهة: علامة جرس بجانب علامتي تكبير الخط والإضاءة أقصى
+   يسار الترويسة بتلميح صغير عند الوقوف عليها، وشريط بمنظره
+   المعتاد ثابت بنهاية الصفحة داخل التذييل — لا شيء عائم يمشي
+   مع الصفحة أو يغطي الكلام.
    ------------------------------------------------------------
    كيف تعمل (داخليًا — لا يُذكر للعامة):
    - اختيارية تمامًا: لا طلب إذن ولا فحص إلا بعد ضغط الزائر
@@ -30,7 +34,7 @@
 
   var KEY_OPT = "qbk-notify-optin";
   var KEY_KNOWN = "qbk-notify-known";
-  var KEY_MINI = "qbk-notify-mini";
+  var KEY_BAR_HIDDEN = "qbk-notify-bar-hidden";
 
   function store(k, v) {
     try {
@@ -50,7 +54,10 @@
       offState: "موقوفة — اضغط للتفعيل",
       denied: "الإشعارات محظورة من إعدادات متصفحك",
       deniedState: "اسمح بها من إعدادات المتصفح ثم أعد المحاولة",
-      close: "تصغير",
+      close: "إخفاء الشريط",
+      tip: "إشعارات المواضيع الجديدة — اضغط للتفعيل",
+      tipOn: "إشعارات المواضيع الجديدة مفعّلة — اضغط للإيقاف",
+      tipDenied: "إشعارات المواضيع الجديدة محظورة من إعدادات متصفحك",
       bell: "إشعارات المواضيع الجديدة",
       newTopic: "موضوع جديد — القانون بالكويتي",
       newTopics: function (n) { return n + " مواضيع جديدة — القانون بالكويتي"; },
@@ -63,7 +70,10 @@
       offState: "Off — tap to turn on",
       denied: "Notifications are blocked in your browser settings",
       deniedState: "Allow them in your browser settings, then try again",
-      close: "Minimise",
+      close: "Hide this bar",
+      tip: "New-topic notifications — tap to turn on",
+      tipOn: "New-topic notifications are on — tap to turn off",
+      tipDenied: "New-topic notifications are blocked in your browser settings",
       bell: "New-topic notifications",
       newTopic: "New topic — Alqanun Balkuwaiti",
       newTopics: function (n) { return n + " new topics — Alqanun Balkuwaiti"; },
@@ -74,53 +84,72 @@
 
   function optedIn() { return store(KEY_OPT) === "1"; }
 
-  /* ---------- واجهة الزر ---------- */
-  var wrap = document.createElement("div");
-  wrap.className = "qbk-notify";
+  /* ---------- واجهة الجرس بجانب علامتي الخط والإضاءة ---------- */
+  var wrap = document.createElement("span");
+  wrap.className = "qbk-bell-wrap";
   wrap.innerHTML =
-    '<button type="button" class="qbk-notify-main">' +
-      '<span class="qbk-notify-bell" aria-hidden="true">' +
+    '<button type="button" class="qbk-bell-btn">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>' +
+      '<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
+    "</button>" +
+    '<span class="qbk-bell-tip" role="tooltip"></span>';
+
+  var mainBtn = wrap.querySelector(".qbk-bell-btn");
+  var tipEl = wrap.querySelector(".qbk-bell-tip");
+
+  /* ---------- الشريط الثابت بنهاية الصفحة (داخل التذييل) ---------- */
+  var bar = document.createElement("div");
+  bar.className = "qbk-notify-bar";
+  bar.id = "notifyBar";
+  bar.innerHTML =
+    '<button type="button" class="qbk-notify-bar-main">' +
+      '<span class="qbk-notify-bar-bell" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
         'stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>' +
         '<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
       "</span>" +
-      '<span class="qbk-notify-text"><span class="qbk-notify-title"></span>' +
-      '<span class="qbk-notify-state"></span></span>' +
+      '<span class="qbk-notify-bar-text"><span class="qbk-notify-bar-title"></span>' +
+      '<span class="qbk-notify-bar-state"></span></span>' +
     "</button>" +
-    '<button type="button" class="qbk-notify-close" aria-label="">×</button>';
-  document.body.appendChild(wrap);
-
-  var mainBtn = wrap.querySelector(".qbk-notify-main");
-  var closeBtn = wrap.querySelector(".qbk-notify-close");
-  var titleEl = wrap.querySelector(".qbk-notify-title");
-  var stateEl = wrap.querySelector(".qbk-notify-state");
+    '<button type="button" class="qbk-notify-bar-close">×</button>';
+  var barBtn = bar.querySelector(".qbk-notify-bar-main");
+  var barClose = bar.querySelector(".qbk-notify-bar-close");
+  var barTitle = bar.querySelector(".qbk-notify-bar-title");
+  var barState = bar.querySelector(".qbk-notify-bar-state");
+  barBtn.addEventListener("click", function () { toggleNotify(); });
+  barClose.addEventListener("click", function () {
+    store(KEY_BAR_HIDDEN, "1"); /* إخفاء الشريط فقط؛ الجرس يبقى في الترويسة */
+    render();
+  });
+  (function mountBar() {
+    var foot = document.querySelector("footer.site");
+    if (foot) foot.appendChild(bar);
+    else document.body.appendChild(bar);
+  })();
 
   function render() {
     var denied = Notification.permission === "denied";
     var on = optedIn() && Notification.permission === "granted";
     wrap.classList.toggle("is-on", on);
-    wrap.classList.toggle("is-mini", store(KEY_MINI) === "1");
-    titleEl.textContent = denied ? t().denied : t().enable;
-    stateEl.textContent = denied ? t().deniedState
-      : on ? t().onState
-      : optedIn() ? t().enableState
-      : (store(KEY_OPT) === "0" ? t().offState : t().enableState);
-    mainBtn.setAttribute("aria-label", t().bell + " — " + stateEl.textContent);
+    var tip = denied ? t().tipDenied : on ? t().tipOn : t().tip;
+    tipEl.textContent = tip;
+    mainBtn.setAttribute("aria-label", tip);
     mainBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    closeBtn.setAttribute("aria-label", t().close);
+    /* الشريط الثابت بنهاية الصفحة يعكس الحالة نفسها */
+    bar.classList.toggle("is-on", on);
+    bar.hidden = store(KEY_BAR_HIDDEN) === "1";
+    barTitle.textContent = denied ? t().denied : t().enable;
+    barState.textContent = denied ? t().deniedState
+      : on ? t().onState
+      : (store(KEY_OPT) === "0" ? t().offState : t().enableState);
+    barBtn.setAttribute("aria-label", t().bell + " — " + barState.textContent);
+    barBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    barClose.setAttribute("aria-label", t().close);
   }
 
-  closeBtn.addEventListener("click", function () {
-    store(KEY_MINI, "1");
-    render();
-  });
-
-  mainBtn.addEventListener("click", function () {
-    if (store(KEY_MINI) === "1") { /* الجرس المصغّر يعيد فتح البطاقة أولًا */
-      store(KEY_MINI, null);
-      render();
-      return;
-    }
+  function toggleNotify() {
     if (optedIn() && Notification.permission === "granted") {
       store(KEY_OPT, "0"); /* إيقاف من جهتنا: لا فحص ولا إشعارات بعد الآن */
       render();
@@ -131,7 +160,29 @@
     var ask = Notification.requestPermission();
     if (ask && ask.then) ask.then(onPermission, render);
     else onPermission(Notification.permission);
-  });
+  }
+  mainBtn.addEventListener("click", toggleNotify);
+
+  /* الجرس داخل أدوات الترويسة بجانب الخط والإضاءة؛ إن لم تُبنَ بعد
+     (ترتيب سكربتات مختلف) ننتظرها قليلًا ثم نلحق بالتنقل نفسه */
+  function mount() {
+    var tools = document.querySelector("header.site .qbk-theme-tools");
+    if (tools) { tools.appendChild(wrap); render(); return true; }
+    return false;
+  }
+  function mountFallback() {
+    var nav = document.querySelector("header.site .nav");
+    if (nav && !wrap.parentNode) { nav.appendChild(wrap); render(); }
+  }
+  if (!mount()) {
+    var tries = 0;
+    var iv = window.setInterval(function () {
+      if (mount() || ++tries >= 20) {
+        window.clearInterval(iv);
+        if (!wrap.parentNode) mountFallback();
+      }
+    }, 100);
+  }
 
   function onPermission(permission) {
     if (permission === "granted") {

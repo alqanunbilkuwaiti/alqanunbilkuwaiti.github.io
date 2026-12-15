@@ -1,20 +1,80 @@
 /* ============================================================
    القانون بالكويتي — وحدة مستقلة: إشعارات المواضيع الجديدة
    dev8-notify.css — تُربط مع assets/dev8-notify.js.
-   زر عائم فوق زر واتساب (جهة البداية)، هوية كحلي #0B2C4A /
-   ذهبي #C9A227، يعمل على الهاتف والحاسوب وبالوضعين الليلي
-   والنهاري عبر متغيرات site.css نفسها، دون لمس site.css.
+   علامة جرس بجانب علامتي تكبير الخط والإضاءة أقصى يسار
+   الترويسة (داخل .qbk-theme-tools)، بلا أي شريط عائم يمشي
+   مع الصفحة أو يغطي الكلام. الوقوف عليها يعرض تلميحًا صغيرًا
+   بمضمونها، والضغط يفعّل/يوقف الإشعارات.
    ============================================================ */
 
-.qbk-notify{
-  position:fixed;
-  inset-inline-start:20px;
-  bottom:92px; /* فوق زر واتساب العائم (60px + 20px) */
-  z-index:59;
+.qbk-bell-wrap{position:relative;display:inline-flex;flex:none}
+.qbk-bell-btn{position:relative}
+.qbk-bell-btn svg{width:21px;height:21px;flex:none}
+
+/* مفعّلة: علامة ذهبية صغيرة على الجرس + إطار ذهبي */
+.qbk-bell-wrap.is-on .qbk-bell-btn{border-color:var(--gold,#C9A227);color:var(--gold-2,#E3C766)}
+.qbk-bell-wrap.is-on .qbk-bell-btn::after{
+  content:"";
+  position:absolute;
+  top:6px;inset-inline-end:6px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold,#C9A227);
+  border:1.5px solid var(--navy,#0B2C4A);
+}
+
+/* التلميح الصغير عند الوقوف/التركيز */
+.qbk-bell-tip{
+  position:absolute;
+  top:calc(100% + 8px);
+  z-index:80;
+  width:max-content;
+  max-width:min(240px,72vw);
+  padding:6px 10px;
+  background:var(--navy,#0B2C4A);
+  color:#fff;
+  border:1px solid var(--gold,#C9A227);
+  border-radius:9px;
+  box-shadow:0 8px 20px rgba(7,30,51,.35);
+  font-family:"Cairo","Tajawal",sans-serif;
+  font-size:.74rem;
+  font-weight:600;
+  line-height:1.5;
+  text-align:center;
+  white-space:normal;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-3px);
+  transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  pointer-events:none;
+}
+/* الجرس أقصى اليسار عربيًا: يمتد التلميح يمينًا داخل الشاشة،
+   وأقصى اليمين إنجليزيًا: يمتد يسارًا */
+html[dir="rtl"] .qbk-bell-tip{left:0}
+html[dir="ltr"] .qbk-bell-tip{right:0}
+.qbk-bell-wrap:hover .qbk-bell-tip,
+.qbk-bell-wrap:focus-within .qbk-bell-tip{
+  opacity:1;visibility:visible;transform:translateY(0);
+}
+
+@media (max-width:560px){
+  .qbk-bell-btn svg{width:19px;height:19px}
+  .qbk-bell-tip{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .qbk-bell-tip{transition:none}
+}
+
+/* ---------- الشريط الثابت بنهاية الصفحة داخل التذييل ----------
+   بمنظره المعتاد (حبة كحلية بإطار ذهبي) لكنه ساكن في مكانه:
+   لا يظهر إلا إذا نزل الزائر لآخر الصفحة، ولا يغطي أي كلام. */
+.qbk-notify-bar{
   display:flex;
   align-items:center;
+  justify-content:center;
   gap:4px;
-  max-width:min(340px,calc(100vw - 110px));
+  width:fit-content;
+  max-width:calc(100% - 32px);
+  margin:14px auto 18px;
   background:var(--navy,#0B2C4A);
   color:#fff;
   border:1.5px solid var(--gold,#C9A227);
@@ -22,7 +82,8 @@
   box-shadow:0 10px 26px rgba(7,30,51,.35);
   font:inherit;
 }
-.qbk-notify-main{
+.qbk-notify-bar[hidden]{display:none}
+.qbk-notify-bar-main{
   display:flex;
   align-items:center;
   gap:9px;
@@ -40,16 +101,14 @@
   cursor:pointer;
   border-radius:999px;
 }
-.qbk-notify-main svg{
-  width:20px;height:20px;flex:none;color:var(--gold-2,#E3C766);
-}
-.qbk-notify-main .qbk-notify-state{
+.qbk-notify-bar-main svg{width:20px;height:20px;flex:none;color:var(--gold-2,#E3C766)}
+.qbk-notify-bar-state{
   display:block;
   font-weight:600;
   font-size:.78rem;
   color:var(--gold-2,#E3C766);
 }
-.qbk-notify-close{
+.qbk-notify-bar-close{
   flex:none;
   width:32px;height:32px;
   display:grid;place-items:center;
@@ -62,23 +121,15 @@
   cursor:pointer;
   opacity:.85;
 }
-.qbk-notify-close:hover{opacity:1;background:rgba(201,162,39,.22)}
-.qbk-notify-main:hover{background:rgba(201,162,39,.14)}
-.qbk-notify-main:focus-visible,
-.qbk-notify-close:focus-visible{
+.qbk-notify-bar-close:hover{opacity:1;background:rgba(201,162,39,.22)}
+.qbk-notify-bar-main:hover{background:rgba(201,162,39,.14)}
+.qbk-notify-bar-main:focus-visible,
+.qbk-notify-bar-close:focus-visible{
   outline:3px solid var(--gold,#C9A227);
   outline-offset:2px;
 }
-
-/* بعد التصغير: جرس فقط، بلا نص */
-.qbk-notify.is-mini .qbk-notify-text,
-.qbk-notify.is-mini .qbk-notify-close{display:none}
-.qbk-notify.is-mini .qbk-notify-main{padding:11px}
-.qbk-notify.is-mini{border-radius:50%}
-
-/* مفعّلة: علامة ذهبية صغيرة على الجرس */
-.qbk-notify.is-on .qbk-notify-bell{position:relative}
-.qbk-notify.is-on .qbk-notify-bell::after{
+.qbk-notify-bar.is-on .qbk-notify-bar-bell{position:relative}
+.qbk-notify-bar.is-on .qbk-notify-bar-bell::after{
   content:"";
   position:absolute;
   top:-2px;inset-inline-end:-2px;
@@ -86,15 +137,17 @@
   background:var(--gold,#C9A227);
   border:1.5px solid var(--navy,#0B2C4A);
 }
-
 @media (max-width:560px){
-  .qbk-notify{
-    inset-inline-start:16px;
-    bottom:84px; /* فوق زر واتساب المصغّر على الهاتف */
-    max-width:calc(100vw - 96px);
-  }
-  .qbk-notify-main{font-size:.86rem;padding-block:9px}
+  .qbk-notify-bar-main{font-size:.86rem;padding-block:9px}
 }
-@media (prefers-reduced-motion:reduce){
-  .qbk-notify{transition:none}
+
+/* هاتف: ثلاث علامات + همبرغر + الشعار في سطر واحد بلا تداخل */
+@media (max-width:560px){
+  header.site .nav{gap:8px}
+  header.site .brand{gap:8px}
+  header.site .brand .mark{width:36px;height:36px}
+  header.site .brand .b-name{font-size:.94rem}
+  header.site .nav-toggle{width:42px;height:42px;min-height:42px}
+  .qbk-theme-tools{gap:5px}
+  .qbk-theme-tools button{width:37px;height:37px;min-height:37px}
 }
