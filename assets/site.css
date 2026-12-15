@@ -925,3 +925,25 @@ html[data-qbk-lang-pending="en"] header.site nav.main{visibility:hidden}
   header.site nav.main a.btn-gold{color:#0B2C4A}
   header.site nav.main a.btn-gold:hover{background:var(--gold);color:#0B2C4A}
 }
+
+/* ===== تسجيل الدخول / مشترك جديد بالقائمة (2026-12-15) =====
+   بارزان بالذهبي ويفتحان بوابة القانون بالكويتي على التبويب المناسب.
+   الحاسوب: الشبكة 9 أعمدة (17 عنصرًا = 9+8 متوازنة بلا تراكم).
+   الهاتف: بأعلى القائمة المنسدلة حتى يظهرا فور فتحها. */
+@media (min-width:961px){
+  header.site nav.main{grid-template-columns:repeat(9,minmax(0,1fr))}
+  header.site nav.main a{font-size:.88rem}
+}
+header.site nav.main a.nav-auth{font-weight:800;border:1.5px solid var(--gold)}
+header.site nav.main a.nav-login{background:rgba(201,162,39,.14);color:#E3C766}
+header.site nav.main a.nav-login:hover{background:rgba(201,162,39,.28);color:#fff}
+header.site nav.main a.nav-register{background:var(--gold);color:#0B2C4A}
+header.site nav.main a.nav-register:hover{background:var(--gold-2,#E3C766);color:#0B2C4A}
+@media (max-width:960px){
+  header.site nav.main a.nav-auth{
+    justify-content:center;text-align:center;font-size:1.02rem;
+    padding:13px 10px;margin-top:10px;border-radius:11px;border-bottom:1.5px solid var(--gold);
+  }
+  header.site nav.main a.nav-login{order:-2}
+  header.site nav.main a.nav-register{order:-1}
+}

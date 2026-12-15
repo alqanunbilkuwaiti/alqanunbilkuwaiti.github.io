@@ -620,7 +620,11 @@
 
   bindAuth();
   bindTools();
-  setMode("login");
+  setMode(window.location.hash === "#register" ? "register" : "login");
+  if (window.location.hash === "#register" || window.location.hash === "#login") {
+    var authCardEl = el("authCard");
+    if (authCardEl) setTimeout(function () { authCardEl.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+  }
   initFirebase();
   loadFiles();
   renderPortal();
