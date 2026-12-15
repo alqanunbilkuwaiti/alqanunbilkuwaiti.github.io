@@ -107,10 +107,7 @@
     else footer.appendChild(box);
 
     /* التحميل الخارجي: لا رابط مكسور — يتحول للملف فور توفره */
-    var apk = "assets/app/alqanun-bilkuwaiti-v1.0.apk";
-    fetch(apk, { method: "HEAD" }).then(function (r) {
-      if (r.ok) { play.href = apk; play.setAttribute("download", ""); }
-    }).catch(function () { /* يبقى على قسم التطبيق */ });
+    /* أيقونة أندرويد تفتح قسم التطبيقين للاختيار بين الكامل والخفيف */
   }
 
   if (document.readyState === "loading") {

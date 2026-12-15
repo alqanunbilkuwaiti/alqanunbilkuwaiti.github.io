@@ -349,6 +349,11 @@
       .app-download .app-meta{color:var(--gold-2);font-weight:700;font-size:.92rem}
       .app-download-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#23190A;font-weight:800;border-radius:12px;padding:14px 24px;text-decoration:none;min-height:52px}
       .app-download-btn svg{width:22px;height:22px}
+      .app-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+      .app-option{border:1px solid rgba(201,162,39,.55);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+      .app-option h4{color:var(--gold-2);font-size:1.08rem;font-weight:800}
+      .app-option .app-download-btn{margin-top:auto;justify-content:center;text-align:center}
+      .app-download-btn-lite{background:transparent;color:var(--gold-2);border:1.5px solid var(--gold)}
       @media (max-width:560px){.app-download{padding:22px}.app-download-btn{width:100%;justify-content:center}}
 
       /* Consultation / contact */
