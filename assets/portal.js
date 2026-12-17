@@ -1,15 +1,4 @@
-/* ============================================================
-   بوابة القانون بالكويتي — منطق الحسابات والاشتراك والملفات
-   ------------------------------------------------------------
-   - التسجيل مجاني: بريد + كلمة مرور، أو عبر Google.
-   - الدفع عبر واتساب، والتفعيل يدوي من لوحة تحكم Firebase.
-   - الملف الكامل يظهر فقط للمشترك الفعّال غير المنتهي؛
-     المعاينة (الصفحة الأولى) ظاهرة للجميع.
-   - السعر والمدة يُحدَّدان لاحقًا بقرار المستخدم — لا يوجد
-     أي سعر أو مدة أو حصة في هذا الملف.
-   - إن لم تُضبط إعدادات Firebase بعد (assets/firebase-config.js)،
-     تعمل البوابة في وضع «قريبًا» دون أي خطأ للزائر.
-   ============================================================ */
+/* بوابة القانون بالكويتي */
 (function () {
   "use strict";
 
@@ -19,7 +8,7 @@
       authLoginTab: "تسجيل الدخول",
       authRegisterTab: "إنشاء حساب",
       authTitle: "حسابك في البوابة",
-      authTitleSub: "سجّل مجانًا — الاشتراك يُفعَّل بعد الدفع عبر واتساب.",
+      authTitleSub: "سجّل حسابك واستمتع بمزايا بوابة القانون بالكويتي.",
       authNameLabel: "الاسم الكامل",
       authNamePh: "اكتب اسمك الكامل",
       authEmailLabel: "البريد الإلكتروني",
@@ -32,7 +21,7 @@
       authOr: "أو",
       authReset: "نسيت كلمة المرور؟",
       authResetSent: "أرسلنا رابط إعادة التعيين إلى بريدك — تفقد صندوق الوارد.",
-      authComingSoon: "التسجيل يفتح قريبًا — جارٍ تجهيز الحسابات، ويمكنك حجز مكانك بالاشتراك عبر واتساب.",
+      authComingSoon: "للاشتراك أو الاستفسار راسلنا واتساب.",
       authErrorDefault: "حدث خطأ — حاول مرة أخرى.",
       errEmailInUse: "هذا البريد مسجَّل من قبل — جرّب تسجيل الدخول.",
       errWeakPass: "كلمة المرور ضعيفة — 6 أحرف على الأقل.",
@@ -51,17 +40,17 @@
       subExpired: "انتهى الاشتراك",
       subUnknown: "—",
       acctLogout: "تسجيل الخروج",
-      subPriceTbd: "الاشتراك: السعر والمدة يُحدَّدان لاحقًا — سجّل حسابك الآن وسيصلك الخبر فور تحديدهما.",
+      subPriceTbd: "مزايا الاشتراك: الاطلاع الكامل على ملفات البوابة وأحكام التمييز.",
       subWaBtn: "اشترك عبر واتساب",
-      subWaNote: "ادفع عبر واتساب، وسيُفعَّل اشتراكك على حسابك بعد تأكيد الدفع.",
+      subWaNote: "للاشتراك راسلنا واتساب.",
       previewShow: "معاينة",
       previewHide: "إخفاء المعاينة",
       fullBtn: "الملف الكامل",
-      lockedNote: "الملف الكامل للمشتركين فقط — اشترك عبر واتساب وسيُفعَّل حسابك بعد الدفع.",
-      latestEmpty: "لا توجد إضافات بعد — أول دفعة من الملفات قيد التجهيز والمراجعة.",
+      lockedNote: "الملف الكامل للمشتركين.",
+      latestEmpty: "مذكرات وصيغ وأحكام من واقع العمل القانوني في الكويت، مع معاينة للصفحة الأولى والملف الكامل للمشتركين.",
       gridEmpty: "لا توجد ملفات مطابقة لبحثك في هذا التصنيف.",
-      comingSoonFiles: "قريبًا — الملفات قيد التجهيز والمراجعة",
-      comingSoonFilesText: "نجهّز الآن أول دفعة من المذكرات والصيغ — منسقة ومتحققة — وستظهر هنا فور اعتمادها. سجّل حسابك الآن ليصلك الخبر.",
+      comingSoonFiles: "مكتبة المذكرات والصيغ والأحكام",
+      comingSoonFilesText: "تصفّح المعاينة، والملف الكامل بصيغة Word للمشتركين. للاشتراك راسلنا واتساب.",
       portalTitle: "بوابة القانون بالكويتي",
       portalSub: "مكتبة المذكرات والصيغ القانونية",
       portalDesc: "مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت — منسقة وجاهزة للاستخدام، مع معاينة مجانية للصفحة الأولى والملف الكامل للمشتركين.",
@@ -74,11 +63,11 @@
       portalTypeLabel: "النوع:",
       portalTypeAll: "كل الأنواع",
       latestTitle: "أحدث الإضافات",
-      latestDesc: "أحدث الملفات التي أُضيفت إلى البوابة.",
+      latestDesc: "مذكرات وصيغ وأحكام مختارة.",
       portalFilesTitle: "ملفات البوابة",
-      portalNoteTitle: "كيف تعمل البوابة؟",
-      portalNote1: "سجّل حسابًا مجانيًا، وتصفّح الملفات ومعاينة الصفحة الأولى مجانًا.",
-      portalNote2: "للملف الكامل: اشترك عبر واتساب، وسيُفعَّل اشتراكك على حسابك بعد تأكيد الدفع.",
+      portalNoteTitle: "مزايا البوابة",
+      portalNote1: "معاينة الصفحة الأولى من كل ملف.",
+      portalNote2: "الملف الكامل والاطلاع الكامل على أحكام التمييز للمشتركين.",
       portalNote3: "الملفات بصيغة Word قابلة للتعديل وجاهزة للاستخدام.",
       portalNote4: "المحتوى توعية عامة وليس استشارة قانونية.",
       waMsgSub: "مرحبًا، أرغب في الاشتراك في بوابة القانون بالكويتي.",
@@ -90,7 +79,7 @@
       authLoginTab: "Log in",
       authRegisterTab: "Create account",
       authTitle: "Your portal account",
-      authTitleSub: "Register for free — your subscription is activated after payment via WhatsApp.",
+      authTitleSub: "Create your account and enjoy the portal benefits.",
       authNameLabel: "Full name",
       authNamePh: "Type your full name",
       authEmailLabel: "Email address",
@@ -103,7 +92,7 @@
       authOr: "or",
       authReset: "Forgot your password?",
       authResetSent: "We sent a password-reset link to your email — check your inbox.",
-      authComingSoon: "Registration opens soon — accounts are being prepared; you can reserve your place by subscribing via WhatsApp.",
+      authComingSoon: "Message us on WhatsApp to subscribe or ask a question.",
       authErrorDefault: "Something went wrong — please try again.",
       errEmailInUse: "This email is already registered — try logging in.",
       errWeakPass: "Password is too weak — at least 6 characters.",
@@ -122,17 +111,17 @@
       subExpired: "Subscription expired",
       subUnknown: "—",
       acctLogout: "Log out",
-      subPriceTbd: "Subscription: price and duration will be set later — register your account now and you will be notified as soon as they are set.",
+      subPriceTbd: "Subscriber benefits: full access to the portal files and cassation judgments.",
       subWaBtn: "Subscribe via WhatsApp",
-      subWaNote: "Pay via WhatsApp, and your subscription will be activated on your account after payment is confirmed.",
+      subWaNote: "Message us on WhatsApp to subscribe.",
       previewShow: "Preview",
       previewHide: "Hide preview",
       fullBtn: "Full file",
-      lockedNote: "The full file is for subscribers only — subscribe via WhatsApp and your account will be activated after payment.",
-      latestEmpty: "No additions yet — the first batch of files is being prepared and reviewed.",
+      lockedNote: "The full file is for subscribers.",
+      latestEmpty: "Memos, forms and judgments from real legal practice in Kuwait, with a first-page preview and the full file for subscribers.",
       gridEmpty: "No files match your search in this category.",
-      comingSoonFiles: "Coming soon — files are being prepared and reviewed",
-      comingSoonFilesText: "We are preparing the first batch of memos and forms — formatted and verified — and they will appear here as soon as they are approved. Register your account now to be notified.",
+      comingSoonFiles: "Library of Memos, Forms and Judgments",
+      comingSoonFilesText: "Browse the preview; the full Word file is for subscribers. Message us on WhatsApp to subscribe.",
       portalTitle: "Al-Qanun Bil-Kuwaiti Portal",
       portalSub: "Library of Legal Memos and Forms",
       portalDesc: "Memos, petitions, bundles and judgments from real legal practice in Kuwait — formatted and ready to use, with a free preview of the first page and the full file for subscribers.",
@@ -145,11 +134,11 @@
       portalTypeLabel: "Type:",
       portalTypeAll: "All types",
       latestTitle: "Latest additions",
-      latestDesc: "The newest files added to the portal.",
+      latestDesc: "Selected memos, forms and judgments.",
       portalFilesTitle: "Portal files",
-      portalNoteTitle: "How does the portal work?",
-      portalNote1: "Register a free account, browse the files and preview the first page for free.",
-      portalNote2: "For the full file: subscribe via WhatsApp, and your subscription will be activated on your account after payment is confirmed.",
+      portalNoteTitle: "Portal benefits",
+      portalNote1: "Preview the first page of every file.",
+      portalNote2: "The full file and full access to cassation judgments for subscribers.",
       portalNote3: "Files are editable Word documents, ready to use.",
       portalNote4: "Content is general legal awareness, not legal advice.",
       waMsgSub: "Hello, I would like to subscribe to the Al-Qanun Bil-Kuwaiti Portal.",
@@ -168,7 +157,7 @@
     { id: "labor", ar: "عمالي", en: "Labour" },
     { id: "admin", ar: "إداري", en: "Administrative" },
     { id: "realestate", ar: "عقاري", en: "Real Estate" },
-    { id: "unclassified", ar: "غير مصنف", en: "Unclassified" }
+    { id: "unclassified", ar: "أخرى", en: "Other" }
   ];
   var PORTAL_TYPES = [
     { id: "all", ar: "كل الأنواع", en: "All types" },
@@ -181,8 +170,7 @@
     { id: "contract", ar: "عقد", en: "Contract" }
   ];
 
-  /* ملفات البوابة: تُحمَّل من مجموعة portalFiles في Firestore عند ضبط
-     Firebase؛ والقائمة المحلية فارغة حتى تُنشر أول دفعة معتمدة. */
+  /* ملفات البوابة */
   var LOCAL_PORTAL_FILES = [];
 
   var WA_INTL = "96551795131";

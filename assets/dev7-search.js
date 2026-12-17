@@ -285,15 +285,16 @@
   /* تحليل أحكام judgments.html من نص الصفحة نفسها (بيانات الموقع) */
   function parseJudgments(html) {
     var out = [];
-    var re = /appealNo:\s*"([^"]+)"[\s\S]*?year:\s*"([^"]+)"[\s\S]*?chamberAr:\s*"([^"]*)"[\s\S]*?chamberEn:\s*"([^"]*)"[\s\S]*?session:\s*"([^"]*)"[\s\S]*?principleAr:\s*"([^"]*)"[\s\S]*?principleEn:\s*"([^"]*)"[\s\S]*?sourceUrl:\s*"([^"]*)"[\s\S]*?keywords:\s*"([^"]*)"/g;
+    var re = /appealNo:\s*"([^"]+)"[\s\S]*?year:\s*"([^"]+)"[\s\S]*?chamberAr:\s*"([^"]*)"[\s\S]*?chamberEn:\s*"([^"]*)"[\s\S]*?session:\s*"([^"]*)"[\s\S]*?previewAr:\s*"([^"]*)"[\s\S]*?previewEn:\s*"([^"]*)"[\s\S]*?principleAr:\s*"([^"]*)"[\s\S]*?principleEn:\s*"([^"]*)"[\s\S]*?sourceUrl:\s*"([^"]*)"[\s\S]*?keywords:\s*"([^"]*)"/g;
     var m;
     while ((m = re.exec(html || "")) !== null) {
-      var anchor = (m[8].split("#")[1] || "");
+      var anchor = (m[10].split("#")[1] || "");
       out.push({
         appealNo: m[1], year: m[2], chamberAr: m[3], chamberEn: m[4],
-        session: m[5], principleAr: m[6], principleEn: m[7],
-        sourceUrl: m[8], sourceAnchor: anchor, keywords: m[9],
-        hay: normalize([m[1], m[2], m[3], m[4], m[6], m[7], m[9]].join(" "))
+        session: m[5], previewAr: m[6], previewEn: m[7],
+        principleAr: m[8], principleEn: m[9],
+        sourceUrl: m[10], sourceAnchor: anchor, keywords: m[11],
+        hay: normalize([m[1], m[2], m[3], m[4], m[6], m[7], m[11]].join(" "))
       });
     }
     return out;
@@ -440,9 +441,9 @@
     ar: {
       hint: "ابحث بكلماتك اليومية، مثل: معاشي تأخر، فصلوني، شيك مرتجع، أجار الشقة…",
       topics: "موضوعات ذات صلة", articles: "مواد من عارض القوانين",
-      judgments: "حكم تمييز منشور على الموقع",
+      judgments: "أحكام التمييز",
       article: "المادة", readArticle: "نص المادة في العارض",
-      relatedTopic: "الموضوع المرتبط", judgmentLink: "الحكم المنشور",
+      relatedTopic: "الموضوع المرتبط", judgmentLink: "حكم التمييز",
       appeal: "الطعن رقم", ofYear: "لسنة",
       faqsAbout: "أسئلة شائعة عن", libraryAbout: "في المكتبة القانونية عن",
       searching: "جارٍ البحث في الموضوعات والمواد…"
@@ -450,9 +451,9 @@
     en: {
       hint: "Search in your everyday words, e.g. my pay is late, I was fired, bounced cheque, flat rent…",
       topics: "Related topics", articles: "Articles from the Law Viewer",
-      judgments: "Cassation judgment published on the site",
+      judgments: "Cassation judgments",
       article: "Article", readArticle: "Article text in the viewer",
-      relatedTopic: "Related topic", judgmentLink: "Published judgment",
+      relatedTopic: "Related topic", judgmentLink: "Cassation judgment",
       appeal: "Appeal No.", ofYear: "of",
       faqsAbout: "FAQs about", libraryAbout: "In the Legal Library:",
       searching: "Searching topics and articles…"
@@ -549,8 +550,14 @@
   function articleUrl(lawId, slug) {
     return "law.html?law=" + encodeURIComponent(lawId) + "#art-" + encodeURIComponent(slug);
   }
+  function fullAccess() {
+    try {
+      var st = JSON.parse(window.localStorage.getItem("qbk-auth-nav") || "null");
+      return !!(st && (st.isAdmin || st.status === "active"));
+    } catch (e) { return false; }
+  }
   function render(raw, data) {
-    var t = T(), en = lang() === "en";
+    var t = T(), en = lang() === "en", full = fullAccess();
     if (!data) { extra.innerHTML = ""; return; }
     var html = "";
 
@@ -613,8 +620,9 @@
           esc(t.appeal + " " + j.appealNo + " " + t.ofYear + " " + j.year +
               " — " + (en ? j.chamberEn : j.chamberAr)) + "</a>" +
           '<p class="dev7-snippet"' + (en ? "" : ' lang="ar" dir="rtl"') + ">" +
-          esc(en ? j.principleEn : j.principleAr) + "</p>" +
-          (j.sourceUrl
+          esc(full ? (en ? j.principleEn : j.principleAr)
+                   : (en ? j.previewEn : j.previewAr)) + "</p>" +
+          (full && j.sourceUrl
             ? '<div class="dev7-chips"><a class="dev7-chip" href="' + esc(j.sourceUrl) + '">' +
               esc(t.relatedTopic) + "</a></div>"
             : "") +

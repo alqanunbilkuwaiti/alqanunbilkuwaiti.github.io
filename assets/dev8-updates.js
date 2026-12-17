@@ -187,10 +187,10 @@
   var STR = {
     ar: {
       docTitle: "جديد التشريعات — القانون بالكويتي",
-      metaDesc: "أحدث القوانين والتعديلات المتاحة في المكتبة القانونية لموقع القانون بالكويتي، مرتبة من الأحدث، مع روابط لعارض المواد وملفات النصوص الكاملة.",
+      metaDesc: "أحدث القوانين والتعديلات الكويتية، مرتبة من الأحدث، مع روابط لعارض المواد وملفات النصوص الكاملة.",
       navLabel: "جديد التشريعات",
       title: "جديد التشريعات",
-      lead: "أحدث القوانين والتعديلات المتاحة في مكتبتنا القانونية، مرتبة من الأحدث إلى الأقدم. اضغط «عارض المواد» لقراءة النص مادةً مادة، أو «النص الكامل (PDF)» للاطلاع على الملف كاملًا.",
+      lead: "أحدث القوانين والتعديلات الكويتية، مرتبة من الأحدث إلى الأقدم. اضغط «عارض المواد» لقراءة النص مادةً مادة، أو «النص الكامل (PDF)» للاطلاع على الملف كاملًا.",
       searchPh: "ابحث برقم القانون أو موضوعه…",
       searchLabel: "بحث في جديد التشريعات",
       yearLabel: "السنة", allYears: "كل السنوات",
@@ -199,14 +199,14 @@
       count: function (n) { return "عدد النتائج: " + n; },
       empty: "لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى أو أعد ضبط المرشحات.",
       viewer: "عارض المواد", pdf: "النص الكامل (PDF)", library: "المكتبة القانونية",
-      footNote: "النصوص المعروضة هي المتاحة في مكتبتنا القانونية من المصادر الرسمية، ويُرجع دائمًا إلى الجريدة الرسمية «الكويت اليوم» والجهة المصدرة للتحقق من النص النهائي وتاريخ النفاذ. المحتوى توعية قانونية عامة وليس استشارة قانونية."
+      footNote: "يُرجع دائمًا إلى الجريدة الرسمية «الكويت اليوم» والجهة المصدرة للتحقق من النص النهائي وتاريخ النفاذ. المحتوى توعية قانونية عامة وليس استشارة قانونية."
     },
     en: {
       docTitle: "Latest Legislation — Alqanun Balkuwaiti",
-      metaDesc: "The latest laws and amendments available in the legal library of Alqanun Balkuwaiti, newest first, with links to the article viewer and the full-text files.",
+      metaDesc: "The latest Kuwaiti laws and amendments, newest first, with links to the article viewer and the full-text files.",
       navLabel: "Latest Legislation",
       title: "Latest Legislation",
-      lead: "The latest laws and amendments available in our legal library, ordered from newest to oldest. Open the article viewer to read the text article by article, or the full text (PDF) to see the complete file.",
+      lead: "The latest Kuwaiti laws and amendments, ordered from newest to oldest. Open the article viewer to read the text article by article, or the full text (PDF) to see the complete file.",
       searchPh: "Search by law number or subject…",
       searchLabel: "Search latest legislation",
       yearLabel: "Year", allYears: "All years",
@@ -215,7 +215,7 @@
       count: function (n) { return n + (n === 1 ? " result" : " results"); },
       empty: "No results match your search. Try another word or reset the filters.",
       viewer: "Article viewer", pdf: "Full text (PDF)", library: "Legal library",
-      footNote: "The texts shown are those available in our legal library from official sources; always refer to the Official Gazette «Kuwait Al-Youm» and the issuing authority to verify the final text and its entry into force. The content is general legal awareness, not legal advice."
+      footNote: "Always refer to the Official Gazette «Kuwait Al-Youm» and the issuing authority to verify the final text and its entry into force. The content is general legal awareness, not legal advice."
     }
   };
 

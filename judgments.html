@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="أحكام تمييز مختارة من محكمة التمييز الكويتية كما وردت منشورة ضمن موضوعات القانون بالكويتي — بحث بالمبدأ ورقم الطعن والسنة والدائرة." />
+    <meta name="description" content="مبادئ أحكام محكمة التمييز الكويتية برقم الطعن وسنته والدائرة — نبذة لكل حكم، والاطلاع الكامل للمشتركين." />
     <!-- SEO: canonical + Open Graph + Twitter -->
     <link rel="canonical" href="https://alqanunbilkuwaiti.github.io/judgments.html" />
     <meta property="og:title" content="أحكام تمييز مختارة — القانون بالكويتي" />
-    <meta property="og:description" content="أحكام تمييز مختارة من محكمة التمييز الكويتية كما وردت منشورة ضمن موضوعات القانون بالكويتي — بحث بالمبدأ ورقم الطعن والسنة والدائرة." />
+    <meta property="og:description" content="مبادئ أحكام محكمة التمييز الكويتية برقم الطعن وسنته والدائرة — نبذة لكل حكم، والاطلاع الكامل للمشتركين." />
     <meta property="og:url" content="https://alqanunbilkuwaiti.github.io/judgments.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="القانون بالكويتي" />
@@ -16,7 +16,7 @@
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="أحكام تمييز مختارة — القانون بالكويتي" />
-    <meta name="twitter:description" content="أحكام تمييز مختارة من محكمة التمييز الكويتية كما وردت منشورة ضمن موضوعات القانون بالكويتي — بحث بالمبدأ ورقم الطعن والسنة والدائرة." />
+    <meta name="twitter:description" content="مبادئ أحكام محكمة التمييز الكويتية برقم الطعن وسنته والدائرة — نبذة لكل حكم، والاطلاع الكامل للمشتركين." />
 
     <link rel="icon" href="data:," />
     <title>أحكام تمييز مختارة — القانون بالكويتي</title>
@@ -64,6 +64,12 @@
       .judg-note{margin-top:22px;background:var(--gold-soft);border:1px solid var(--line-strong);
         border-inline-start:4px solid var(--gold);border-radius:12px;padding:16px 18px}
       .judg-note p{color:var(--ink-soft);text-align:justify;text-justify:inter-word;text-align-last:start}
+      .judg-preview{font-size:1.05rem;text-align:justify;text-justify:inter-word;text-align-last:start}
+      .judg-locked{margin-top:16px;background:var(--gold-soft);border:1px solid var(--line-strong);
+        border-inline-start:4px solid var(--gold);border-radius:12px;padding:16px 18px}
+      .judg-locked p{color:var(--ink);font-weight:700;margin:0 0 12px}
+      .judg-locked .judg-actions{display:flex;flex-wrap:wrap;gap:10px}
+      .judg-locked .btn{min-height:46px}
       @media (max-width:560px){.judg-field,.judg-clear{flex:1 1 100%}}
     </style>
   <link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#0B2C4A" /><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />    <link rel="stylesheet" href="assets/dev8-notify.css?v=20261215p" />
@@ -138,13 +144,13 @@
         <div class="wrap">
           <div class="sec-head">
             <h2 id="judgmentsTitle" data-j-i18n="title">أحكام تمييز مختارة</h2>
-            <p data-j-i18n="desc">مبادئ من أحكام محكمة التمييز الكويتية كما وردت منشورة ضمن موضوعات موقعنا — برقم الطعن وسنته والدائرة وتاريخ الجلسة، مع رابط الموضوع الذي ورد فيه الحكم.</p>
+            <p data-j-i18n="desc">مبادئ من أحكام محكمة التمييز الكويتية — برقم الطعن وسنته والدائرة وتاريخ الجلسة. نبذة لكل حكم، والاطلاع الكامل للمشتركين.</p>
           </div>
 
           <!-- بحث وتصفية -->
           <form class="judg-search" id="judgSearch" role="search">
             <div class="judg-field judg-field-wide">
-              <label for="judgQ" data-j-i18n="qLabel">ابحث بالمبدأ أو كلمة منه</label>
+              <label for="judgQ" data-j-i18n="qLabel">ابحث بالموضوع أو كلمة منه</label>
               <input id="judgQ" type="search" autocomplete="off"
                      placeholder="مثال: أمر أداء، دين مؤجل…" data-j-i18n-ph="qPh" />
             </div>
@@ -165,10 +171,10 @@
           <p class="judg-count" id="judgCount" role="status" aria-live="polite"></p>
 
           <div id="judgList"></div>
-          <p class="judg-empty" id="judgEmpty" hidden data-j-i18n="empty">لا توجد أحكام مطابقة لبحثك في المنشور حاليًا على الموقع. جرّب كلمة أعم أو امسح البحث.</p>
+          <p class="judg-empty" id="judgEmpty" hidden data-j-i18n="empty">لا توجد أحكام مطابقة لبحثك. جرّب كلمة أعم أو امسح البحث.</p>
 
           <div class="judg-note">
-            <p data-j-i18n="note">هذه الصفحة تجمع فقط أحكام التمييز المنشورة أصلًا ضمن موضوعات الموقع، وتُحدَّث كلما نشرنا موضوعًا جديدًا يستند إلى حكم تمييز. المحتوى توعية قانونية عامة وليس استشارة قانونية، ولكل قضية ظروفها الخاصة.</p>
+            <p data-j-i18n="note">المحتوى توعية قانونية عامة وليس استشارة قانونية، ولكل قضية ظروفها الخاصة.</p>
           </div>
         </div>
       </section>
@@ -247,19 +253,10 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261217a"></script>
-    <script src="assets/auth-nav.js?v=20261216b" defer></script>
+    <script src="assets/site.js?v=20261217b"></script>
+    <script src="assets/auth-nav.js?v=20261217b" defer></script>
       <script>
-    /* ============================================================
-       أحكام تمييز مختارة — بيانات وبحث
-       ------------------------------------------------------------
-       البيانات أدناه مأخوذة فقط من أحكام منشورة أصلًا على الموقع
-       (deploy/topics.html وdeploy/assets/site.js) حتى 2026-12-14.
-       البحث الفعلي في الملفات الثلاثة (index/topics/site.js) وجد
-       حكم تمييز واحدًا برقم طعن صريح، فهذا هو العدد الفعلي الآن.
-       لا تُضاف أحكام من أي أرشيف غير معتمد للنشر؛ يُضاف الحكم هنا
-       فقط بعد نشره ضمن موضوع على الموقع، مع رابط ذلك الموضوع.
-       ============================================================ */
+    /* أحكام التمييز — نبذة للزائر والاطلاع الكامل للمشتركين */
     (function () {
       "use strict";
       var JUDGMENTS = [
@@ -269,10 +266,12 @@
           chamberAr: "مدني",
           chamberEn: "Civil",
           session: "26/11/2001",
+          previewAr: "أمر الأداء والدين المؤجل الذي لم يحل أجله: متى يصلح أمر الأداء طريقًا للمطالبة بالدين ومتى لا يصلح؟",
+          previewEn: "Payment orders and a deferred debt that is not yet due: when is a payment order the right route to claim a debt, and when is it not?",
           principleAr: "الدين المؤجل الذي لم يحل أجله لا يُطالب به بأمر أداء بل بدعوى عادية.",
           principleEn: "A deferred debt that is not yet due cannot be claimed by payment order; it must be claimed by an ordinary action.",
-          contextAr: "ورد في موضوع المادة 166 من قانون المرافعات المدنية والتجارية (المرسوم بقانون رقم 38 لسنة 1980) عن شروط أمر الأداء: أن يكون حق الدائن ثابتًا بالكتابة وحال الأداء ومعين المقدار.",
-          contextEn: "Cited in the topic on Article 166 of the Civil and Commercial Procedures Law (Decree-Law No. 38 of 1980) on payment-order conditions: the creditor's right must be established in writing, presently due, and of a determined amount.",
+          contextAr: "المادة 166 من قانون المرافعات المدنية والتجارية (المرسوم بقانون رقم 38 لسنة 1980) — شروط أمر الأداء: أن يكون حق الدائن ثابتًا بالكتابة وحال الأداء ومعين المقدار.",
+          contextEn: "Article 166 of the Civil and Commercial Procedures Law (Decree-Law No. 38 of 1980) — payment-order conditions: the creditor's right must be established in writing, presently due, and of a determined amount.",
           sourceUrl: "topics.html#art166ProcTitle",
           keywords: "أمر أداء دين مؤجل حال الأداء مرافعات مادة 166 payment order deferred debt article 166 procedures"
         }
@@ -283,8 +282,8 @@
           docTitle: "أحكام تمييز مختارة — القانون بالكويتي",
           navJudgments: "أحكام التمييز",
           title: "أحكام تمييز مختارة",
-          desc: "مبادئ من أحكام محكمة التمييز الكويتية كما وردت منشورة ضمن موضوعات موقعنا — برقم الطعن وسنته والدائرة وتاريخ الجلسة، مع رابط الموضوع الذي ورد فيه الحكم.",
-          qLabel: "ابحث بالمبدأ أو كلمة منه",
+          desc: "مبادئ من أحكام محكمة التمييز الكويتية — برقم الطعن وسنته والدائرة وتاريخ الجلسة. نبذة لكل حكم، والاطلاع الكامل للمشتركين.",
+          qLabel: "ابحث بالموضوع أو كلمة منه",
           qPh: "مثال: أمر أداء، دين مؤجل…",
           noLabel: "رقم الطعن",
           yearLabel: "السنة",
@@ -292,23 +291,26 @@
           allYears: "كل السنوات",
           allChambers: "كل الدوائر",
           clear: "مسح البحث",
-          empty: "لا توجد أحكام مطابقة لبحثك في المنشور حاليًا على الموقع. جرّب كلمة أعم أو امسح البحث.",
-          note: "هذه الصفحة تجمع فقط أحكام التمييز المنشورة أصلًا ضمن موضوعات الموقع، وتُحدَّث كلما نشرنا موضوعًا جديدًا يستند إلى حكم تمييز. المحتوى توعية قانونية عامة وليس استشارة قانونية، ولكل قضية ظروفها الخاصة.",
+          empty: "لا توجد أحكام مطابقة لبحثك. جرّب كلمة أعم أو امسح البحث.",
+          note: "المحتوى توعية قانونية عامة وليس استشارة قانونية، ولكل قضية ظروفها الخاصة.",
           appeal: "الطعن رقم",
           ofYear: "لسنة",
           chamber: "الدائرة",
           session: "جلسة",
           principle: "المبدأ:",
-          source: "الموضوع الذي ورد فيه الحكم على موقعنا ←",
-          countOne: "حكم واحد منشور على الموقع حتى الآن",
-          countSome: function (n, total) { return "عرض " + n + " من " + total + " من الأحكام المنشورة على الموقع"; }
+          source: "الموضوع المرتبط بالحكم ←",
+          preview: "نبذة:",
+          locked: "الاطلاع الكامل على هذا الحكم للمشتركين.",
+          subscribe: "اشترك عبر واتساب",
+          login: "تسجيل الدخول",
+          countSome: function (n, total) { return "عرض " + n + " من " + total + " من الأحكام"; }
         },
         en: {
           docTitle: "Selected Cassation Judgments — Alqanun Balkuwaiti",
           navJudgments: "Cassation Judgments",
           title: "Selected Cassation Judgments",
-          desc: "Principles from Kuwaiti Court of Cassation judgments as already published within our site topics — with appeal number, year, chamber and session date, and a link to the topic citing the judgment.",
-          qLabel: "Search by principle or a word from it",
+          desc: "Principles from Kuwaiti Court of Cassation judgments — with appeal number, year, chamber and session date. A summary of each judgment, with full access for subscribers.",
+          qLabel: "Search by subject or a word from it",
           qPh: "e.g. payment order, deferred debt…",
           noLabel: "Appeal number",
           yearLabel: "Year",
@@ -316,16 +318,19 @@
           allYears: "All years",
           allChambers: "All chambers",
           clear: "Clear search",
-          empty: "No judgments match your search among those currently published on the site. Try a broader word or clear the search.",
-          note: "This page collects only cassation judgments already published within the site's topics, and is updated whenever we publish a new topic based on a cassation judgment. Content is general legal awareness, not legal advice; every case has its own circumstances.",
+          empty: "No judgments match your search. Try a broader word or clear the search.",
+          note: "Content is general legal awareness, not legal advice; every case has its own circumstances.",
           appeal: "Appeal No.",
           ofYear: "of",
           chamber: "Chamber:",
           session: "Session",
           principle: "Principle:",
-          source: "Topic citing this judgment on our site →",
-          countOne: "One judgment published on the site so far",
-          countSome: function (n, total) { return "Showing " + n + " of " + total + " judgments published on the site"; }
+          source: "Related topic →",
+          preview: "Summary:",
+          locked: "Full access to this judgment is for subscribers.",
+          subscribe: "Subscribe via WhatsApp",
+          login: "Log in",
+          countSome: function (n, total) { return "Showing " + n + " of " + total + " judgments"; }
         }
       };
       function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
@@ -387,7 +392,14 @@
         return true;
       }
 
+      function fullAccess() {
+        try {
+          var st = JSON.parse(window.localStorage.getItem("qbk-auth-nav") || "null");
+          return !!(st && (st.isAdmin || st.status === "active"));
+        } catch (e) { return false; }
+      }
       function render() {
+        var full = fullAccess();
         var rows = JUDGMENTS.filter(matches);
         listEl.innerHTML = rows.map(function (j) {
           var en = lang() === "en";
@@ -397,21 +409,31 @@
             "</div><div>" +
             "<h3>" + esc(t("appeal")) + " " + esc(j.appealNo) + " " + esc(t("ofYear")) + " " + esc(j.year) +
               " — " + esc(en ? j.chamberEn : j.chamberAr) + "</h3>" +
-            '<blockquote class="judg-principle"><strong>' + esc(t("principle")) + "</strong> " +
-              esc(en ? j.principleEn : j.principleAr) + "</blockquote>" +
-            '<p class="art61-simple">' + esc(en ? j.contextEn : j.contextAr) + "</p>" +
+            (full
+              ? '<blockquote class="judg-principle"><strong>' + esc(t("principle")) + "</strong> " +
+                  esc(en ? j.principleEn : j.principleAr) + "</blockquote>" +
+                '<p class="art61-simple">' + esc(en ? j.contextEn : j.contextAr) + "</p>"
+              : '<p class="judg-preview"><strong>' + esc(t("preview")) + "</strong> " +
+                  esc(en ? j.previewEn : j.previewAr) + "</p>") +
             '<div class="judg-meta">' +
               "<span>" + esc(t("appeal")) + " " + esc(j.appealNo) + "</span>" +
               "<span>" + esc(t("ofYear")) + " " + esc(j.year) + "</span>" +
               "<span>" + esc(t("chamber")) + " " + esc(en ? j.chamberEn : j.chamberAr) + "</span>" +
               '<span>' + esc(t("session")) + ' <bdi dir="ltr">' + esc(j.session) + "</bdi></span>" +
             "</div>" +
-            '<p class="judg-source"><a href="' + esc(j.sourceUrl) + '">' + esc(t("source")) + "</a></p>" +
+            (full
+              ? '<p class="judg-source"><a href="' + esc(j.sourceUrl) + '">' + esc(t("source")) + "</a></p>"
+              : '<div class="judg-locked"><p>' + esc(t("locked")) + "</p>" +
+                '<div class="judg-actions">' +
+                '<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/96551795131?text=' +
+                  encodeURIComponent(en ? "Hello, I would like to subscribe to Alqanun Balkuwaiti." : "مرحبًا، أرغب في الاشتراك في القانون بالكويتي.") +
+                  '">' + esc(t("subscribe")) + "</a>" +
+                '<a class="btn btn-outline-navy" href="portal.html#login">' + esc(t("login")) + "</a>" +
+                "</div></div>") +
             "</div></article>";
         }).join("");
         emptyEl.hidden = rows.length > 0;
-        countEl.textContent = (rows.length === JUDGMENTS.length && JUDGMENTS.length === 1)
-          ? t("countOne") : t("countSome")(rows.length, JUDGMENTS.length);
+        countEl.textContent = t("countSome")(rows.length, JUDGMENTS.length);
       }
 
       function applyTexts() {
@@ -434,6 +456,7 @@
       });
       document.getElementById("judgSearch").addEventListener("submit", function (e) { e.preventDefault(); });
 
+      document.addEventListener("qbk-auth-changed", render);
       applyTexts();
       /* يتبع تبديل لغة الموقع؛ ويصحح عنوان الصفحة بعد site.js
          الذي لا يعرف صفحة judgments بعد */

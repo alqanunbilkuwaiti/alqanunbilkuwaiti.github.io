@@ -281,8 +281,8 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261217a"></script>
-    <script src="assets/auth-nav.js?v=20261216b" defer></script>
+    <script src="assets/site.js?v=20261217b"></script>
+    <script src="assets/auth-nav.js?v=20261217b" defer></script>
 
     <script src="assets/laws-data.js?v=20261215k"></script>
     <script>
@@ -293,21 +293,21 @@
           index:'فهرس المواد',article:'المادة',copy:'نسخ المادة',copied:'تم النسخ ✓',copyFail:'تعذر النسخ',
           articles:'مادة',shown:'معروضة',none:'لا توجد مواد مطابقة لبحثك في هذا القانون.',
           related:'مواد ذات صلة:',prev:'السابق',next:'التالي',
-          cmpBtn:'مقارنة المادة قبل التعديل وبعده',cmpTitle:'مقارنات موثقة: المادة قبل التعديل وبعده',
-          cmpIntro:'مقارنات من بيانات الموقع فقط (نصوص المواد وحواشيها ووصف المكتبة)، دون أي نص قديم مُختلق. حيث لا يتوفر النص القديم الكامل في بيانات الموقع يُصرَّح بذلك ويُعرض موضع التغيير الموثق فقط.',
+          cmpBtn:'مقارنة المادة قبل التعديل وبعده',cmpTitle:'المادة قبل التعديل وبعده',
+          cmpIntro:'المادة قبل التعديل وبعده، وموضع التغيير في كل مقارنة.',
           cmpBefore:'قبل التعديل',cmpAfter:'بعد التعديل (النص الحالي)',cmpOpen:'افتح المادة في العارض',
-          cmpPartial:'النص القديم الكامل غير متاح في بيانات الموقع؛ المعروض أعلاه هو موضع التغيير الموثق فقط.',
-          note:'النصوص مستخرجة من ملفات PDF المبنية في المكتبة القانونية، والمحتوى توعية عامة وليس استشارة قانونية، والعبرة عند أي اختلاف بالنص الرسمي المنشور في الجريدة الرسمية «الكويت اليوم».'},
+          cmpPartial:'المعروض أعلاه هو موضع التغيير.',
+          note:'المحتوى توعية عامة وليس استشارة قانونية، والعبرة عند أي اختلاف بالنص الرسمي المنشور في الجريدة الرسمية «الكويت اليوم».'},
         en:{title:'Law Viewer',desc:'Kuwaiti laws article by article: choose a law, search within its articles, and copy any article with one tap. Article texts are in Arabic as enacted.',
           law:'Choose a law',search:'Search within the law',ph:'A word or article number…',pdf:'Original PDF file',
           index:'Article index',article:'Article',copy:'Copy article',copied:'Copied ✓',copyFail:'Copy failed',
           articles:'articles',shown:'shown',none:'No articles match your search in this law.',
           related:'Related articles:',prev:'Previous',next:'Next',
-          cmpBtn:'Compare article before / after amendment',cmpTitle:'Documented comparisons: before and after amendment',
-          cmpIntro:'Comparisons drawn only from this site\u2019s data (article texts, their footnotes and the library description) \u2014 no invented old text. Where the full old text is not available in the site data, this is stated and only the documented point of change is shown. Quoted texts are Arabic as enacted.',
+          cmpBtn:'Compare article before / after amendment',cmpTitle:'Before and after amendment',
+          cmpIntro:'The article before and after amendment, with the point of change in each comparison. Quoted texts are Arabic as enacted.',
           cmpBefore:'Before amendment',cmpAfter:'After amendment (current text)',cmpOpen:'Open article in viewer',
-          cmpPartial:'The full old text is not available in the site data; only the documented point of change is shown above.',
-          note:'Texts are extracted from the built PDF files in the Legal Library. Content is general awareness, not legal advice; in case of any discrepancy the official text published in the Official Gazette (Kuwait Al-Youm) prevails.'}
+          cmpPartial:'The point of change is shown above.',
+          note:'Content is general awareness, not legal advice; in case of any discrepancy the official text published in the Official Gazette (Kuwait Al-Youm) prevails.'}
       };
       var lang = 'ar';
       try{ if(localStorage.getItem('qbk-lang')==='en') lang='en'; }catch(e){}
@@ -401,20 +401,20 @@
           titleEn:'Private Sector Labour Law — Article 70 (annual leave)',
           lawAr:'القانون رقم 85 لسنة 2017 — النص الحالي: ثلاثين يوم عمل، والاستحقاق عن السنة الأولى بعد ستة أشهر',
           lawEn:'Law No. 85 of 2017 — current text: thirty working days; first-year entitlement after six months',
-          before:'موضع التغيير الموثق: عُدّلت المادة بالقانون رقم 85 لسنة 2017 (حاشية المادة وبيانات الموقع).',
+          before:'عُدّلت المادة بالقانون رقم 85 لسنة 2017.',
           after:l70[0]||'',partial:true});
         if(e70.length)list.push({law:'evidence-39-1980',n:'70',
           titleAr:'قانون الإثبات — المادة 70 (تأدية اليمين)',titleEn:'Evidence Law — Article 70 (taking the oath)',
-          lawAr:'القانون رقم 107 لسنة 2013 — المعدِّل للمواد 31 و36 و43 و44 و70 (وصف المكتبة في بيانات الموقع)؛ الصيغة الحالية: «أقسم بالله العظيم»',
-          lawEn:'Law No. 107 of 2013 — amending Articles 31, 36, 43, 44 and 70 (library description in the site data); current formula: «أقسم بالله العظيم»',
-          before:'موضع التغيير الموثق: المادة 70 من المواد المعدَّلة بالقانون رقم 107 لسنة 2013.',
+          lawAr:'القانون رقم 107 لسنة 2013 — المعدِّل للمواد 31 و36 و43 و44 و70؛ الصيغة الحالية: «أقسم بالله العظيم»',
+          lawEn:'Law No. 107 of 2013 — amending Articles 31, 36, 43, 44 and 70; current formula: «أقسم بالله العظيم»',
+          before:'المادة 70 من المواد المعدَّلة بالقانون رقم 107 لسنة 2013.',
           after:e70[0]||'',partial:true});
         if(l57.length)list.push({law:'labour-6-2010',n:'57',
           titleAr:'قانون العمل في القطاع الأهلي — المادة 57 (تحويل المستحقات بنكيًا)',
           titleEn:'Private Sector Labour Law — Article 57 (bank transfer of entitlements)',
           lawAr:'القانون رقم 32 لسنة 2016 (المادة الأولى) — استبدال نص المادة 57؛ الالتزام على صاحب العمل الذي يستخدم خمسة عمال فأكثر',
           lawEn:'Law No. 32 of 2016 (Article One) — replacing the text of Article 57; duty on an employer with five or more workers',
-          before:'موضع التغيير الموثق: استُبدل نص المادة 57 بنص جديد بموجب المادة الأولى من القانون رقم 32 لسنة 2016.',
+          before:'استُبدل نص المادة 57 بنص جديد بموجب المادة الأولى من القانون رقم 32 لسنة 2016.',
           after:l57[0]||'',partial:true});
         return list;
       }
