@@ -97,6 +97,8 @@
   border:1.5px dashed var(--gold);border-radius:12px;padding:26px 18px;text-align:center;
   background:var(--gold-soft);font-family:"Cairo",sans-serif;font-weight:700;font-size:1.05rem;
 }
+.portal-preview-remaining{font-family:"Cairo",sans-serif;font-weight:700;color:var(--ink-soft)}
+.portal-preview-remaining b{color:var(--gold-2,#7A5E0B)}
 .portal-modal-actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
 
 /* الوضع الداكن (اختيار الزائر أو نظام الجهاز) */
