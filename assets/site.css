@@ -961,11 +961,12 @@ header.site nav.main a.nav-register:hover{background:var(--gold-2,#E3C766);color
    تختفي أزرار الدخول والاشتراك ويظهر اسم المسجّل وحالته وقائمة
    حسابه؛ وللمدير روابط الإدارة. الحاسوب: قائمة منسدلة،
    الهاتف: بأعلى القائمة ومفتوحة. */
-header.site nav.main .nav-account{position:relative}
+header.site nav.main .nav-account{position:relative;display:flex}
 header.site nav.main .nav-account-btn{
-  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;flex:1;
+  height:100%;box-sizing:border-box;
   min-height:44px;padding:8px 10px;border-radius:10px;cursor:pointer;
-  font:inherit;font-weight:800;font-size:.92rem;color:#0B2C4A;
+  font:inherit;font-weight:800;font-size:.92rem;line-height:1.35;color:#0B2C4A;
   background:var(--gold);border:1.5px solid var(--gold);
 }
 header.site nav.main .nav-account-btn:hover{background:var(--gold-2,#E3C766)}
@@ -994,8 +995,11 @@ header.site nav.main .nav-account-logout{
 header.site nav.main .nav-account-menu a:hover,
 header.site nav.main .nav-account-logout:hover{background:rgba(201,162,39,.16);color:#E3C766}
 @media (max-width:960px){
-  header.site nav.main .nav-account{order:-2;margin-top:10px}
-  header.site nav.main .nav-account-btn{padding:13px 10px;font-size:1.02rem;border-radius:11px}
+  header.site nav.main .nav-account{order:-2;margin-top:10px;flex-direction:column}
+  header.site nav.main .nav-account-btn{padding:12px 10px;font-size:1.02rem;border-radius:11px;flex:none}
+  header.site nav.main .nav-account-btn,
+  header.site nav.main a.btn-gold,
+  header.site nav.main .lang-toggle{height:52px;min-height:52px;box-sizing:border-box}
   header.site nav.main .nav-account-menu{
     position:static;display:block;min-width:0;margin-top:8px;margin-bottom:26px;
     box-shadow:none;
