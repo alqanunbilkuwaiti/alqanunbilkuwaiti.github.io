@@ -42,7 +42,7 @@
       restart: "إعادة الاختبار",
       browseTopics: "تصفح أحدث موضوعاتنا",
       browseFaq: "الأسئلة الشائعة",
-      disclaimer: "تنبيه: هذا الاختبار توعية قانونية عامة وليس استشارة قانونية، ولا يغني عن مراجعة محامٍ في حالتك الخاصة."
+      trialEnd: "شكرًا لاستخدامك الاختبار القانوني. استخدامه أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.", wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن الاشتراك لاستخدام الاختبار القانوني.", disclaimer: "تنبيه: هذا الاختبار توعية قانونية عامة وليس استشارة قانونية، ولا يغني عن مراجعة محامٍ في حالتك الخاصة."
     },
     en: {
       docTitle: "Legal Quiz — Alqanun Balkuwaiti",
@@ -71,7 +71,7 @@
       restart: "Retake the quiz",
       browseTopics: "Browse our latest topics",
       browseFaq: "Frequently asked questions",
-      disclaimer: "Note: this quiz is general legal awareness, not legal advice, and does not replace consulting a lawyer about your own case."
+      trialEnd: "Thank you for using the legal quiz. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.", wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about subscribing to use the legal quiz.", disclaimer: "Note: this quiz is general legal awareness, not legal advice, and does not replace consulting a lawyer about your own case."
     }
   };
 
@@ -257,6 +257,9 @@
   var lang = currentLang();
 
   var state = { started: false, index: 0, answers: [], finished: false };
+  function unlimited(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&(s.isAdmin||s.status==="active"));}catch(e){return false;}}
+  function triesUsed(){if(unlimited())return 0;try{return parseInt(window.localStorage.getItem("qbk-quiz-tries")||"0",10)||0;}catch(e){return 0;}}
+  function countTry(){if(!unlimited()){try{window.localStorage.setItem("qbk-quiz-tries",String(triesUsed()+1));}catch(e){}}}
 
   function score() {
     var s = 0;
@@ -302,13 +305,22 @@
     if (!state.started) {
       card.appendChild(el("h3", "dev8q-h", t.startTitle));
       card.appendChild(el("p", "dev8q-text", t.startText));
-      var startBtn = el("button", "btn btn-gold dev8q-main-btn", t.start);
-      startBtn.type = "button";
-      startBtn.addEventListener("click", function () {
-        state.started = true;
-        render(true);
-      });
-      card.appendChild(startBtn);
+      if (triesUsed() >= 2) {
+        card.appendChild(el("p", "dev8q-text", t.trialEnd));
+        var wa = el("a", "btn btn-gold dev8q-main-btn", t.wa);
+        wa.href = "https://wa.me/96551795131?text=" + encodeURIComponent(t.waMsg);
+        wa.target = "_blank"; wa.rel = "noopener";
+        card.appendChild(wa);
+      } else {
+        var startBtn = el("button", "btn btn-gold dev8q-main-btn", t.start);
+        startBtn.type = "button";
+        startBtn.addEventListener("click", function () {
+          countTry();
+          state.started = true;
+          render(true);
+        });
+        card.appendChild(startBtn);
+      }
       card.appendChild(el("p", "dev8q-disclaimer", t.disclaimer));
       return;
     }
@@ -325,6 +337,8 @@
       var again = el("button", "btn btn-gold", t.restart);
       again.type = "button";
       again.addEventListener("click", function () {
+        if (triesUsed() >= 2) { state = { started: false, index: 0, answers: [], finished: false }; render(true); return; }
+        countTry();
         state = { started: true, index: 0, answers: [], finished: false };
         render(true);
       });

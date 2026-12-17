@@ -38,7 +38,7 @@
       checkAgain: "فحص جديد",
       resultNone: "لم تعلّم أي بند. هذا لا يعني أن العقد سليم بالكامل — اقرأ كل بند، ولا توقّع على بياض أبدًا.",
       resultSome: function (n) { return "علّمت " + n + " بندًا يستحق الوقوف عنده. راجع التحذيرات أعلاه بالمادة، واسأل عن تعديل البند أو توضيحه كتابة قبل التوقيع."; },
-      trialEnd: "شكرًا لاستخدامك فاحص البنود. استخدامه أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.",
+      guideTrialEnd: "شكرًا لاستخدامك دليلك القانوني. الاطلاع على أدلة أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.", trialEnd: "شكرًا لاستخدامك فاحص البنود. استخدامه أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.",
       wa: "راسلنا واتساب",
       waMsg: "مرحبًا، أرغب في الاستفسار عن الاشتراك لاستخدام فاحص البنود.",
       authTitle: "دليل الجهات — وين تروح؟",
@@ -77,7 +77,7 @@
       checkAgain: "New check",
       resultNone: "You ticked no clause. That does not mean the contract is fully sound — read every clause, and never sign a blank paper.",
       resultSome: function (n) { return "You ticked " + n + " clause(s) worth pausing over. Review the warnings above with their articles, and ask for the clause to be amended or clarified in writing before signing."; },
-      trialEnd: "Thank you for using the clause checker. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.",
+      guideTrialEnd: "Thank you for using the legal guide. Viewing more guides is available to subscribers; you can also message us on WhatsApp if you need help with your case.", trialEnd: "Thank you for using the clause checker. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.",
       wa: "Message us on WhatsApp",
       waMsg: "Hello, I would like to ask about subscribing to use the clause checker.",
       authTitle: "Authorities Guide — Where to Go?",
@@ -708,8 +708,17 @@
     }).join("") + "</div>";
   }
 
+  function guideSeen(){try{return JSON.parse(window.localStorage.getItem("qbk-guide-seen")||"[]");}catch(e){return[];}}
   function renderGuides(t) {
     var g = GUIDES[state.guide];
+    var seen = guideSeen();
+    if (!unlimited() && seen.indexOf(g.id) < 0 && seen.length >= 2) {
+      var chips = '<div class="dev9-chips" role="group" style="margin-bottom:18px">' + GUIDES.map(function (x, i) {
+        return '<button type="button" class="dev9-chip" data-guide="' + i + '" aria-pressed="' + (i === state.guide) + '">' + esc(L(x.title)) + "</button>";
+      }).join("") + "</div>";
+      return chips + '<div class="dev9-lock"><p>' + esc(t.guideTrialEnd) + '</p><a class="dev9-btn dev9-btn-gold" target="_blank" rel="noopener" href="https://wa.me/96551795131?text=' + encodeURIComponent(t.waMsg) + '">' + esc(t.wa) + "</a></div>";
+    }
+    if (!unlimited() && seen.indexOf(g.id) < 0) { seen.push(g.id); try{window.localStorage.setItem("qbk-guide-seen",JSON.stringify(seen));}catch(e){} }
     var doneCount = g.steps.filter(function (_, i) { return state.done[g.id + ":" + i]; }).length;
     var pct = Math.round(doneCount * 100 / g.steps.length);
     var html = '<div class="dev9-chips" role="group" style="margin-bottom:18px">' + GUIDES.map(function (x, i) {
