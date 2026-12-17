@@ -4575,6 +4575,7 @@
             wa: "اطلب استشارة عبر واتساب", waMsg: "السلام عليكم، عندي سؤال قانوني: ",
             chips: ["كم يوم إجازتي السنوية؟", "شيك بدون رصيد، ما العقوبة؟", "هل يجوز رفع الإيجار؟", "فصلوني من العمل، ما حقوقي؟", "مكافأة نهاية الخدمة كيف تُحسب؟"],
             kindTopic: "موضوع", kindFaq: "سؤال شائع", kindLib: "المكتبة القانونية",
+            kindPortal: "بوابة القانون بالكويتي", portalLink: "افتح في بوابة القانون بالكويتي",
             forward: "حوّل استفسارك للمستشار عبر واتساب",
             trialEnd: "شكرًا لاستخدامك المساعد الذكي. الاستمرار في المحادثة متاح للمشتركين، ويمكنك مراسلتنا واتساب لطلب استشارة."
           },
@@ -4590,6 +4591,7 @@
             wa: "Request a consultation on WhatsApp", waMsg: "Hello, I have a legal question: ",
             chips: ["How many days is my annual leave?", "Bounced cheque — what is the penalty?", "Can my rent be increased?", "I was dismissed — what are my rights?", "How is the end-of-service benefit calculated?"],
             kindTopic: "Topic", kindFaq: "FAQ", kindLib: "Legal library",
+            kindPortal: "Alqanun Balkuwaiti Portal", portalLink: "Open in the Alqanun Balkuwaiti portal",
             forward: "Forward your question to the consultant on WhatsApp",
             trialEnd: "Thank you for using the smart assistant. Continuing the chat is available to subscribers; you can also message us on WhatsApp to request a consultation."
           }
@@ -4688,6 +4690,48 @@
                 url: "topics.html#" + h.id });
             });
           }
+          /* كتالوج البوابة العام (نبذات فقط): إن توفّر أُضيف للفهرس بمرجعه QK،
+             وإن غاب أو تعذّر جلبه استمر المساعد بمحتوى الموقع وحده دون أي كسر.
+             تُستبعد العناصر خارج نطاق البوابة دائمًا،
+             ولا يُعرض إلا العنوان والنبذة العامة — النص الكامل في البوابة للمشتركين. */
+          var portalReady = Promise.resolve();
+          if (window.fetch) {
+            portalReady = fetch("assets/portal-catalog/featured.json")
+              .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+              .then(function(data){
+                var items = Array.isArray(data) ? data : (data && (data.items || data.featured)) || [];
+                items.forEach(function(it){
+                  if (!it) return;
+                  var branch = String(it.branch || ""), country = String(it.country || "");
+                  if (/egypt|مصر/i.test(branch + " " + country)) return;
+                  var title = it.titleAr || it.title || it.name || "";
+                  var titleEn = it.titleEn || title;
+                  if (!title) return;
+                  var ref = String(it.ref || it.id || it.code || "");
+                  var summary = it.summaryAr || it.summary || it.previewAr || it.preview || it.descAr || it.desc || "";
+                  var summaryEn = it.summaryEn || it.previewEn || it.descEn || summary;
+                  var kw = Array.isArray(it.keywords) ? it.keywords.join(" ")
+                         : (Array.isArray(it.tags) ? it.tags.join(" ") : (it.keywords || it.tags || ""));
+                  var BR = { "عمالي": "labor", "أحوال-شخصية": "personal-status", "أحوال شخصية": "personal-status",
+                             "تجاري": "commercial", "مدني": "civil", "جنائي": "criminal", "جزائي": "criminal",
+                             "عقاري": "real-estate", "إيجارات": "real-estate", "إداري": "administrative", "تنفيذ": "execution" };
+                  var TY = { "حكم": "judgment", "تمييز": "cassation", "نموذج": "form", "صيغة": "form",
+                             "صحيفة": "pleading", "مذكرة": "memo", "عقد": "contract" };
+                  var bSlug = BR[branch] || (/^[a-z-]+$/i.test(branch) ? branch : "");
+                  var tSlug = TY[String(it.type || "")] || (/^[a-z-]+$/i.test(String(it.type || "")) ? String(it.type) : "");
+                  var parts = ["q=" + encodeURIComponent(it.subject || title)];
+                  if (bSlug) parts.push("branch=" + encodeURIComponent(bSlug));
+                  if (tSlug) parts.push("type=" + encodeURIComponent(tSlug));
+                  if (/^QK/i.test(ref)) parts.push("ref=" + encodeURIComponent(ref));
+                  entries.push({ kind: "portal", ref: ref,
+                    titleAr: title, titleEn: titleEn,
+                    bodyAr: summary + " " + kw + " " + (it.subject || "") + " " + branch + " " + (it.type || ""), bodyEn: summaryEn,
+                    simpleAr: summary, simpleEn: summaryEn,
+                    refsAr: ref, refsEn: ref,
+                    url: "portal.html?" + parts.join("&") });
+                });
+              }).catch(function(){});
+          }
           var topicsReady;
           if (document.querySelector("article.daily")) { addTopics(document); topicsReady = Promise.resolve(); }
           else if (window.fetch) {
@@ -4695,7 +4739,7 @@
               addTopics(new DOMParser().parseFromString(html, "text/html"));
             }).catch(function(){});
           } else topicsReady = Promise.resolve();
-          indexPromise = topicsReady.then(function(){
+          indexPromise = Promise.all([topicsReady, portalReady]).then(function(){
             entries.forEach(function(e){
               e.hayTitle = normalize(e.titleAr + " " + e.titleEn);
               e.hayRefs = normalize(e.refsAr + " " + e.refsEn);
@@ -4747,9 +4791,15 @@
           });
           if (unknown.length && (!scored.length || scored[0].matched < 3)) return [];
           /* عتبة صدق: لا إجابة إلا بتطابق حقيقي مع كلمات السؤال */
-          return scored.filter(function(s, i){
+          var kept = [], portalKept = 0;
+          scored.filter(function(s){
             return s.score >= 4 && (s.matched >= 2 || (s.total === 1 && s.matched === 1) || s.score >= 12);
-          }).slice(0, 4);
+          }).forEach(function(s){
+            if (kept.length >= 4) return;
+            if (s.e.kind === "portal" && ++portalKept > 2) return; /* البوابة تُكمل ولا تزاحم المواضيع */
+            kept.push(s);
+          });
+          return kept;
         }
 
         function excerpt(e){
@@ -4825,8 +4875,8 @@
           return d;
         }
         function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-        function kindLabel(k){ var t = T(); return k === "topic" ? t.kindTopic : (k === "faq" ? t.kindFaq : t.kindLib); }
-        function linkLabel(k){ var t = T(); return k === "topic" ? t.readMore : (k === "faq" ? t.faqLink : t.libLink); }
+        function kindLabel(k){ var t = T(); return k === "topic" ? t.kindTopic : (k === "faq" ? t.kindFaq : (k === "portal" ? t.kindPortal : t.kindLib)); }
+        function linkLabel(k){ var t = T(); return k === "topic" ? t.readMore : (k === "faq" ? t.faqLink : (k === "portal" ? t.portalLink : t.libLink)); }
 
         var TRIAL_MAX = 2;
         function unlimited(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&(s.isAdmin||s.status==="active"));}catch(e){return false;}}
@@ -4850,7 +4900,8 @@
           var ref = articleRef(top);
           var html = '<p class="qbk-asst-found">' + esc(t.found) + "</p>" +
             '<p class="qbk-asst-ans-title">' + esc(en ? top.titleEn : top.titleAr) +
-            (ref ? ' <span class="qbk-asst-ref">' + esc(ref) + "</span>" : "") + "</p>" +
+            (ref ? ' <span class="qbk-asst-ref">' + esc(ref) + "</span>" : "") +
+            (top.ref ? ' <span class="qbk-asst-ref" dir="ltr">' + esc(top.ref) + "</span>" : "") + "</p>" +
             "<p>" + esc(excerpt(top)) + "</p>" +
             '<p><a class="qbk-asst-link" href="' + top.url + '">' + esc(linkLabel(top.kind)) + "</a></p>";
           if (hits.length > 1) {
@@ -4979,4 +5030,173 @@
     fetch('assets/news.json?v='+new Date().toISOString().slice(0,10)).then(function(r){return r.json();}).then(build).catch(function(){});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
+})();
+
+/* ============================================================
+   روابط بوابة القانون بالكويتي — ربط مرحلي آمن (إضافات فقط)
+   عقد رابط البحث في البوابة:
+     portal.html?q=<نص البحث>&branch=<فرع>&type=<نوع>[&ref=QK-…]
+     branch: civil|commercial|criminal|labor|personal-status|
+             administrative|real-estate|execution  (تُحذف إن لم تُعرف)
+     type:   cassation|judgment|form|pleading|memo|contract
+             (تُحذف لروابط «ملفات مرتبطة» العامة)
+   لا يُولَّد رابط خارج نطاق البوابة.
+   لا أسعار ولا دفع ولا كلام داخلي في أي نص هنا.
+   الصفحات: المواضيع (رابط لكل موضوع) — الأسئلة الشائعة (رابط
+   لكل سؤال) — الرئيسية (قسم بحث في البوابة). أي صفحة أخرى:
+   لا شيء. الفشل في أي خطوة صامت ولا يكسر الصفحة.
+   ============================================================ */
+(function () {
+  "use strict";
+  var page = document.body && document.body.getAttribute("data-page");
+  if (page !== "latest" && page !== "faq" && page !== "home") return;
+
+  var STR = {
+    ar: { related: "ملفات مرتبطة في بوابة القانون بالكويتي ←",
+          title: "بوابة القانون بالكويتي",
+          desc: "ابحث في ملفات البوابة المرتبطة بموضوعك: أحكام تمييز ونماذج وصيغ ومذكرات وعقود — نبذة لكل ملف، والاطلاع الكامل للمشتركين.",
+          ph: "ابحث في البوابة عن موضوعك…", btn: "بحث في البوابة",
+          chips: [["أحكام التمييز", "type=cassation"], ["نماذج وصيغ", "type=form"],
+                  ["مذكرات", "type=memo"], ["عقود", "type=contract"]] },
+    en: { related: "Related files in the Alqanun Balkuwaiti portal →",
+          title: "Alqanun Balkuwaiti Portal",
+          desc: "Search the portal files related to your topic: cassation judgments, forms, memoranda and contracts — a summary of each file, with full access for subscribers.",
+          ph: "Search the portal for your topic…", btn: "Search the portal",
+          chips: [["Cassation judgments", "type=cassation"], ["Forms & templates", "type=form"],
+                  ["Memoranda", "type=memo"], ["Contracts", "type=contract"]] }
+  };
+  function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
+  function T() { return STR[lang()]; }
+
+  /* استنتاج الفرع من عنوان الموضوع/السؤال — عند الشك يُحذف */
+  var BRANCH_RULES = [
+    ["labor", /عمل|عامل|أجر|راتب|إجازة|مكافأة نهاية|فصل تعسفي|كفيل|إقامة/],
+    ["real-estate", /إيجار|مؤجر|مستأجر|إخلاء/],
+    ["personal-status", /حضانة|طلاق|خلع|نفقة|زواج|ميراث|أحوال شخصية/],
+    ["criminal", /شيك بدون رصيد|جزائي|جنائي|عقوبة|حبس|غرامة جزائية/],
+    ["commercial", /تجاري|شركة|شركات|إفلاس|كمبيالة/],
+    ["administrative", /إداري|قرار إداري|وظيفة عامة/],
+    ["execution", /تنفيذ|حجز|أمر أداء/],
+    ["civil", /مدني|تعويض|عقد مدني|دين/]
+  ];
+  function branchOf(text) {
+    for (var i = 0; i < BRANCH_RULES.length; i++)
+      if (BRANCH_RULES[i][1].test(text || "")) return BRANCH_RULES[i][0];
+    return "";
+  }
+  function portalUrl(q, branch, type) {
+    var parts = [];
+    if (q) parts.push("q=" + encodeURIComponent(q));
+    if (branch) parts.push("branch=" + branch);
+    if (type) parts.push("type=" + type);
+    return "portal.html" + (parts.length ? "?" + parts.join("&") : "");
+  }
+  function cleanTitle(s) {
+    return String(s || "").replace(/\s+/g, " ").trim()
+      .replace(/^(المادة|مادة)\s*\(?\d+\)?\s*[:：\-—]?\s*/, "").slice(0, 120);
+  }
+
+  var style = document.createElement("style");
+  style.textContent =
+    ".qbk-portal-related{margin-top:14px}" +
+    ".qbk-portal-related a{color:var(--gold-2,#8a6d14);font-weight:800;text-decoration:underline;text-underline-offset:4px}" +
+    ".qbk-portal-band .qbk-portal-box{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}" +
+    ".qbk-portal-band input{flex:2 1 260px;min-height:50px;border-radius:12px;border:1.5px solid var(--line-strong,rgba(11,44,74,.3));background:var(--surface-2,transparent);color:var(--ink,inherit);padding:9px 14px;font-size:1rem}" +
+    ".qbk-portal-band .qbk-portal-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}" +
+    ".qbk-portal-band .qbk-portal-chips a{border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:7px 16px;font-weight:700;color:var(--gold-2,#8a6d14);text-decoration:none}";
+  document.head.appendChild(style);
+
+  function relatedLink(q) {
+    var p = document.createElement("p");
+    p.className = "qbk-portal-related";
+    var a = document.createElement("a");
+    a.href = portalUrl(q, branchOf(q), "");
+    a.textContent = T().related;
+    a.setAttribute("data-qbk-portal-q", q);
+    p.appendChild(a);
+    return p;
+  }
+  function refreshLabels() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-qbk-portal-q]"), function (a) {
+      a.textContent = T().related;
+    });
+    var band = document.querySelector(".qbk-portal-band");
+    if (band) buildBand(band);
+  }
+
+  /* ---- المواضيع: رابط ملفات مرتبطة أسفل كل موضوع ---- */
+  function topics() {
+    Array.prototype.forEach.call(document.querySelectorAll("article.daily"), function (art) {
+      if (art.querySelector(".qbk-portal-related")) return;
+      var h = art.querySelector("h3[id]"); if (!h) return;
+      var q = cleanTitle(h.textContent); if (!q) return;
+      (art.querySelector("div") || art).appendChild(relatedLink(q));
+    });
+  }
+
+  /* ---- الأسئلة الشائعة: رابط أسفل كل سؤال (تُبنى بالجافاسكربت) ---- */
+  function faqs() {
+    var list = document.getElementById("faqList"); if (!list) return;
+    Array.prototype.forEach.call(list.children, function (item) {
+      if (item.querySelector(".qbk-portal-related")) return;
+      var head = item.querySelector("summary, h3, button, .faq-q");
+      var q = cleanTitle(head ? head.textContent : "");
+      if (!q) return;
+      item.appendChild(relatedLink(q));
+    });
+  }
+
+  /* ---- الرئيسية: قسم بحث في البوابة بعد شريط بحث الموقع ---- */
+  function buildBand(sec) {
+    var t = T();
+    sec.innerHTML = "";
+    var wrap = document.createElement("div"); wrap.className = "wrap";
+    var head = document.createElement("div"); head.className = "sec-head";
+    var h2 = document.createElement("h2"); h2.textContent = t.title;
+    var desc = document.createElement("p"); desc.textContent = t.desc;
+    head.appendChild(h2); head.appendChild(desc); wrap.appendChild(head);
+    var box = document.createElement("form"); box.className = "qbk-portal-box";
+    box.setAttribute("role", "search");
+    var input = document.createElement("input");
+    input.type = "search"; input.placeholder = t.ph;
+    input.setAttribute("aria-label", t.ph); input.autocomplete = "off";
+    var btn = document.createElement("button");
+    btn.type = "submit"; btn.className = "btn btn-gold"; btn.textContent = t.btn;
+    box.appendChild(input); box.appendChild(btn); wrap.appendChild(box);
+    box.addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.location.href = portalUrl(input.value.trim(), branchOf(input.value), "");
+    });
+    var chips = document.createElement("div"); chips.className = "qbk-portal-chips";
+    t.chips.forEach(function (c) {
+      var a = document.createElement("a");
+      a.href = "portal.html?" + c[1]; a.textContent = c[0];
+      chips.appendChild(a);
+    });
+    wrap.appendChild(chips);
+    sec.appendChild(wrap);
+  }
+  function home() {
+    if (document.querySelector(".qbk-portal-band")) return;
+    var anchor = document.querySelector(".search-band"); if (!anchor) return;
+    var sec = document.createElement("section");
+    sec.className = "block qbk-portal-band";
+    sec.setAttribute("aria-label", T().title);
+    buildBand(sec);
+    anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+  }
+
+  function run() {
+    try { if (page === "latest") topics(); else if (page === "faq") faqs(); else home(); }
+    catch (e) { /* الربط إضافي: أي فشل لا يكسر الصفحة */ }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  /* الأسئلة تُبنى/تُصفّى لاحقًا، واللغة تتبدل: أعد الحقن والعناوين */
+  if (window.MutationObserver) {
+    var faqList = document.getElementById("faqList");
+    if (faqList) new MutationObserver(run).observe(faqList, { childList: true });
+    new MutationObserver(refreshLabels).observe(document.documentElement,
+      { attributes: true, attributeFilter: ["lang"] });
+  }
 })();

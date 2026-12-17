@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v3-20261217j";
+var VERSION = "qbk-v3-20261217k";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -47,6 +47,10 @@ var CORE_URLS = [
   "./assets/site.js",
   "./assets/firebase-config.js",
   "./assets/portal.js",
+  "./assets/portal.css",
+  "./assets/portal-config.json",
+  "./assets/portal-catalog/manifest.json",
+  "./assets/portal-catalog/featured.json",
   "./assets/anon-contact.js",
   "./assets/alerts.css",
   "./assets/alerts.js",

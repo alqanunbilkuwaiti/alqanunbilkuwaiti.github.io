@@ -1,0 +1,123 @@
+/* بوابة القانون بالكويتي — أنماط خاصة بصفحة البوابة فقط */
+.portal-tools{display:grid;gap:14px;margin-top:24px}
+.portal-search-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.portal-search-row .search-field{flex:1 1 min(340px,100%);max-width:none;margin-inline-start:0}
+.portal-search-row .search-field input{padding-inline-end:52px;min-height:52px}
+.portal-voice-btn{
+  position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;min-height:42px;border-radius:10px;border:1.5px solid var(--line-strong);
+  background:var(--surface);color:var(--navy);display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.portal-voice-btn svg{position:static;transform:none;width:19px;height:19px;color:inherit}
+.portal-voice-btn:hover{border-color:var(--gold)}
+.portal-voice-btn.listening{background:var(--gold);border-color:var(--gold);color:#23190A;animation:portal-pulse 1.1s ease-in-out infinite}
+.portal-voice-btn[disabled]{opacity:.45;cursor:default}
+@keyframes portal-pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.45)}50%{box-shadow:0 0 0 7px rgba(201,162,39,0)}}
+@media (prefers-reduced-motion:reduce){.portal-voice-btn.listening{animation:none}}
+.portal-filter-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.portal-filter-row .lib-filters{flex:1 1 100%}
+.portal-select-label{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;flex:1 1 180px;max-width:320px}
+.portal-select-label select{
+  flex:1;min-width:0;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface-2);
+  padding:9px 12px;font-size:.95rem;color:var(--ink);min-height:44px;
+}
+.portal-status{font-size:.95rem;color:var(--ink-soft);min-height:1.6em}
+.portal-status b{color:var(--ink)}
+.portal-notice{
+  border:1.5px dashed var(--gold);border-radius:12px;padding:16px 18px;background:var(--gold-soft);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.portal-notice[hidden]{display:none}
+.portal-notice p{flex:1 1 260px}
+.portal-clear-btn{align-self:center}
+
+/* بطاقات الملفات */
+.portal-file-card .portal-summary{
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+  text-align:justify;text-justify:inter-word;
+}
+.portal-file-card .portal-subject{font-weight:700;color:var(--ink);font-size:.93rem}
+.portal-keywords{display:flex;flex-wrap:wrap;gap:6px}
+.portal-keywords span{
+  font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;
+  color:var(--ink-soft);background:var(--surface-2);line-height:1.6;
+}
+.portal-refs{font-size:.86rem;color:var(--ink-soft);display:grid;gap:2px}
+.portal-refs b{color:var(--ink)}
+.portal-topic-link{font-size:.9rem;font-weight:700;color:var(--navy-2);text-underline-offset:3px}
+.portal-fav-btn{
+  margin-inline-start:auto;width:42px;height:42px;min-height:42px;border-radius:50%;
+  border:1.5px solid var(--line-strong);background:transparent;color:var(--ink-soft);
+  display:grid;place-items:center;cursor:pointer;padding:0;flex:none;
+}
+.portal-fav-btn svg{width:19px;height:19px}
+.portal-fav-btn:hover{border-color:var(--gold);color:var(--gold)}
+.portal-fav-btn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:#7A5E0B}
+.portal-more-wrap{display:flex;justify-content:center;margin-top:24px}
+.portal-more-wrap[hidden]{display:none}
+.portal-rail{margin-top:8px}
+.portal-rail[hidden]{display:none}
+
+/* تنبيهات الفروع وطلب ملف */
+.portal-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:34px}
+.portal-two .portal-card h3{margin-bottom:6px}
+.portal-two .portal-card>p{color:var(--ink-soft);font-size:.95rem}
+.portal-alert-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.portal-alert-chips .chip[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.portal-msg{margin-top:14px;font-size:.95rem;color:var(--ink-soft);min-height:1.6em}
+.portal-msg.ok{color:var(--wa-dark);font-weight:700}
+.portal-req-form{display:grid;gap:12px;margin-top:14px}
+.portal-req-form .f-field{margin-top:0}
+.portal-fallback{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.portal-fallback[hidden]{display:none}
+
+/* نافذة المعاينة */
+.portal-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:14px}
+.portal-modal[hidden]{display:none}
+.portal-modal-backdrop{position:absolute;inset:0;background:rgba(4,15,26,.76)}
+.portal-modal-box{
+  position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:16px;width:min(860px,96vw);max-height:min(90dvh,940px);display:flex;flex-direction:column;
+  overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.portal-modal-head{
+  display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(160deg,var(--navy-2),var(--navy-deep));color:#F3E9C8;
+}
+.portal-modal-head h3{flex:1;min-width:0;font-size:1.08rem;line-height:1.5;overflow-wrap:anywhere}
+.portal-modal-close{
+  flex:none;width:42px;height:42px;min-height:42px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);
+  background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;padding:0;
+}
+.portal-modal-body{overflow:auto;padding:18px;display:grid;gap:14px}
+.portal-modal-body .portal-summary{color:var(--ink-soft);text-align:justify;text-justify:inter-word}
+.portal-preview-frame{width:100%;height:min(62dvh,720px);border:1px solid var(--line);border-radius:10px;background:#fff}
+.portal-preview-img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.portal-preview-soon{
+  border:1.5px dashed var(--gold);border-radius:12px;padding:26px 18px;text-align:center;
+  background:var(--gold-soft);font-family:"Cairo",sans-serif;font-weight:700;font-size:1.05rem;
+}
+.portal-modal-actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+
+/* الوضع الداكن (اختيار الزائر أو نظام الجهاز) */
+html[data-qbk-theme="dark"] .portal-voice-btn,
+html[data-qbk-theme="dark"] .portal-topic-link{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .portal-fav-btn[aria-pressed="true"]{color:var(--gold-2)}
+html[data-qbk-theme="dark"] .portal-msg.ok{color:#5BD98A}
+html[data-qbk-theme="light"] .portal-voice-btn,
+html[data-qbk-theme="light"] .portal-topic-link{color:var(--navy)}
+html[data-qbk-theme="light"] .portal-fav-btn[aria-pressed="true"]{color:#7A5E0B}
+html[data-qbk-theme="light"] .portal-msg.ok{color:var(--wa-dark)}
+@media (prefers-color-scheme:dark){
+  .portal-voice-btn,.portal-topic-link{color:var(--gold-2)}
+  .portal-fav-btn[aria-pressed="true"]{color:var(--gold-2)}
+  .portal-msg.ok{color:#5BD98A}
+}
+
+@media (max-width:560px){
+  .portal-select-label{max-width:none;flex-basis:100%}
+  .portal-modal{padding:8px}
+  .portal-modal-box{width:100%;max-height:94dvh}
+  .portal-modal-actions .btn{flex:1 1 auto;justify-content:center}
+  .portal-file-card .lib-actions .btn{flex:1 1 auto;justify-content:center}
+}

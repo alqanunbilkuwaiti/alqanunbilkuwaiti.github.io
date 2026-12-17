@@ -26,6 +26,7 @@
     <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font'),l=localStorage.getItem('qbk-lang');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f);if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-qbk-lang-pending','en')}}catch(e){}</script>
     <link rel="stylesheet" href="assets/site.css?v=20261217j" />
     <link rel="stylesheet" href="assets/dev7-theme.css?v=20261217g" />
+    <link rel="stylesheet" href="assets/portal.css?v=20261217p1" />
   
     <!-- ============================================================
          إحصائيات الزوار — Visitor analytics
@@ -206,6 +207,8 @@
                 <li data-ar="حالة اشتراكك وتاريخ انتهائه يظهران هنا دائمًا" data-en="Your subscription status and expiry always show here">حالة اشتراكك وتاريخ انتهائه يظهران هنا دائمًا</li>
                 <li data-ar="الأدوات القانونية والمساعد الذكي من حسابك نفسه" data-en="Legal tools and the smart assistant from the same account">الأدوات القانونية والمساعد الذكي من حسابك نفسه</li>
                 <li data-ar="الاطلاع الكامل على أحكام التمييز للمشترك الفعّال" data-en="Full access to cassation judgments for active subscribers">الاطلاع الكامل على أحكام التمييز للمشترك الفعّال</li>
+                <li data-ar="مفضلة وآخر ما شاهدت محفوظة في حسابك" data-en="Favourites and recently viewed files saved to your account">مفضلة وآخر ما شاهدت محفوظة في حسابك</li>
+                <li data-ar="تنبيهات عند إضافة ملفات جديدة في الفروع التي تختارها" data-en="Alerts when new files are added in the branches you choose">تنبيهات عند إضافة ملفات جديدة في الفروع التي تختارها</li>
               </ul>
               <h4 data-ar="إعدادات الحساب" data-en="Account settings">إعدادات الحساب</h4>
               <div class="acct-settings">
@@ -275,30 +278,102 @@
           <div class="sec-head">
             <h2 id="portalFilesTitle" data-pi="portalFilesTitle">ملفات البوابة</h2>
           </div>
-          <div class="lib-tools">
-            <div class="search-field">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="portalSearch" placeholder="ابحث: موضوع المذكرة أو المحكمة…" data-pi-ph="portalSearchPh" data-pi-aria="portalSearchAria" aria-label="بحث في ملفات البوابة" autocomplete="off" />
+          <div class="portal-tools">
+            <div class="portal-search-row">
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="portalSearch" placeholder="ابحث: موضوع المذكرة أو المادة أو حكم التمييز…" data-pi-ph="portalSearchPh" data-pi-aria="portalSearchAria" aria-label="بحث في ملفات البوابة" autocomplete="off" enterkeyhint="search" />
+                <button type="button" class="portal-voice-btn" id="portalVoiceBtn" aria-label="بحث صوتي" data-pi-aria="voiceAria" title="بحث صوتي">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+                </button>
+              </div>
+              <button type="button" class="btn btn-outline-navy portal-clear-btn" id="portalClearBtn" data-pi="clearFilters" hidden>مسح البحث والفلاتر</button>
             </div>
-            <div class="lib-filters" id="portalBranchChips" role="group" aria-label="تصنيفات ملفات البوابة" data-pi-aria="portalFiltersAria"></div>
-            <label class="portal-type-label"><span data-pi="portalTypeLabel">النوع:</span>
-              <select id="portalTypeSel" class="portal-type-sel" aria-label="نوع الملف"></select>
-            </label>
+            <div class="portal-filter-row">
+              <div class="lib-filters" id="portalBranchChips" role="group" aria-label="فروع ملفات البوابة" data-pi-aria="portalFiltersAria"></div>
+              <label class="portal-select-label"><span data-pi="portalTypeLabel">النوع:</span>
+                <select id="portalTypeSel" aria-label="نوع الملف" data-pi-aria="portalTypeAria"></select>
+              </label>
+              <label class="portal-select-label"><span data-pi="portalSubjectLabel">الموضوع:</span>
+                <select id="portalSubjectSel" aria-label="موضوع الملف" data-pi-aria="portalSubjectAria"></select>
+              </label>
+              <label class="portal-select-label"><span data-pi="portalSortLabel">الترتيب:</span>
+                <select id="portalSortSel" aria-label="ترتيب النتائج" data-pi-aria="portalSortAria">
+                  <option value="importance" data-pi="sortImportance">الأهمية</option>
+                  <option value="title" data-pi="sortTitle">العنوان</option>
+                </select>
+              </label>
+            </div>
+            <p class="portal-status" id="portalStatus" role="status" aria-live="polite"></p>
+            <div class="portal-notice" id="portalCatalogNotice" role="status" hidden>
+              <p data-pi="catalogSoon">ملفات البوابة تُجهز الآن وستظهر هنا قريبًا. يمكنك إنشاء حسابك وطلب ملف بعينه، وسنعلمك عند إتاحته.</p>
+              <button type="button" class="btn btn-outline-navy" id="portalRetryBtn" data-pi="catalogRetry">إعادة المحاولة</button>
+            </div>
           </div>
           <div class="portal-locked-note" id="portalLocked" role="status" hidden>
-            <span data-pi="lockedNote">الملف الكامل للمشتركين.</span>
+            <span id="portalLockedText" data-pi="lockedNote">الملف الكامل للمشتركين.</span>
             <a class="btn btn-wa" id="subWaBtn2" href="#" target="_blank" rel="noopener" data-pi="subWaBtn">اشترك عبر واتساب</a>
           </div>
-          <h3 class="portal-subhead" data-pi="latestTitle">أحدث الإضافات</h3>
-          <p class="portal-subdesc" data-pi="latestDesc">مذكرات وصيغ وأحكام مختارة.</p>
+
+          <div class="portal-rail" id="favSection" hidden>
+            <h3 class="portal-subhead" data-pi="favTitle">مفضلتي</h3>
+            <div class="lib-grid" id="favGrid"></div>
+          </div>
+          <div class="portal-rail" id="recentSection" hidden>
+            <h3 class="portal-subhead" data-pi="recentTitle">آخر ما شاهدت</h3>
+            <div class="lib-grid" id="recentGrid"></div>
+          </div>
+
+          <h3 class="portal-subhead" data-pi="latestTitle">ملفات مختارة</h3>
+          <p class="portal-subdesc" data-pi="latestDesc">مذكرات وصيغ وأحكام مختارة من البوابة.</p>
           <div class="lib-grid" id="latestGrid"></div>
           <div class="lib-empty" id="latestEmpty">
             <p data-pi="latestEmpty">مذكرات وصيغ وأحكام من واقع العمل القانوني في الكويت، مع معاينة للصفحة الأولى والملف الكامل للمشتركين.</p>
           </div>
+
+          <h3 class="portal-subhead" data-pi="resultsTitle">نتائج التصفح والبحث</h3>
           <div class="lib-grid" id="portalGrid"></div>
           <div class="lib-empty" id="portalEmpty">
             <h3 data-pi="comingSoonFiles">مكتبة المذكرات والصيغ والأحكام</h3>
             <p data-pi="comingSoonFilesText">تصفّح المعاينة، والملف الكامل بصيغة Word للمشتركين. للاشتراك راسلنا واتساب.</p>
+          </div>
+          <div class="portal-more-wrap" id="portalMoreWrap" hidden>
+            <button type="button" class="btn btn-navy" id="portalMoreBtn" data-pi="showMore">عرض المزيد</button>
+          </div>
+
+          <div class="portal-two">
+            <div class="portal-card" id="branchAlertsCard">
+              <h3 data-pi="alertsTitle">تنبيهات الفروع</h3>
+              <p data-pi="alertsDesc">اختر الفروع التي تهمك، وسنعلمك عند إضافة ملفات جديدة فيها.</p>
+              <div class="portal-alert-chips" id="portalAlertChips" role="group" aria-label="فروع التنبيهات" data-pi-aria="alertsAria"></div>
+              <p class="portal-msg" id="portalAlertsMsg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="portal-card" id="requestFileCard">
+              <h3 data-pi="requestTitle">طلب ملف</h3>
+              <p data-pi="requestDesc">لم تجد الملف الذي تبحث عنه؟ اطلبه وسنسعى لتوفيره لك.</p>
+              <form class="portal-req-form" id="portalRequestForm" novalidate>
+                <div class="f-field">
+                  <label for="reqBranch"><span data-pi="requestBranchLabel">الفرع</span></label>
+                  <select id="reqBranch"></select>
+                </div>
+                <div class="f-field">
+                  <label for="reqDetails"><span data-pi="requestDetailsLabel">وصف الملف المطلوب</span> <span class="req">*</span></label>
+                  <textarea id="reqDetails" rows="3" placeholder="مثال: مذكرة دفاع في دعوى تعويض عن إصابة عمل" data-pi-ph="requestDetailsPh"></textarea>
+                </div>
+                <div class="f-field">
+                  <label for="reqEmail"><span data-pi="requestEmailLabel">بريدك الإلكتروني للرد عليك</span></label>
+                  <input type="email" id="reqEmail" autocomplete="email" placeholder="example@mail.com" dir="ltr" style="text-align:left" />
+                </div>
+                <div class="f-actions" style="margin-top:4px">
+                  <button type="submit" class="btn btn-navy" id="reqSubmit" data-pi="requestSubmit">إرسال الطلب</button>
+                </div>
+              </form>
+              <p class="portal-msg" id="portalRequestMsg" role="status" aria-live="polite"></p>
+              <div class="portal-fallback" id="portalRequestFallback" hidden>
+                <a class="btn btn-wa" id="reqWaBtn" href="#" target="_blank" rel="noopener" data-pi="requestWa">إرسال الطلب عبر واتساب</a>
+                <a class="btn btn-outline-navy" id="reqMailBtn" href="#" data-pi="requestMail">إرسال الطلب بالبريد</a>
+              </div>
+            </div>
           </div>
           <div class="lib-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
@@ -314,6 +389,17 @@
           </div>
         </div>
       </section>
+      <div class="portal-modal" id="portalPreviewModal" role="dialog" aria-modal="true" aria-labelledby="portalPreviewTitle" hidden>
+        <div class="portal-modal-backdrop" data-portal-modal-close></div>
+        <div class="portal-modal-box">
+          <div class="portal-modal-head">
+            <h3 id="portalPreviewTitle"></h3>
+            <button type="button" class="portal-modal-close" data-portal-modal-close aria-label="إغلاق" data-pi-aria="closeAria">&times;</button>
+          </div>
+          <div class="portal-modal-body" id="portalPreviewBody"></div>
+          <div class="portal-modal-actions" id="portalPreviewActions"></div>
+        </div>
+      </div>
     </main>
 
     <!-- التذييل -->
@@ -392,9 +478,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
     <script src="assets/firebase-config.js"></script>
-    <script src="assets/site.js?v=20261217j"></script>
+    <script src="assets/site.js?v=20261217k"></script>
     <script src="assets/auth-nav.js?v=20261217g" defer></script>
-    <script src="assets/portal.js?v=20261217g"></script>
+    <script src="assets/portal.js?v=20261217p1"></script>
     <script src="assets/account.js?v=20261215u" defer></script>
   <script src="assets/pwa-register.js?v=20261216b" defer></script>    <script src="assets/dev7-theme.js?v=20261215p" defer></script>
       <script src="assets/dev8-notify.js?v=20261215q" defer></script>

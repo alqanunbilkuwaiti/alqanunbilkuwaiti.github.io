@@ -167,6 +167,7 @@
               <select id="judgChamber"></select>
             </div>
             <button type="button" class="btn btn-navy judg-clear" id="judgClear" data-j-i18n="clear">مسح البحث</button>
+            <a class="btn btn-gold judg-clear" id="judgPortal" href="portal.html?type=cassation" data-j-i18n="portalSearch">ابحث في بوابة الأحكام</a>
           </form>
           <p class="judg-count" id="judgCount" role="status" aria-live="polite"></p>
 
@@ -253,7 +254,7 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261217j"></script>
+    <script src="assets/site.js?v=20261217k"></script>
     <script src="assets/auth-nav.js?v=20261217g" defer></script>
       <script>
     /* أحكام التمييز — نبذة للزائر والاطلاع الكامل للمشتركين */
@@ -303,6 +304,9 @@
           locked: "الاطلاع الكامل على هذا الحكم للمشتركين.",
           subscribe: "اشترك عبر واتساب",
           login: "تسجيل الدخول",
+          portalSearch: "ابحث في بوابة الأحكام",
+          portalCard: "النبذة والملفات المرتبطة في البوابة",
+          portalFull: "النص الكامل في البوابة ←",
           countSome: function (n, total) { return "عرض " + n + " من " + total + " من الأحكام"; }
         },
         en: {
@@ -330,6 +334,9 @@
           locked: "Full access to this judgment is for subscribers.",
           subscribe: "Subscribe via WhatsApp",
           login: "Log in",
+          portalSearch: "Search the judgments portal",
+          portalCard: "Summary & related files in the portal",
+          portalFull: "Full text in the portal \u2192",
           countSome: function (n, total) { return "Showing " + n + " of " + total + " judgments"; }
         }
       };
@@ -392,6 +399,30 @@
         return true;
       }
 
+      /* عقد رابط البوابة (متفق عليه مرحليًا):
+         portal.html?q=<نص البحث>&branch=<فرع>&type=cassation
+         branch: civil|commercial|criminal|labor|personal-status|administrative|real-estate|execution
+         تُحذف المعلمة الفارغة. */
+      var BRANCH = { "مدني": "civil", "تجاري": "commercial", "جزائي": "criminal",
+        "عمالي": "labor", "أحوال شخصية": "personal-status", "إداري": "administrative",
+        "إيجارات": "real-estate", "تنفيذ": "execution",
+        "Civil": "civil", "Commercial": "commercial", "Criminal": "criminal",
+        "Labour": "labor", "Personal Status": "personal-status",
+        "Administrative": "administrative", "Rents": "real-estate", "Execution": "execution" };
+      function portalUrl(q, chamber) {
+        var parts = [];
+        if (q) parts.push("q=" + encodeURIComponent(q));
+        if (BRANCH[chamber]) parts.push("branch=" + BRANCH[chamber]);
+        parts.push("type=cassation");
+        return "portal.html?" + parts.join("&");
+      }
+      function syncPortalBtn() {
+        var btn = document.getElementById("judgPortal"); if (!btn) return;
+        var q = [qEl.value.trim(),
+                 noEl.value.trim() ? (lang() === "en" ? "Appeal " : "الطعن ") + noEl.value.trim() : "",
+                 yearEl.value].filter(Boolean).join(" ");
+        btn.href = portalUrl(q, chamberEl.value);
+      }
       function fullAccess() {
         try {
           var st = JSON.parse(window.localStorage.getItem("qbk-auth-nav") || "null");
@@ -422,9 +453,11 @@
               '<span>' + esc(t("session")) + ' <bdi dir="ltr">' + esc(j.session) + "</bdi></span>" +
             "</div>" +
             (full
-              ? '<p class="judg-source"><a href="' + esc(j.sourceUrl) + '">' + esc(t("source")) + "</a></p>"
+              ? '<p class="judg-source"><a href="' + esc(j.sourceUrl) + '">' + esc(t("source")) + "</a>" +
+                ' &nbsp;·&nbsp; <a href="' + portalUrl((lang() === "en" ? "Appeal " : "الطعن ") + j.appealNo + " " + j.year, en ? j.chamberEn : j.chamberAr) + '">' + esc(t("portalFull")) + "</a></p>"
               : '<div class="judg-locked"><p>' + esc(t("locked")) + "</p>" +
                 '<div class="judg-actions">' +
+                '<a class="btn btn-navy" href="' + portalUrl((lang() === "en" ? "Appeal " : "الطعن ") + j.appealNo + " " + j.year, en ? j.chamberEn : j.chamberAr) + '">' + esc(t("portalCard")) + "</a>" +
                 '<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/96551795131?text=' +
                   encodeURIComponent(en ? "Hello, I would like to subscribe to Alqanun Balkuwaiti." : "مرحبًا، أرغب في الاشتراك في القانون بالكويتي.") +
                   '">' + esc(t("subscribe")) + "</a>" +
@@ -432,6 +465,7 @@
                 "</div></div>") +
             "</div></article>";
         }).join("");
+        syncPortalBtn();
         emptyEl.hidden = rows.length > 0;
         countEl.textContent = t("countSome")(rows.length, JUDGMENTS.length);
       }

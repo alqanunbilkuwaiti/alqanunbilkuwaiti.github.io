@@ -1,24 +1,18 @@
-/* بوابة القانون بالكويتي */
+/* بوابة القانون بالكويتي — الحساب، تصفح الملفات، المعاينة، المفضلة، التنبيهات، طلب ملف */
 (function () {
   "use strict";
 
   /* ---------- نصوص ديناميكية (عربي / English) ---------- */
   var PORTAL_I18N = {
     ar: {
-      authLoginTab: "تسجيل الدخول",
-      authRegisterTab: "إنشاء حساب",
+      authLoginTab: "تسجيل الدخول", authRegisterTab: "إنشاء حساب",
       authTitle: "حسابك في البوابة",
       authTitleSub: "سجّل حسابك واستمتع بمزايا بوابة القانون بالكويتي.",
-      authNameLabel: "الاسم الكامل",
-      authNamePh: "اكتب اسمك الكامل",
-      authEmailLabel: "البريد الإلكتروني",
-      authEmailPh: "example@mail.com",
-      authPassLabel: "كلمة المرور",
-      authPassPh: "6 أحرف على الأقل",
-      authLoginBtn: "دخول",
-      authRegisterBtn: "إنشاء الحساب",
-      authGoogleBtn: "المتابعة عبر Google",
-      authOr: "أو",
+      authNameLabel: "الاسم الكامل", authNamePh: "اكتب اسمك الكامل",
+      authEmailLabel: "البريد الإلكتروني", authEmailPh: "example@mail.com",
+      authPassLabel: "كلمة المرور", authPassPh: "6 أحرف على الأقل",
+      authLoginBtn: "دخول", authRegisterBtn: "إنشاء الحساب",
+      authGoogleBtn: "المتابعة عبر Google", authOr: "أو",
       authReset: "نسيت كلمة المرور؟",
       authResetSent: "أرسلنا رابط إعادة التعيين إلى بريدك — تفقد صندوق الوارد.",
       authComingSoon: "للاشتراك أو الاستفسار راسلنا واتساب.",
@@ -30,66 +24,93 @@
       errUserNotFound: "لا يوجد حساب بهذا البريد — أنشئ حسابًا جديدًا.",
       errPopupClosed: "أُغلقت نافذة Google قبل إكمال التسجيل.",
       errTooMany: "محاولات كثيرة — انتظر قليلًا ثم حاول.",
-      acctTitle: "حسابي",
-      acctEmailLabel: "البريد الإلكتروني",
-      acctNameLabel: "الاسم",
-      acctSubLabel: "حالة الاشتراك",
-      subNone: "غير مشترك",
-      subAdmin: "مدير الموقع — مزايا كاملة",
-      subActive: "مشترك حتى",
-      subExpired: "انتهى الاشتراك",
-      subUnknown: "—",
-      acctLogout: "تسجيل الخروج",
+      acctTitle: "حسابي", acctEmailLabel: "البريد الإلكتروني", acctNameLabel: "الاسم",
+      acctSubLabel: "حالة الاشتراك", subNone: "غير مشترك",
+      subAdmin: "مدير الموقع — مزايا كاملة", subActive: "مشترك حتى",
+      subExpired: "انتهى الاشتراك", subUnknown: "—", acctLogout: "تسجيل الخروج",
       subPriceTbd: "مزايا الاشتراك: الاطلاع الكامل على ملفات البوابة وأحكام التمييز.",
-      subWaBtn: "اشترك عبر واتساب",
-      subWaNote: "للاشتراك راسلنا واتساب.",
-      previewShow: "معاينة",
-      previewHide: "إخفاء المعاينة",
+      subWaBtn: "اشترك عبر واتساب", subWaNote: "للاشتراك راسلنا واتساب.",
+      previewShow: "معاينة الصفحة الأولى", previewHide: "إخفاء المعاينة",
+      previewSoon: "المعاينة تُجهز — ستظهر هنا قريبًا.",
       fullBtn: "الملف الكامل",
       lockedNote: "الملف الكامل للمشتركين.",
+      lockedLogin: "سجّل الدخول واشترك للحصول على الملف الكامل.",
+      deliverySoon: "تسليم الملف الكامل يُجهز الآن — راسلنا واتساب وسنرسله لك.",
+      deliveryWa: "طلب الملف عبر واتساب",
+      downloadPreparing: "جارٍ تجهيز ملفك…",
+      downloadLimitReached: "بلغت حد التنزيلات اليومي لحسابك — حاول غدًا، أو راسلنا واتساب إن احتجت ملفًا عاجلًا.",
+      downloadFailed: "تعذّر تجهيز الملف الآن — حاول مرة أخرى أو راسلنا واتساب.",
       latestEmpty: "مذكرات وصيغ وأحكام من واقع العمل القانوني في الكويت، مع معاينة للصفحة الأولى والملف الكامل للمشتركين.",
-      gridEmpty: "لا توجد ملفات مطابقة لبحثك في هذا التصنيف.",
+      gridEmpty: "لا توجد ملفات مطابقة لبحثك — جرّب كلمة أخرى أو امسح الفلاتر، أو اطلب الملف من الأسفل.",
       comingSoonFiles: "مكتبة المذكرات والصيغ والأحكام",
       comingSoonFilesText: "تصفّح المعاينة، والملف الكامل بصيغة Word للمشتركين. للاشتراك راسلنا واتساب.",
+      catalogSoon: "ملفات البوابة تُجهز الآن وستظهر هنا قريبًا. يمكنك إنشاء حسابك وطلب ملف بعينه، وسنعلمك عند إتاحته.",
+      catalogRetry: "إعادة المحاولة",
+      catalogLoading: "جارٍ تحميل ملفات البوابة…",
       portalTitle: "بوابة القانون بالكويتي",
       portalSub: "مكتبة المذكرات والصيغ القانونية",
       portalDesc: "مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت — منسقة وجاهزة للاستخدام، مع معاينة مجانية للصفحة الأولى والملف الكامل للمشتركين.",
       portalVerifyBadge: "منسقة ومتحققة",
-      portalSearchPh: "ابحث: موضوع المذكرة أو المحكمة…",
+      portalSearchPh: "ابحث: موضوع المذكرة أو المادة أو حكم التمييز…",
       portalSearchAria: "بحث في ملفات البوابة",
-      portalFiltersAria: "تصنيفات ملفات البوابة",
-      portalAll: "الكل",
-      portalBranchLabel: "الفرع:",
-      portalTypeLabel: "النوع:",
-      portalTypeAll: "كل الأنواع",
-      latestTitle: "أحدث الإضافات",
-      latestDesc: "مذكرات وصيغ وأحكام مختارة.",
+      portalFiltersAria: "فروع ملفات البوابة",
+      portalAll: "الكل", portalBranchLabel: "الفرع:",
+      portalTypeLabel: "النوع:", portalTypeAll: "كل الأنواع", portalTypeAria: "نوع الملف",
+      portalSubjectLabel: "الموضوع:", portalSubjectAll: "كل الموضوعات", portalSubjectAria: "موضوع الملف",
+      portalSortLabel: "الترتيب:", portalSortAria: "ترتيب النتائج",
+      sortImportance: "الأهمية", sortTitle: "العنوان",
+      clearFilters: "مسح البحث والفلاتر",
+      latestTitle: "ملفات مختارة", latestDesc: "مذكرات وصيغ وأحكام مختارة من البوابة.",
+      resultsTitle: "نتائج التصفح والبحث",
       portalFilesTitle: "ملفات البوابة",
       portalNoteTitle: "مزايا البوابة",
       portalNote1: "معاينة الصفحة الأولى من كل ملف.",
       portalNote2: "الملف الكامل والاطلاع الكامل على أحكام التمييز للمشتركين.",
       portalNote3: "الملفات بصيغة Word قابلة للتعديل وجاهزة للاستخدام.",
       portalNote4: "المحتوى توعية عامة وليس استشارة قانونية.",
+      resultsCount: "ملف", resultsShowing: "عرض", resultsOf: "من",
+      showMore: "عرض المزيد",
+      favTitle: "مفضلتي", recentTitle: "آخر ما شاهدت",
+      favAdd: "أضف إلى المفضلة", favRemove: "أزل من المفضلة",
+      favAdded: "أُضيف إلى مفضلتك.", favRemoved: "أُزيل من مفضلتك.",
+      articlesLabel: "المواد:", cassationLabel: "أحكام التمييز:",
+      topicLink: "موضوع مرتبط",
+      voiceAria: "بحث صوتي", voiceListening: "تحدث الآن…",
+      voiceUnsupported: "البحث الصوتي غير متاح في متصفحك — اكتب بحثك بدلًا من ذلك.",
+      voiceError: "لم نسمعك جيدًا — حاول مرة أخرى أو اكتب بحثك.",
+      alertsTitle: "تنبيهات الفروع", alertsAria: "فروع التنبيهات",
+      alertsDesc: "اختر الفروع التي تهمك، وسنعلمك عند إضافة ملفات جديدة فيها.",
+      alertsSaved: "حُفظت تنبيهاتك.",
+      alertsSavedGuest: "حُفظ اختيارك على هذا الجهاز — سجّل الدخول ليصلك التنبيه على حسابك.",
+      requestTitle: "طلب ملف",
+      requestDesc: "لم تجد الملف الذي تبحث عنه؟ اطلبه وسنسعى لتوفيره لك.",
+      requestBranchLabel: "الفرع", requestDetailsLabel: "وصف الملف المطلوب",
+      requestDetailsPh: "مثال: مذكرة دفاع في دعوى تعويض عن إصابة عمل",
+      requestEmailLabel: "بريدك الإلكتروني للرد عليك",
+      requestSubmit: "إرسال الطلب", requestWa: "إرسال الطلب عبر واتساب",
+      requestMail: "إرسال الطلب بالبريد",
+      requestNeedDetails: "اكتب وصف الملف الذي تطلبه أولًا.",
+      requestSending: "جارٍ إرسال طلبك…",
+      requestSent: "وصلنا طلبك — سنرد عليك قريبًا بإذن الله.",
+      requestFallback: "تعذّر إرسال الطلب من هنا الآن — أرسله واتساب أو بالبريد وسنرد عليك.",
+      requestBranchAny: "أي فرع / غير متأكد",
+      closeAria: "إغلاق",
       waMsgSub: "مرحبًا، أرغب في الاشتراك في بوابة القانون بالكويتي.",
       waMsgSubEmail: "مرحبًا، أرغب في الاشتراك في بوابة القانون بالكويتي. بريد حسابي: ",
       waMsgFile: "مرحبًا، أرغب في الحصول على الملف الكامل: ",
+      waMsgRequest: "مرحبًا، أطلب ملفًا من بوابة القانون بالكويتي: ",
+      mailSubjectRequest: "طلب ملف من بوابة القانون بالكويتي",
       noAccount: "سجّل الدخول أولًا لعرض حالة اشتراكك."
     },
     en: {
-      authLoginTab: "Log in",
-      authRegisterTab: "Create account",
+      authLoginTab: "Log in", authRegisterTab: "Create account",
       authTitle: "Your portal account",
       authTitleSub: "Create your account and enjoy the portal benefits.",
-      authNameLabel: "Full name",
-      authNamePh: "Type your full name",
-      authEmailLabel: "Email address",
-      authEmailPh: "example@mail.com",
-      authPassLabel: "Password",
-      authPassPh: "At least 6 characters",
-      authLoginBtn: "Log in",
-      authRegisterBtn: "Create account",
-      authGoogleBtn: "Continue with Google",
-      authOr: "or",
+      authNameLabel: "Full name", authNamePh: "Type your full name",
+      authEmailLabel: "Email address", authEmailPh: "example@mail.com",
+      authPassLabel: "Password", authPassPh: "At least 6 characters",
+      authLoginBtn: "Log in", authRegisterBtn: "Create account",
+      authGoogleBtn: "Continue with Google", authOr: "or",
       authReset: "Forgot your password?",
       authResetSent: "We sent a password-reset link to your email — check your inbox.",
       authComingSoon: "Message us on WhatsApp to subscribe or ask a question.",
@@ -101,66 +122,98 @@
       errUserNotFound: "No account with this email — create a new account.",
       errPopupClosed: "The Google window was closed before sign-in finished.",
       errTooMany: "Too many attempts — wait a little and try again.",
-      acctTitle: "My account",
-      acctEmailLabel: "Email address",
-      acctNameLabel: "Name",
-      acctSubLabel: "Subscription status",
-      subNone: "Not subscribed",
-      subAdmin: "Site administrator — full benefits",
-      subActive: "Subscribed until",
-      subExpired: "Subscription expired",
-      subUnknown: "—",
-      acctLogout: "Log out",
+      acctTitle: "My account", acctEmailLabel: "Email address", acctNameLabel: "Name",
+      acctSubLabel: "Subscription status", subNone: "Not subscribed",
+      subAdmin: "Site administrator — full benefits", subActive: "Subscribed until",
+      subExpired: "Subscription expired", subUnknown: "—", acctLogout: "Log out",
       subPriceTbd: "Subscriber benefits: full access to the portal files and cassation judgments.",
-      subWaBtn: "Subscribe via WhatsApp",
-      subWaNote: "Message us on WhatsApp to subscribe.",
-      previewShow: "Preview",
-      previewHide: "Hide preview",
+      subWaBtn: "Subscribe via WhatsApp", subWaNote: "Message us on WhatsApp to subscribe.",
+      previewShow: "Preview first page", previewHide: "Hide preview",
+      previewSoon: "The preview is being prepared — it will appear here soon.",
       fullBtn: "Full file",
       lockedNote: "The full file is for subscribers.",
+      lockedLogin: "Log in and subscribe to get the full file.",
+      deliverySoon: "Full-file delivery is being prepared — message us on WhatsApp and we will send it to you.",
+      deliveryWa: "Request the file on WhatsApp",
+      downloadPreparing: "Preparing your file…",
+      downloadLimitReached: "You have reached your daily download limit — try tomorrow, or message us on WhatsApp for an urgent file.",
+      downloadFailed: "We could not prepare the file now — try again or message us on WhatsApp.",
       latestEmpty: "Memos, forms and judgments from real legal practice in Kuwait, with a first-page preview and the full file for subscribers.",
-      gridEmpty: "No files match your search in this category.",
+      gridEmpty: "No files match your search — try another word, clear the filters, or request the file below.",
       comingSoonFiles: "Library of Memos, Forms and Judgments",
       comingSoonFilesText: "Browse the preview; the full Word file is for subscribers. Message us on WhatsApp to subscribe.",
+      catalogSoon: "The portal files are being prepared and will appear here soon. You can create your account and request a specific file, and we will let you know when it is available.",
+      catalogRetry: "Try again",
+      catalogLoading: "Loading the portal files…",
       portalTitle: "Al-Qanun Bil-Kuwaiti Portal",
       portalSub: "Library of Legal Memos and Forms",
       portalDesc: "Memos, petitions, bundles and judgments from real legal practice in Kuwait — formatted and ready to use, with a free preview of the first page and the full file for subscribers.",
       portalVerifyBadge: "Formatted and verified",
-      portalSearchPh: "Search: memo subject or court…",
+      portalSearchPh: "Search: memo subject, article or cassation judgment…",
       portalSearchAria: "Search the portal files",
-      portalFiltersAria: "Portal file categories",
-      portalAll: "All",
-      portalBranchLabel: "Branch:",
-      portalTypeLabel: "Type:",
-      portalTypeAll: "All types",
-      latestTitle: "Latest additions",
-      latestDesc: "Selected memos, forms and judgments.",
+      portalFiltersAria: "Portal file branches",
+      portalAll: "All", portalBranchLabel: "Branch:",
+      portalTypeLabel: "Type:", portalTypeAll: "All types", portalTypeAria: "File type",
+      portalSubjectLabel: "Subject:", portalSubjectAll: "All subjects", portalSubjectAria: "File subject",
+      portalSortLabel: "Sort:", portalSortAria: "Sort results",
+      sortImportance: "Importance", sortTitle: "Title",
+      clearFilters: "Clear search and filters",
+      latestTitle: "Selected files", latestDesc: "Selected memos, forms and judgments from the portal.",
+      resultsTitle: "Browse and search results",
       portalFilesTitle: "Portal files",
       portalNoteTitle: "Portal benefits",
       portalNote1: "Preview the first page of every file.",
       portalNote2: "The full file and full access to cassation judgments for subscribers.",
       portalNote3: "Files are editable Word documents, ready to use.",
       portalNote4: "Content is general legal awareness, not legal advice.",
+      resultsCount: "files", resultsShowing: "Showing", resultsOf: "of",
+      showMore: "Show more",
+      favTitle: "My favourites", recentTitle: "Recently viewed",
+      favAdd: "Add to favourites", favRemove: "Remove from favourites",
+      favAdded: "Added to your favourites.", favRemoved: "Removed from your favourites.",
+      articlesLabel: "Articles:", cassationLabel: "Cassation:",
+      topicLink: "Related topic",
+      voiceAria: "Voice search", voiceListening: "Speak now…",
+      voiceUnsupported: "Voice search is not available in your browser — type your search instead.",
+      voiceError: "We did not hear you clearly — try again or type your search.",
+      alertsTitle: "Branch alerts", alertsAria: "Alert branches",
+      alertsDesc: "Choose the branches you care about and we will let you know when new files are added.",
+      alertsSaved: "Your alerts are saved.",
+      alertsSavedGuest: "Your choice is saved on this device — log in so alerts reach your account.",
+      requestTitle: "Request a file",
+      requestDesc: "Could not find the file you need? Request it and we will do our best to provide it.",
+      requestBranchLabel: "Branch", requestDetailsLabel: "Describe the file you need",
+      requestDetailsPh: "Example: defence memo in a work-injury compensation claim",
+      requestEmailLabel: "Your email for our reply",
+      requestSubmit: "Send request", requestWa: "Send the request on WhatsApp",
+      requestMail: "Send the request by email",
+      requestNeedDetails: "Please describe the file you are requesting first.",
+      requestSending: "Sending your request…",
+      requestSent: "We received your request — we will reply soon.",
+      requestFallback: "The request could not be sent from here now — send it on WhatsApp or by email and we will reply.",
+      requestBranchAny: "Any branch / not sure",
+      closeAria: "Close",
       waMsgSub: "Hello, I would like to subscribe to the Al-Qanun Bil-Kuwaiti Portal.",
       waMsgSubEmail: "Hello, I would like to subscribe to the Al-Qanun Bil-Kuwaiti Portal. My account email is: ",
       waMsgFile: "Hello, I would like to obtain the full file: ",
+      waMsgRequest: "Hello, I would like to request a file from the Al-Qanun Bil-Kuwaiti Portal: ",
+      mailSubjectRequest: "File request — Al-Qanun Bil-Kuwaiti Portal",
       noAccount: "Log in first to view your subscription status."
     }
   };
 
-  var PORTAL_BRANCHES = [
-    { id: "all", ar: "الكل", en: "All" },
+  /* فروع وأنواع معروفة — تُستكمل من بيانات الملفات عند وصولها */
+  var KNOWN_BRANCHES = [
     { id: "civil", ar: "مدني", en: "Civil" },
-    { id: "family", ar: "أحوال شخصية", en: "Personal Status" },
+    { id: "personal-status", ar: "أحوال شخصية", en: "Personal Status" },
     { id: "commercial", ar: "تجاري", en: "Commercial" },
     { id: "criminal", ar: "جنائي", en: "Criminal" },
     { id: "labor", ar: "عمالي", en: "Labour" },
-    { id: "admin", ar: "إداري", en: "Administrative" },
-    { id: "realestate", ar: "عقاري", en: "Real Estate" },
+    { id: "administrative", ar: "إداري", en: "Administrative" },
+    { id: "real-estate", ar: "عقاري", en: "Real Estate" },
     { id: "unclassified", ar: "أخرى", en: "Other" }
   ];
-  var PORTAL_TYPES = [
-    { id: "all", ar: "كل الأنواع", en: "All types" },
+  var KNOWN_TYPES = [
     { id: "memo", ar: "مذكرة", en: "Memo" },
     { id: "petition", ar: "صحيفة دعوى", en: "Statement of Claim" },
     { id: "bundle", ar: "حافظة مستندات", en: "Bundle of Documents" },
@@ -170,23 +223,39 @@
     { id: "contract", ar: "عقد", en: "Contract" }
   ];
 
-  /* ملفات البوابة */
-  var LOCAL_PORTAL_FILES = [];
-
   var WA_INTL = "96551795131";
-  var portalUser = null;
-  var portalSub = null;
-  var portalIsAdmin = false;
-  var portalFiles = [];
-  var fBranch = "all";
-  var fType = "all";
-  var fQuery = "";
-  var fbReady = false;
-  var auth = null;
-  var db = null;
-  var storage = null;
-  var authMode = "login";
-  var subUnsub = null;
+  var CONTACT_EMAIL = "info.iAbozaidLaw@gmail.com";
+
+  /* إعدادات قابلة للضبط من assets/portal-config.json */
+  var CONFIG = {
+    catalogBase: "assets/portal-catalog/",
+    manifestFile: "manifest.json",
+    featuredFile: "featured.json",
+    downloadEndpoint: "",
+    dailyDownloadLimit: 20,
+    pageSize: 24
+  };
+
+  var portalUser = null, portalSub = null, portalIsAdmin = false;
+  var fbReady = false, auth = null, db = null, storage = null;
+  var authMode = "login", subUnsub = null, syncedUid = null;
+
+  /* حالة الملفات */
+  var itemsByRef = {};          /* ref -> ملف منقّح */
+  var itemOrder = [];           /* refs بترتيب الوصول */
+  var featuredRefs = [];
+  var branchShards = {};        /* branchId -> {url,count,loaded,loading,labelAr,labelEn} */
+  var branchList = KNOWN_BRANCHES.slice();
+  var catalogState = "loading"; /* loading | ready | missing */
+  var allShardsRequested = false;
+  var fBranch = "all", fType = "all", fSubject = "all", fQuery = "", fSort = "importance";
+  var shownCount = CONFIG.pageSize;
+  var currentResults = [];
+
+  /* المفضلة وآخر مشاهدة وتنبيهات الفروع */
+  var favorites = loadLocal("qbk-portal-favs", []);
+  var recent = loadLocal("qbk-portal-recent", []);
+  var branchAlerts = loadLocal("qbk-portal-alerts", []);
 
   function el(id) { return document.getElementById(id); }
   function plang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
@@ -194,26 +263,86 @@
     var d = PORTAL_I18N[plang()] || PORTAL_I18N.ar;
     return (d[key] != null ? d[key] : PORTAL_I18N.ar[key] || key);
   }
-  function branchName(id) {
-    for (var i = 0; i < PORTAL_BRANCHES.length; i++) {
-      if (PORTAL_BRANCHES[i].id === id) return plang() === "en" ? PORTAL_BRANCHES[i].en : PORTAL_BRANCHES[i].ar;
-    }
-    return id;
-  }
-  function typeName(id) {
-    for (var i = 0; i < PORTAL_TYPES.length; i++) {
-      if (PORTAL_TYPES[i].id === id) return plang() === "en" ? PORTAL_TYPES[i].en : PORTAL_TYPES[i].ar;
-    }
-    return id;
-  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function fmtDate(d) {
-    try {
-      return d.toLocaleDateString(plang() === "en" ? "en-GB" : "ar-KW", { year: "numeric", month: "long", day: "numeric" });
-    } catch (e) { return ""; }
+  function loadLocal(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; }
+    catch (e) { return fallback; }
   }
+  function saveLocal(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function fmtDate(d) {
+    try { return d.toLocaleDateString(plang() === "en" ? "en-GB" : "ar-KW", { year: "numeric", month: "long", day: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  /* تطبيع عربي للبحث: همزات وتاء مربوطة وألف مقصورة وتشكيل وتطويل وأرقام */
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[ً-ٰٟ]/g, "").replace(/ـ/g, "")
+      .replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+      .replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+      .replace(/\s+/g, " ").trim();
+  }
+  function safeUrl(u) {
+    u = String(u || "").trim();
+    if (!u) return "";
+    if (/^(https?:)?\/\//i.test(u) || /^[a-z0-9_\-.\/]+(\?[^\s]*)?(#[^\s]*)?$/i.test(u)) return u;
+    return "";
+  }
+
+  /* ---------- تسميات الفروع والأنواع ---------- */
+  function isExcludedBranch(id, label) {
+    var s = norm(String(id || "") + " " + String(label || ""));
+    return s.indexOf("egypt") !== -1 || s.indexOf("مصري") !== -1 || /(^|\s)مصر(\s|$)/.test(s);
+  }
+  function knownLabel(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return plang() === "en" ? list[i].en : list[i].ar;
+    return null;
+  }
+  function branchName(id) {
+    if (id === "all") return pt("portalAll");
+    var sh = branchShards[id];
+    if (plang() === "en") {
+      var en = (sh && sh.labelEn) || knownLabel(KNOWN_BRANCHES, id);
+      if (en) return en;
+    }
+    if (sh) { var l = sh.labelAr || sh.labelEn; if (l) return l; }
+    for (var i = 0; i < branchList.length; i++) if (branchList[i].id === id) return plang() === "en" ? (branchList[i].en || branchList[i].ar || id) : (branchList[i].ar || branchList[i].en || id);
+    return knownLabel(KNOWN_BRANCHES, id) || id;
+  }
+  var TYPE_AR_EN = {
+    "حكم": "Judgment", "مذكرة": "Memo", "مذكره": "Memo",
+    "صحيفة دعوى": "Statement of Claim", "صحيفه دعوي": "Statement of Claim",
+    "صحيفة استئناف": "Appeal Petition", "حافظة مستندات": "Bundle of Documents",
+    "طلب": "Request", "إنذار": "Notice", "انذار": "Notice", "عقد": "Contract",
+    "إقرار": "Declaration", "توكيل": "Power of Attorney", "محضر": "Minutes"
+  };
+  function typeName(id) {
+    var known = knownLabel(KNOWN_TYPES, id);
+    if (known) return known;
+    if (plang() === "en" && TYPE_AR_EN[id]) return TYPE_AR_EN[id];
+    return id;
+  }
+  /* قيمة الفرع في السجل قد تكون التسمية العربية نفسها */
+  function branchIdFromValue(v) {
+    v = String(v || "").trim();
+    if (!v) return "unclassified";
+    if (branchShards[v]) return v;
+    var nv = norm(v.replace(/[-_]/g, " "));
+    for (var i = 0; i < branchList.length; i++) {
+      var b = branchList[i];
+      if (b.id === v) return v;
+      if (norm(String(b.ar || "").replace(/[-_]/g, " ")) === nv) return b.id;
+      if (norm(String(b.en || "")) === nv) return b.id;
+    }
+    var map = { "مدني": "civil", "تجاري": "commercial", "جنائي": "criminal",
+      "احوال شخصيه": "personal-status", "اداري": "administrative",
+      "عمالي": "labor", "عقاري": "real-estate" };
+    return map[nv] || v;
+  }
+
+  /* ---------- الاشتراك ---------- */
   function expiryDate(sub) {
     if (!sub || !sub.subscriptionExpires) return null;
     var e = sub.subscriptionExpires;
@@ -232,10 +361,7 @@
     if (!portalUser) return pt("noAccount");
     if (portalIsAdmin) return pt("subAdmin");
     if (!portalSub) return pt("subUnknown");
-    if (isSubscribed()) {
-      var d = expiryDate(portalSub);
-      return pt("subActive") + " " + (d ? fmtDate(d) : "");
-    }
+    if (isSubscribed()) { var d = expiryDate(portalSub); return pt("subActive") + " " + (d ? fmtDate(d) : ""); }
     if (portalSub.subscriptionStatus === "active") return pt("subExpired");
     return pt("subNone");
   }
@@ -243,41 +369,38 @@
     var msg = portalUser && portalUser.email ? pt("waMsgSubEmail") + portalUser.email : pt("waMsgSub");
     return "https://wa.me/" + WA_INTL + "?text=" + encodeURIComponent(msg);
   }
+  function waFileUrl(f) {
+    return "https://wa.me/" + WA_INTL + "?text=" + encodeURIComponent(pt("waMsgFile") + (f.title || "") + (f.ref ? " (" + f.ref + ")" : ""));
+  }
 
-  /* ---------- تطبيق النصوص الثابتة في الصفحة ---------- */
+  /* ---------- نصوص الصفحة الثابتة ---------- */
   function applyPortalI18n() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-pi]"), function (node) {
-      var k = node.getAttribute("data-pi");
-      var v = pt(k);
+      var v = pt(node.getAttribute("data-pi"));
       if (v != null) node.textContent = v;
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-pi-ph]"), function (node) {
-      var k = node.getAttribute("data-pi-ph");
-      var v = pt(k);
+      var v = pt(node.getAttribute("data-pi-ph"));
       if (v != null) node.setAttribute("placeholder", v);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-pi-aria]"), function (node) {
-      var k = node.getAttribute("data-pi-aria");
-      var v = pt(k);
+      var v = pt(node.getAttribute("data-pi-aria"));
       if (v != null) node.setAttribute("aria-label", v);
     });
+    var vb = el("portalVoiceBtn");
+    if (vb) vb.title = pt("voiceAria");
+    var sort = el("portalSortSel");
+    if (sort) sort.value = fSort;
   }
 
-  /* ---------- عرض الحساب / الدخول ---------- */
+  /* ---------- عرض الحساب ---------- */
   function renderAuth() {
     var configured = !!(window.QBK_FIREBASE_CONFIGURED && typeof firebase !== "undefined" && fbReady);
-    var soon = el("authSoon");
-    if (soon) soon.hidden = configured;
+    var soon = el("authSoon"); if (soon) soon.hidden = configured;
     var form = el("authForm");
-    if (form) {
-      Array.prototype.forEach.call(form.querySelectorAll("input,button,select"), function (n) {
-        n.disabled = !configured;
-      });
-    }
-    var gbtn = el("authGoogle");
-    if (gbtn) gbtn.disabled = !configured;
-    var authCard = el("authCard");
-    var acctCard = el("acctCard");
+    if (form) Array.prototype.forEach.call(form.querySelectorAll("input,button,select"), function (n) { n.disabled = !configured; });
+    var gbtn = el("authGoogle"); if (gbtn) gbtn.disabled = !configured;
+    var authCard = el("authCard"), acctCard = el("acctCard");
     if (authCard) authCard.hidden = !!portalUser;
     if (acctCard) acctCard.hidden = !portalUser;
     if (portalUser) {
@@ -289,195 +412,763 @@
         badge.className = "sub-badge " + (isSubscribed() ? "on" : "off");
         badge.textContent = portalIsAdmin ? pt("subAdmin") : (isSubscribed() ? pt("subActive") : (portalSub && portalSub.subscriptionStatus === "active" ? pt("subExpired") : pt("subNone")));
       }
+      var reqEmail = el("reqEmail");
+      if (reqEmail && !reqEmail.value && portalUser.email) reqEmail.value = portalUser.email;
     }
-    var wa = el("subWaBtn");
-    if (wa) wa.href = waSubscribeUrl();
-    var wa2 = el("subWaBtn2");
-    if (wa2) wa2.href = waSubscribeUrl();
-    var fullAccess = isSubscribed();
-    ["subWaBtn", "subWaBtn2"].forEach(function (id) { var b = el(id); if (b) b.hidden = fullAccess; });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pi='subWaNote'], [data-pi='subPriceTbd']"), function (n) { n.hidden = fullAccess; });
-  }
-
-  /* ---------- عرض الملفات ---------- */
-  function fileMatches(f) {
-    if (fBranch !== "all" && f.branch !== fBranch) return false;
-    if (fType !== "all" && f.type !== fType) return false;
-    if (fQuery) {
-      var hay = [f.title, f.titleEn, f.subject, f.subjectEn, f.court, f.courtEn].join(" ");
-      if (hay.toLowerCase().indexOf(fQuery.toLowerCase()) === -1) return false;
-    }
-    return true;
-  }
-  function fileTitle(f) { return plang() === "en" ? (f.titleEn || f.title) : f.title; }
-  function fileSubject(f) { return plang() === "en" ? (f.subjectEn || f.subject) : f.subject; }
-  function fileCourt(f) { return plang() === "en" ? (f.courtEn || f.court) : f.court; }
-  function filePreview(f) { return plang() === "en" ? (f.previewEn || f.preview) : f.preview; }
-
-  function cardHtml(f) {
-    var subscribed = isSubscribed();
-    var title = esc(fileTitle(f));
-    var meta = esc(fileSubject(f)) + (f.court ? " — " + esc(fileCourt(f)) : "");
-    var preview = filePreview(f);
-    var previewBtn = preview
-      ? '<button type="button" class="btn btn-outline-navy" data-portal-preview="' + esc(f.id) + '">' + esc(pt("previewShow")) + "</button>"
-      : "";
-    var fullBtn = subscribed
-      ? '<button type="button" class="btn btn-navy" data-portal-full="' + esc(f.id) + '">' + esc(pt("fullBtn")) + "</button>"
-      : '<button type="button" class="btn btn-outline-navy" data-portal-locked="' + esc(f.id) + '">' + esc(pt("fullBtn")) + "</button>";
-    return '<article class="lib-card" data-portal-file="' + esc(f.id) + '">' +
-      '<div class="lib-top">' +
-        '<span class="lib-badge cat">' + esc(branchName(f.branch)) + "</span>" +
-        '<span class="lib-badge free">' + esc(typeName(f.type)) + "</span>" +
-      "</div>" +
-      "<h3>" + title + "</h3>" +
-      '<div class="lib-meta">' + meta + "</div>" +
-      (preview ? '<div class="portal-preview" data-portal-preview-text="' + esc(f.id) + '" hidden><p>' + esc(preview) + "</p></div>" : "") +
-      '<div class="lib-actions">' + previewBtn + fullBtn + "</div>" +
-      "</article>";
-  }
-
-  function renderFiles() {
-    var grid = el("portalGrid");
-    var empty = el("portalEmpty");
-    var latest = el("latestGrid");
-    var latestEmpty = el("latestEmpty");
-    if (!grid) return;
-    var list = portalFiles.filter(fileMatches);
-    grid.innerHTML = "";
-    list.forEach(function (f) {
-      var tmp = document.createElement("div");
-      tmp.innerHTML = cardHtml(f);
-      grid.appendChild(tmp.firstChild);
+    ["subWaBtn", "subWaBtn2"].forEach(function (id) {
+      var b = el(id); if (!b) return;
+      b.href = waSubscribeUrl();
+      b.hidden = isSubscribed();
     });
-    if (empty) {
-      empty.classList.toggle("show", portalFiles.length === 0 || list.length === 0);
-      var et = empty.querySelector("[data-pi='comingSoonFiles']");
-      if (et) et.textContent = pt(portalFiles.length === 0 ? "comingSoonFiles" : "gridEmpty");
-      var ex = empty.querySelector("[data-pi='comingSoonFilesText']");
-      if (ex) ex.textContent = pt(portalFiles.length === 0 ? "comingSoonFilesText" : "gridEmpty");
-    }
-    if (latest) {
-      latest.innerHTML = "";
-      var top = portalFiles.slice(0, 3);
-      top.forEach(function (f) {
-        var tmp = document.createElement("div");
-        tmp.innerHTML = cardHtml(f);
-        latest.appendChild(tmp.firstChild);
-      });
-      if (latestEmpty) latestEmpty.classList.toggle("show", top.length === 0);
-    }
-    bindCardButtons();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pi='subWaNote'], [data-pi='subPriceTbd']"), function (n) { n.hidden = isSubscribed(); });
   }
 
-  function bindCardButtons() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-preview]"), function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-portal-preview");
-        var card = btn.closest("article");
-        var box = card ? card.querySelector('[data-portal-preview-text="' + id + '"]') : null;
-        if (!box) return;
-        var open = box.hidden;
-        box.hidden = !open;
-        btn.textContent = open ? pt("previewHide") : pt("previewShow");
-      });
+  /* ---------- تنقيح سجل ملف قادم من بيانات البوابة ---------- */
+  function asList(v) {
+    if (Array.isArray(v)) return v.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean);
+    if (v == null || v === "") return [];
+    return String(v).split(/[،,;|]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function importanceScore(v) {
+    if (typeof v === "number") return v;
+    if (v && typeof v === "object") {
+      if (typeof v.score === "number") return v.score;
+      return importanceScore(v.tier || v.level || "");
+    }
+    var s = norm(v);
+    if (s === "high" || s === "عاليه" || s === "عالي" || s === "مهم") return 3;
+    if (s === "medium" || s === "متوسطه" || s === "متوسط") return 2;
+    if (s === "low" || s === "منخفضه" || s === "منخفض") return 1;
+    var n = parseFloat(s);
+    return isNaN(n) ? 0 : n;
+  }
+  function normalizeItem(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var ref = String(raw.ref || raw.id || raw.code || "").trim();
+    var title = String(raw.title || raw.name || "").trim();
+    if (!ref && !title) return null;
+    if (!ref) ref = "t:" + norm(title);
+    var branchRaw = String(raw.branch || raw.category || "unclassified").trim() || "unclassified";
+    if (isExcludedBranch(branchRaw, raw.branch_label || raw.branchLabel || "")) return null;
+    var branch = branchIdFromValue(branchRaw);
+    if (isExcludedBranch(branch, "")) return null;
+    var item = {
+      ref: ref,
+      branch: branch,
+      type: String(raw.type || "memo").trim() || "memo",
+      subject: String(raw.subject || "").trim(),
+      title: title || ref,
+      summary: String(raw.summary || raw.description || raw.preview || "").trim(),
+      keywords: asList(raw.keywords || raw.tags),
+      articles: asList(raw.articles),
+      cassation: asList(raw.cassation),
+      importance: importanceScore(raw.importance),
+      topic_link: safeUrl(raw.topic_link || raw.topicLink || ""),
+      preview_available: !!(raw.preview_available || raw.previewAvailable || raw.preview_url || raw.previewUrl),
+      preview_url: safeUrl(raw.preview_url || raw.previewUrl || "")
+    };
+    item._hay = norm([item.title, item.subject, item.summary, item.keywords.join(" "),
+      item.articles.join(" "), item.cassation.join(" "), item.ref,
+      branchName(item.branch), typeName(item.type), item.branch, item.type].join(" "));
+    item._titleN = norm(item.title);
+    item._subjectN = norm(item.subject + " " + item.keywords.join(" "));
+    return item;
+  }
+  function addItems(list) {
+    var added = 0;
+    (list || []).forEach(function (raw) {
+      var item = normalizeItem(raw);
+      if (!item) return;
+      if (!branchList.some(function (b) { return b.id === item.branch; })) registerBranch(item.branch, {});
+      if (!itemsByRef[item.ref]) { itemOrder.push(item.ref); added++; }
+      else if (item.preview_url && !itemsByRef[item.ref].preview_url) itemsByRef[item.ref] = item;
+      else if ((item.summary || "").length > (itemsByRef[item.ref].summary || "").length) itemsByRef[item.ref] = item;
+      if (!itemsByRef[item.ref]) itemsByRef[item.ref] = item;
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-locked]"), function (btn) {
-      btn.addEventListener("click", function () {
-        var note = el("portalLocked");
-        if (note) {
-          note.hidden = false;
-          note.scrollIntoView({ behavior: "smooth", block: "center" });
+    return added;
+  }
+  function extractList(data) {
+    if (Array.isArray(data)) return data;
+    if (!data || typeof data !== "object") return [];
+    var keys = ["items", "files", "records", "featured", "results", "data"];
+    for (var i = 0; i < keys.length; i++) if (Array.isArray(data[keys[i]])) return data[keys[i]];
+    return [];
+  }
+  function fetchJson(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+  function catalogUrl(file) {
+    file = String(file || "").trim();
+    if (!file) return "";
+    if (/^(https?:)?\/\//i.test(file) || file.charAt(0) === "/") return file;
+    if (file.indexOf("/") !== -1) return file;
+    var base = String(CONFIG.catalogBase || "assets/portal-catalog/");
+    if (base.slice(-1) !== "/") base += "/";
+    return base + file;
+  }
+
+  /* ---------- تحميل بيانات الملفات (تتحمل الغياب والتأخر) ---------- */
+  function registerBranch(id, info) {
+    id = String(id || "").trim();
+    if (!id || id === "all") return;
+    info = info || {};
+    var labelAr = info.label_ar || info.labelAr || info.name_ar || info.ar || info.label || info.name || info.title ||
+      (info.slug && info.branch ? String(info.branch).replace(/-/g, " ") : "");
+    var labelEn = info.label_en || info.labelEn || info.name_en || info.en || "";
+    if (isExcludedBranch(id, labelAr + " " + labelEn)) return;
+    var url = catalogUrl(info.shard || info.file || info.url || info.path || "");
+    if (!branchShards[id]) branchShards[id] = { url: url, count: info.count || info.total || 0, loaded: false, loading: false, labelAr: labelAr, labelEn: labelEn };
+    else {
+      if (url && !branchShards[id].url) branchShards[id].url = url;
+      if (labelAr) branchShards[id].labelAr = labelAr;
+      if (labelEn) branchShards[id].labelEn = labelEn;
+      if (info.count || info.total) branchShards[id].count = info.count || info.total;
+    }
+    var found = false;
+    branchList.forEach(function (b) {
+      if (b.id === id) { found = true; if (labelAr) b.ar = labelAr; if (labelEn) b.en = labelEn; }
+    });
+    if (!found) branchList.push({ id: id, ar: labelAr || knownLabel(KNOWN_BRANCHES, id) || id, en: labelEn || labelAr || id });
+  }
+  function loadShard(branchId) {
+    var sh = branchShards[branchId];
+    if (!sh || !sh.url || sh.loaded || sh.loading) return Promise.resolve(false);
+    sh.loading = true;
+    return fetchJson(sh.url).then(function (data) {
+      sh.loaded = true; sh.loading = false;
+      addItems(extractList(data));
+      return true;
+    }).catch(function () { sh.loading = false; return false; });
+  }
+  function loadAllShards() {
+    if (allShardsRequested) return;
+    allShardsRequested = true;
+    var ids = Object.keys(branchShards).filter(function (id) { return branchShards[id].url && !branchShards[id].loaded; });
+    var i = 0;
+    function next() {
+      var batch = ids.slice(i, i + 3); i += 3;
+      if (!batch.length) { renderFiles(); return; }
+      Promise.all(batch.map(loadShard)).then(function () { renderFiles(); next(); });
+    }
+    next();
+  }
+  function anyShardLoading() {
+    return Object.keys(branchShards).some(function (id) { return branchShards[id].loading; });
+  }
+  function loadCatalog() {
+    catalogState = "loading";
+    renderFiles();
+    fetchJson("assets/portal-config.json").then(function (cfg) {
+      if (cfg && typeof cfg === "object") {
+        ["catalogBase", "manifestFile", "featuredFile", "downloadEndpoint"].forEach(function (k) {
+          if (typeof cfg[k] === "string") CONFIG[k] = cfg[k];
+        });
+        if (typeof cfg.dailyDownloadLimit === "number") CONFIG.dailyDownloadLimit = cfg.dailyDownloadLimit;
+        if (typeof cfg.pageSize === "number" && cfg.pageSize > 0) { CONFIG.pageSize = cfg.pageSize; shownCount = cfg.pageSize; }
+      }
+    }).catch(function () {}).then(function () {
+      var manifestP = fetchJson(catalogUrl(CONFIG.manifestFile)).then(function (m) {
+        if (Array.isArray(m)) { addItems(m); return true; }
+        if (!m || typeof m !== "object") return false;
+        var manifestIds = [];
+        if (Array.isArray(m.branches)) m.branches.forEach(function (b) {
+          var id = typeof b === "string" ? b : (b && (b.slug || b.id || b.branch || b.key));
+          if (typeof b === "string") registerBranch(b, {});
+          else if (b) registerBranch(id, b);
+          if (id && branchShards[String(id).trim()]) manifestIds.push(String(id).trim());
+        });
+        if (m.shards && typeof m.shards === "object") Object.keys(m.shards).forEach(function (id) {
+          var v = m.shards[id];
+          registerBranch(id, typeof v === "string" ? { shard: v } : (v || {}));
+          if (branchShards[id] && manifestIds.indexOf(id) === -1) manifestIds.push(id);
+        });
+        if (manifestIds.length) {
+          /* الفروع المعروضة هي فروع الملفات الفعلية فقط */
+          branchList = manifestIds.map(function (id) {
+            return branchList.filter(function (b) { return b.id === id; })[0] || { id: id, ar: id, en: id };
+          });
+          if (fBranch !== "all" && manifestIds.indexOf(fBranch) === -1) fBranch = "all";
+          branchAlerts = branchAlerts.filter(function (id) { return manifestIds.indexOf(id) !== -1; });
         }
-        var acct = el("acctCard");
-        if (acct && !portalUser) {
-          var auth = el("authCard");
-          if (auth) auth.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        addItems(extractList(m));
+        if (typeof m.featured === "string") CONFIG.featuredFile = m.featured;
+        else if (m.featured && typeof m.featured.file === "string") CONFIG.featuredFile = m.featured.file;
+        return true;
+      }).catch(function () { return false; });
+      var featuredP = manifestP.then(function () {
+        return fetchJson(catalogUrl(CONFIG.featuredFile)).then(function (data) {
+          var list = extractList(data);
+          addItems(list);
+          featuredRefs = list.map(function (r) { return String((r && (r.ref || r.id)) || "").trim(); })
+            .filter(function (ref) { return ref && itemsByRef[ref]; });
+          return list.length > 0;
+        }).catch(function () { return false; });
       });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-full]"), function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-portal-full");
-        var f = null;
-        for (var i = 0; i < portalFiles.length; i++) if (portalFiles[i].id === id) f = portalFiles[i];
-        if (!f || !f.storagePath) return;
-        if (!storage) return;
-        btn.disabled = true;
-        storage.ref(f.storagePath).getDownloadURL().then(function (url) {
-          window.open(url, "_blank", "noopener");
-        }).catch(function () {
-          var note = el("portalLocked");
-          if (note) { note.hidden = false; note.textContent = pt("authErrorDefault"); }
-        }).finally(function () { btn.disabled = false; });
+      return Promise.all([manifestP, featuredP]).then(function (res) {
+        catalogState = (res[0] || res[1] || itemOrder.length) ? "ready" : "missing";
+        if (!featuredRefs.length && itemOrder.length) {
+          featuredRefs = itemOrder.slice().sort(function (a, b) {
+            return (itemsByRef[b].importance || 0) - (itemsByRef[a].importance || 0);
+          }).slice(0, 6);
+        }
+        renderAll();
+        try {
+          var wanted = new URLSearchParams(window.location.search).get("ref");
+          if (wanted && itemsByRef[wanted]) openPreview(itemsByRef[wanted]);
+        } catch (e) {}
       });
     });
   }
 
+  /* ---------- الفلاتر والنتائج ---------- */
+  function filtersActive() { return !!(fQuery || fBranch !== "all" || fType !== "all" || fSubject !== "all"); }
+  function ensureViewData() {
+    if (catalogState !== "ready") return;
+    if (fBranch !== "all") loadShard(fBranch).then(function (changed) { if (changed) renderFiles(); });
+    else if (filtersActive()) loadAllShards();
+  }
+  function scoreItem(f, q) {
+    if (!q) return 0;
+    var words = q.split(" ").filter(Boolean), score = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (f._hay.indexOf(w) === -1) return -1;
+      if (f._titleN.indexOf(w) !== -1) score += 5;
+      if (f._subjectN.indexOf(w) !== -1) score += 3;
+      score += 1;
+    }
+    if (f._titleN.indexOf(q) !== -1) score += 8;
+    return score;
+  }
+  function computeResults() {
+    var q = norm(fQuery);
+    var pool;
+    if (!filtersActive() && !allShardsRequested && featuredRefs.length) {
+      pool = featuredRefs.map(function (r) { return itemsByRef[r]; }).filter(Boolean);
+    } else {
+      pool = itemOrder.map(function (r) { return itemsByRef[r]; }).filter(Boolean);
+    }
+    var out = [];
+    pool.forEach(function (f) {
+      if (fBranch !== "all" && f.branch !== fBranch) return;
+      if (fType !== "all" && f.type !== fType) return;
+      if (fSubject !== "all" && f.subject !== fSubject) return;
+      var s = scoreItem(f, q);
+      if (s < 0) return;
+      out.push({ f: f, s: s });
+    });
+    out.sort(function (a, b) {
+      if (fSort === "title") return a.f.title.localeCompare(b.f.title, plang() === "en" ? "en" : "ar");
+      if (q && b.s !== a.s) return b.s - a.s;
+      if ((b.f.importance || 0) !== (a.f.importance || 0)) return (b.f.importance || 0) - (a.f.importance || 0);
+      return a.f.title.localeCompare(b.f.title, plang() === "en" ? "en" : "ar");
+    });
+    return out.map(function (x) { return x.f; });
+  }
+  function availableTypes() {
+    var seen = {}, list = [];
+    itemOrder.forEach(function (r) { var t = itemsByRef[r].type; if (t && !seen[t]) { seen[t] = 1; list.push(t); } });
+    if (!list.length) list = KNOWN_TYPES.map(function (t) { return t.id; });
+    list.sort(function (a, b) { return typeName(a).localeCompare(typeName(b), plang() === "en" ? "en" : "ar"); });
+    return list;
+  }
+  function availableSubjects() {
+    var seen = {}, list = [];
+    itemOrder.forEach(function (r) {
+      var f = itemsByRef[r];
+      if (fBranch !== "all" && f.branch !== fBranch) return;
+      if (f.subject && !seen[f.subject]) { seen[f.subject] = 1; list.push(f.subject); }
+    });
+    list.sort(function (a, b) { return a.localeCompare(b, plang() === "en" ? "en" : "ar"); });
+    return list;
+  }
   function renderBranchChips() {
     var wrap = el("portalBranchChips");
     if (!wrap) return;
     wrap.innerHTML = "";
-    PORTAL_BRANCHES.forEach(function (b) {
+    [{ id: "all" }].concat(branchList).forEach(function (b) {
       var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip";
+      btn.type = "button"; btn.className = "chip";
       btn.setAttribute("aria-pressed", fBranch === b.id ? "true" : "false");
-      btn.textContent = plang() === "en" ? b.en : b.ar;
+      btn.textContent = branchName(b.id);
       btn.addEventListener("click", function () {
-        fBranch = b.id;
-        renderBranchChips();
-        renderFiles();
+        fBranch = b.id; fSubject = "all"; shownCount = CONFIG.pageSize;
+        ensureViewData(); renderAll();
       });
       wrap.appendChild(btn);
     });
   }
-  function renderTypeOptions() {
-    var sel = el("portalTypeSel");
+  function fillSelect(sel, values, current, allLabel, labelFn) {
     if (!sel) return;
-    var cur = sel.value || "all";
     sel.innerHTML = "";
-    PORTAL_TYPES.forEach(function (t) {
-      var opt = document.createElement("option");
-      opt.value = t.id;
-      opt.textContent = plang() === "en" ? t.en : t.ar;
-      sel.appendChild(opt);
+    var opt = document.createElement("option");
+    opt.value = "all"; opt.textContent = allLabel; sel.appendChild(opt);
+    values.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v; o.textContent = labelFn ? labelFn(v) : v; sel.appendChild(o);
     });
-    sel.value = cur;
+    sel.value = values.indexOf(current) !== -1 ? current : "all";
+    if (sel.value !== current) { /* القيمة لم تعد متاحة */ }
+    return sel.value;
+  }
+  function renderFilterSelects() {
+    fType = fillSelect(el("portalTypeSel"), availableTypes(), fType, pt("portalTypeAll"), typeName) || "all";
+    fSubject = fillSelect(el("portalSubjectSel"), availableSubjects(), fSubject, pt("portalSubjectAll"), null) || "all";
+    var req = el("reqBranch");
+    if (req) {
+      var cur = req.value || "all";
+      req.innerHTML = "";
+      var o0 = document.createElement("option");
+      o0.value = "all"; o0.textContent = pt("requestBranchAny"); req.appendChild(o0);
+      branchList.forEach(function (b) {
+        var o = document.createElement("option");
+        o.value = b.id; o.textContent = branchName(b.id); req.appendChild(o);
+      });
+      req.value = cur;
+      if (!req.value) req.value = "all";
+    }
   }
 
-  /* ---------- تحميل الملفات ---------- */
-  function loadFiles() {
-    portalFiles = LOCAL_PORTAL_FILES.slice();
-    if (!fbReady || !db) { renderFiles(); return; }
-    db.collection("portalFiles").orderBy("createdAt", "desc").limit(100).get()
-      .then(function (snap) {
-        var list = [];
-        snap.forEach(function (doc) {
-          var d = doc.data() || {};
-          list.push({
-            id: doc.id,
-            title: d.title || "", titleEn: d.titleEn || "",
-            branch: d.branch || "unclassified", type: d.type || "memo",
-            subject: d.subject || "", subjectEn: d.subjectEn || "",
-            court: d.court || "", courtEn: d.courtEn || "",
-            preview: d.preview || "", previewEn: d.previewEn || "",
-            storagePath: d.storagePath || ""
-          });
+  /* ---------- بطاقة ملف ---------- */
+  function isFav(ref) { return favorites.some(function (x) { return x.ref === ref; }); }
+  function cardHtml(f) {
+    var fav = isFav(f.ref);
+    var kw = (f.keywords || []).slice(0, 4).map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("");
+    var refs = "";
+    if ((f.articles || []).length) refs += "<span><b>" + esc(pt("articlesLabel")) + "</b> " + esc(f.articles.join("، ")) + "</span>";
+    if ((f.cassation || []).length) refs += "<span><b>" + esc(pt("cassationLabel")) + "</b> " + esc(f.cassation.join("، ")) + "</span>";
+    return '<article class="lib-card portal-file-card" data-portal-file="' + esc(f.ref) + '">' +
+      '<div class="lib-top">' +
+        '<span class="lib-badge cat">' + esc(branchName(f.branch)) + "</span>" +
+        '<span class="lib-badge free">' + esc(typeName(f.type)) + "</span>" +
+        '<button type="button" class="portal-fav-btn" data-portal-fav="' + esc(f.ref) + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(fav ? pt("favRemove") : pt("favAdd")) + '" title="' + esc(fav ? pt("favRemove") : pt("favAdd")) + '">' +
+          '<svg viewBox="0 0 24 24" fill="' + (fav ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' +
+        "</button>" +
+      "</div>" +
+      "<h3>" + esc(f.title) + "</h3>" +
+      (f.subject ? '<div class="portal-subject">' + esc(f.subject) + "</div>" : "") +
+      (f.summary ? '<p class="portal-summary">' + esc(f.summary) + "</p>" : "") +
+      (kw ? '<div class="portal-keywords">' + kw + "</div>" : "") +
+      (refs ? '<div class="portal-refs">' + refs + "</div>" : "") +
+      (f.topic_link ? '<a class="portal-topic-link" href="' + esc(f.topic_link) + '">' + esc(pt("topicLink")) + "</a>" : "") +
+      '<div class="lib-actions">' +
+        '<button type="button" class="btn btn-outline-navy" data-portal-preview="' + esc(f.ref) + '">' + esc(pt("previewShow")) + "</button>" +
+        '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-full="' + esc(f.ref) + '">' + esc(pt("fullBtn")) + "</button>" +
+      "</div>" +
+    "</article>";
+  }
+  function fillGrid(grid, items) {
+    if (!grid) return;
+    grid.innerHTML = items.map(cardHtml).join("");
+  }
+  function snapshotOf(f) {
+    return {
+      ref: f.ref, branch: f.branch, type: f.type, subject: f.subject || "",
+      title: f.title || "", summary: (f.summary || "").slice(0, 400),
+      keywords: (f.keywords || []).slice(0, 6), articles: f.articles || [],
+      cassation: f.cassation || [], importance: f.importance || 0,
+      topic_link: f.topic_link || "", preview_available: !!f.preview_available,
+      preview_url: f.preview_url || "", ts: Date.now()
+    };
+  }
+  function itemForSnapshot(snap) {
+    return itemsByRef[snap.ref] || normalizeItem(snap) || snap;
+  }
+  function renderRails() {
+    var favSec = el("favSection"), recSec = el("recentSection");
+    if (favSec) {
+      favSec.hidden = !favorites.length;
+      fillGrid(el("favGrid"), favorites.slice(0, 24).map(itemForSnapshot));
+    }
+    if (recSec) {
+      recSec.hidden = !recent.length;
+      fillGrid(el("recentGrid"), recent.slice(0, 6).map(itemForSnapshot));
+    }
+  }
+  function renderFiles() {
+    var grid = el("portalGrid"), empty = el("portalEmpty");
+    var notice = el("portalCatalogNotice"), status = el("portalStatus");
+    var clearBtn = el("portalClearBtn"), moreWrap = el("portalMoreWrap");
+    if (!grid) return;
+    if (notice) notice.hidden = catalogState !== "missing";
+    if (clearBtn) clearBtn.hidden = !filtersActive();
+
+    var featured = featuredRefs.map(function (r) { return itemsByRef[r]; }).filter(Boolean).slice(0, 6);
+    fillGrid(el("latestGrid"), featured);
+    var latestEmpty = el("latestEmpty");
+    if (latestEmpty) latestEmpty.classList.toggle("show", featured.length === 0);
+
+    currentResults = computeResults();
+    var visible = currentResults.slice(0, shownCount);
+    fillGrid(grid, visible);
+    renderRails();
+
+    if (empty) {
+      var showEmpty = catalogState !== "loading" && currentResults.length === 0;
+      empty.classList.toggle("show", showEmpty);
+      var et = empty.querySelector("[data-pi='comingSoonFiles']");
+      var ex = empty.querySelector("[data-pi='comingSoonFilesText']");
+      if (catalogState === "missing") {
+        if (et) et.textContent = pt("comingSoonFiles");
+        if (ex) ex.textContent = pt("catalogSoon");
+      } else {
+        if (et) et.textContent = pt("comingSoonFiles");
+        if (ex) ex.textContent = pt("gridEmpty");
+      }
+    }
+    if (status) {
+      if (catalogState === "loading" || anyShardLoading()) status.textContent = pt("catalogLoading");
+      else if (catalogState === "missing") status.textContent = "";
+      else if (currentResults.length) {
+        status.innerHTML = esc(pt("resultsShowing")) + " <b>" + visible.length + "</b> " +
+          esc(pt("resultsOf")) + " <b>" + currentResults.length + "</b> " + esc(pt("resultsCount"));
+      } else status.textContent = "";
+    }
+    if (moreWrap) {
+      var hasMore = currentResults.length > shownCount ||
+        (!filtersActive() && !allShardsRequested && Object.keys(branchShards).some(function (id) { return branchShards[id].url && !branchShards[id].loaded; }));
+      moreWrap.hidden = !hasMore || catalogState !== "ready";
+    }
+    bindCardButtons();
+  }
+  function renderAll() {
+    applyPortalI18n();
+    renderBranchChips();
+    renderFilterSelects();
+    renderAlertChips();
+    renderAuth();
+    renderFiles();
+  }
+
+  /* ---------- المفضلة وآخر مشاهدة وتنبيهات الفروع: جهازك وحسابك ---------- */
+  function persistPersonal() {
+    saveLocal("qbk-portal-favs", favorites);
+    saveLocal("qbk-portal-recent", recent);
+    saveLocal("qbk-portal-alerts", branchAlerts);
+    if (portalUser && db) {
+      db.collection("users").doc(portalUser.uid).set({
+        portalFavorites: favorites.slice(0, 100),
+        portalRecent: recent.slice(0, 30),
+        portalBranchAlerts: branchAlerts.slice()
+      }, { merge: true }).catch(function () {});
+    }
+  }
+  function mergeSnapshots(local, remote, cap) {
+    var byRef = {}, out = [];
+    (remote || []).concat(local || []).forEach(function (s) {
+      if (!s || !s.ref) return;
+      if (!byRef[s.ref] || (s.ts || 0) > (byRef[s.ref].ts || 0)) byRef[s.ref] = s;
+    });
+    Object.keys(byRef).forEach(function (r) { out.push(byRef[r]); });
+    out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return out.slice(0, cap);
+  }
+  function syncPersonalFromAccount() {
+    if (!portalUser || !db || syncedUid === portalUser.uid) return;
+    syncedUid = portalUser.uid;
+    db.collection("users").doc(portalUser.uid).get().then(function (snap) {
+      var d = snap.exists ? (snap.data() || {}) : {};
+      favorites = mergeSnapshots(favorites, d.portalFavorites, 100);
+      recent = mergeSnapshots(recent, d.portalRecent, 30);
+      if (Array.isArray(d.portalBranchAlerts)) {
+        branchAlerts = branchAlerts.concat(d.portalBranchAlerts).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      }
+      persistPersonal();
+      renderAlertChips();
+      renderFiles();
+    }).catch(function () { /* تبقى محفوظة على الجهاز */ });
+  }
+  function toggleFavorite(f) {
+    if (isFav(f.ref)) favorites = favorites.filter(function (x) { return x.ref !== f.ref; });
+    else favorites = [snapshotOf(f)].concat(favorites).slice(0, 100);
+    persistPersonal();
+    renderFiles();
+  }
+  function markRecent(f) {
+    recent = [snapshotOf(f)].concat(recent.filter(function (x) { return x.ref !== f.ref; })).slice(0, 30);
+    persistPersonal();
+    renderRails();
+    bindCardButtons();
+  }
+  function renderAlertChips() {
+    var wrap = el("portalAlertChips");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    branchList.forEach(function (b) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "chip";
+      btn.setAttribute("aria-pressed", branchAlerts.indexOf(b.id) !== -1 ? "true" : "false");
+      btn.textContent = branchName(b.id);
+      btn.addEventListener("click", function () {
+        if (branchAlerts.indexOf(b.id) !== -1) branchAlerts = branchAlerts.filter(function (x) { return x !== b.id; });
+        else branchAlerts.push(b.id);
+        persistPersonal();
+        renderAlertChips();
+        var msg = el("portalAlertsMsg");
+        if (msg) { msg.textContent = portalUser ? pt("alertsSaved") : pt("alertsSavedGuest"); msg.className = "portal-msg ok"; }
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ---------- معاينة الصفحة الأولى ---------- */
+  var lastFocus = null;
+  function openPreview(f) {
+    var modal = el("portalPreviewModal");
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    el("portalPreviewTitle").textContent = f.title;
+    var body = el("portalPreviewBody");
+    var html = '<div class="lib-top"><span class="lib-badge cat">' + esc(branchName(f.branch)) + '</span>' +
+      '<span class="lib-badge free">' + esc(typeName(f.type)) + "</span></div>";
+    if (f.subject) html += '<div class="portal-subject">' + esc(f.subject) + "</div>";
+    if (f.summary) html += '<p class="portal-summary">' + esc(f.summary) + "</p>";
+    if (f.preview_url) {
+      if (/\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(f.preview_url)) {
+        html += '<img class="portal-preview-img" src="' + esc(f.preview_url) + '" alt="' + esc(pt("previewShow")) + ": " + esc(f.title) + '" loading="lazy" />';
+      } else {
+        html += '<iframe class="portal-preview-frame" src="' + esc(f.preview_url) + '" title="' + esc(pt("previewShow")) + ": " + esc(f.title) + '" loading="lazy"></iframe>';
+      }
+    } else {
+      html += '<div class="portal-preview-soon">' + esc(pt("previewSoon")) + "</div>";
+    }
+    body.innerHTML = html;
+    var actions = el("portalPreviewActions");
+    actions.innerHTML =
+      '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-full="' + esc(f.ref) + '">' + esc(pt("fullBtn")) + "</button>" +
+      (f.topic_link ? '<a class="btn btn-outline-navy" href="' + esc(f.topic_link) + '">' + esc(pt("topicLink")) + "</a>" : "");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    bindCardButtons();
+    var close = modal.querySelector(".portal-modal-close");
+    if (close) close.focus();
+    markRecent(f);
+  }
+  function closePreview() {
+    var modal = el("portalPreviewModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    el("portalPreviewBody").innerHTML = "";
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- الملف الكامل للمشترك والمدير ---------- */
+  function showLocked(text, waUrl, waLabel) {
+    var note = el("portalLocked");
+    if (!note) return;
+    var t = el("portalLockedText");
+    if (t) t.textContent = text;
+    var wa = el("subWaBtn2");
+    if (wa) {
+      wa.href = waUrl || waSubscribeUrl();
+      wa.textContent = waLabel || pt("subWaBtn");
+      wa.hidden = false;
+    }
+    note.hidden = false;
+    note.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function downloadsToday() {
+    var key = "qbk-portal-downloads";
+    var rec = loadLocal(key, {});
+    var today = new Date().toISOString().slice(0, 10);
+    var uid = portalUser ? portalUser.uid : "guest";
+    if (!rec || rec.day !== today || rec.uid !== uid) rec = { day: today, uid: uid, count: 0, refs: [] };
+    return { key: key, rec: rec };
+  }
+  function requestFullFile(f, btn) {
+    if (!isSubscribed()) {
+      closePreview();
+      showLocked(portalUser ? pt("lockedNote") : pt("lockedLogin"));
+      if (!portalUser) {
+        var authCard = el("authCard");
+        if (authCard) setTimeout(function () { authCard.scrollIntoView({ behavior: "smooth", block: "center" }); }, 400);
+      }
+      return;
+    }
+    var limit = CONFIG.dailyDownloadLimit;
+    var dl = downloadsToday();
+    if (!portalIsAdmin && limit > 0 && dl.rec.count >= limit && dl.rec.refs.indexOf(f.ref) === -1) {
+      closePreview();
+      showLocked(pt("downloadLimitReached"), waFileUrl(f), pt("deliveryWa"));
+      return;
+    }
+    if (!CONFIG.downloadEndpoint) {
+      closePreview();
+      showLocked(pt("deliverySoon"), waFileUrl(f), pt("deliveryWa"));
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = pt("downloadPreparing"); }
+    var done = function () { if (btn) { btn.disabled = false; btn.textContent = pt("fullBtn"); } };
+    var tokenP = (portalUser && portalUser.getIdToken) ? portalUser.getIdToken().catch(function () { return ""; }) : Promise.resolve("");
+    tokenP.then(function (token) {
+      var endpoint = CONFIG.downloadEndpoint;
+      var opts;
+      if (endpoint.indexOf("{ref}") !== -1) {
+        endpoint = endpoint.replace("{ref}", encodeURIComponent(f.ref));
+        opts = { headers: token ? { "Authorization": "Bearer " + token } : {} };
+      } else {
+        opts = {
+          method: "POST",
+          headers: Object.assign({ "Content-Type": "application/json" }, token ? { "Authorization": "Bearer " + token } : {}),
+          body: JSON.stringify({ ref: f.ref })
+        };
+      }
+      return fetch(endpoint, opts);
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      var ct = r.headers.get("content-type") || "";
+      if (ct.indexOf("application/json") !== -1) {
+        return r.json().then(function (j) {
+          var url = safeUrl(j && (j.url || j.downloadUrl || j.href));
+          if (!url) throw new Error("no url");
+          window.open(url, "_blank", "noopener");
         });
-        portalFiles = list;
-        renderFiles();
-      })
-      .catch(function () { renderFiles(); });
+      }
+      return r.blob().then(function (blob) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = (f.title || f.ref) + ".docx";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    }).then(function () {
+      if (dl.rec.refs.indexOf(f.ref) === -1) { dl.rec.refs.push(f.ref); dl.rec.count++; }
+      saveLocal(dl.key, dl.rec);
+      if (portalUser && db) {
+        db.collection("users").doc(portalUser.uid).collection("portalDownloads").add({
+          ref: f.ref, title: f.title || "",
+          at: (typeof firebase !== "undefined" && firebase.firestore) ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
+        }).catch(function () {});
+      }
+      done();
+    }).catch(function () {
+      done();
+      closePreview();
+      showLocked(pt("downloadFailed"), waFileUrl(f), pt("deliveryWa"));
+    });
+  }
+  function findItem(ref) {
+    if (itemsByRef[ref]) return itemsByRef[ref];
+    var snap = favorites.concat(recent).filter(function (x) { return x.ref === ref; })[0];
+    return snap ? itemForSnapshot(snap) : null;
+  }
+  function bindCardButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-preview]"), function (btn) {
+      if (btn._portalBound) return; btn._portalBound = true;
+      btn.addEventListener("click", function () {
+        var f = findItem(btn.getAttribute("data-portal-preview"));
+        if (f) openPreview(f);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-full]"), function (btn) {
+      if (btn._portalBound) return; btn._portalBound = true;
+      btn.addEventListener("click", function () {
+        var f = findItem(btn.getAttribute("data-portal-full"));
+        if (f) requestFullFile(f, btn);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-fav]"), function (btn) {
+      if (btn._portalBound) return; btn._portalBound = true;
+      btn.addEventListener("click", function () {
+        var f = findItem(btn.getAttribute("data-portal-fav"));
+        if (f) toggleFavorite(f);
+      });
+    });
   }
 
-  /* ---------- Firebase ---------- */
+  /* ---------- طلب ملف ---------- */
+  function bindRequestForm() {
+    var form = el("portalRequestForm");
+    if (!form) return;
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var details = (el("reqDetails").value || "").trim();
+      var email = (el("reqEmail").value || "").trim() || (portalUser && portalUser.email) || "";
+      var branch = el("reqBranch").value || "all";
+      var msg = el("portalRequestMsg"), fallback = el("portalRequestFallback");
+      if (!details) { msg.textContent = pt("requestNeedDetails"); msg.className = "portal-msg"; el("reqDetails").focus(); return; }
+      var text = pt("waMsgRequest") + details +
+        (branch !== "all" ? " — " + branchName(branch) : "") +
+        (email ? " — " + email : "");
+      el("reqWaBtn").href = "https://wa.me/" + WA_INTL + "?text=" + encodeURIComponent(text);
+      el("reqMailBtn").href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(pt("mailSubjectRequest")) + "&body=" + encodeURIComponent(text);
+      fallback.hidden = true;
+      msg.textContent = pt("requestSending"); msg.className = "portal-msg";
+      var submit = el("reqSubmit"); submit.disabled = true;
+      var fail = function () {
+        submit.disabled = false;
+        msg.textContent = pt("requestFallback"); msg.className = "portal-msg";
+        fallback.hidden = false;
+      };
+      if (!db) { fail(); return; }
+      db.collection("file_requests").add({
+        details: details,
+        branch: branch,
+        email: email,
+        uid: portalUser ? portalUser.uid : null,
+        lang: plang(),
+        status: "new",
+        createdAt: (typeof firebase !== "undefined" && firebase.firestore) ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
+      }).then(function () {
+        submit.disabled = false;
+        msg.textContent = pt("requestSent"); msg.className = "portal-msg ok";
+        el("reqDetails").value = "";
+      }).catch(fail);
+    });
+  }
+
+  /* ---------- بحث صوتي ---------- */
+  function bindVoice() {
+    var btn = el("portalVoiceBtn"), search = el("portalSearch");
+    if (!btn || !search) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      btn.disabled = true;
+      btn.title = pt("voiceUnsupported");
+      return;
+    }
+    var rec = null, listening = false;
+    btn.addEventListener("click", function () {
+      if (listening && rec) { rec.stop(); return; }
+      rec = new SR();
+      rec.lang = plang() === "en" ? "en-US" : "ar-KW";
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      var status = el("portalStatus");
+      rec.onstart = function () {
+        listening = true; btn.classList.add("listening");
+        if (status) status.textContent = pt("voiceListening");
+      };
+      rec.onresult = function (e) {
+        var transcript = "";
+        for (var i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript;
+        search.value = transcript.trim();
+        fQuery = search.value; shownCount = CONFIG.pageSize;
+        ensureViewData(); renderFiles();
+      };
+      rec.onerror = function () {
+        if (status) status.textContent = pt("voiceError");
+      };
+      rec.onend = function () {
+        listening = false; btn.classList.remove("listening");
+        renderFiles();
+      };
+      try { rec.start(); } catch (e) { if (status) status.textContent = pt("voiceError"); }
+    });
+  }
+
+  /* ---------- Firebase والحساب ---------- */
   function authErrMessage(code) {
     var map = {
       "auth/email-already-in-use": "errEmailInUse",
       "auth/weak-password": "errWeakPass",
       "auth/invalid-email": "errInvalidEmail",
       "auth/wrong-password": "errWrongPass",
+      "auth/invalid-credential": "errWrongPass",
       "auth/user-not-found": "errUserNotFound",
       "auth/popup-closed-by-user": "errPopupClosed",
       "auth/too-many-requests": "errTooMany"
@@ -508,6 +1199,7 @@
       renderAuth();
       renderFiles();
     }, function () {});
+    syncPersonalFromAccount();
   }
   function initFirebase() {
     if (!window.QBK_FIREBASE_CONFIGURED) return;
@@ -521,18 +1213,18 @@
       auth.onAuthStateChanged(function (user) {
         portalUser = user;
         if (user) ensureUserDoc(user);
-        else { portalSub = null; portalIsAdmin = false; if (subUnsub) { subUnsub(); subUnsub = null; } }
+        else {
+          portalSub = null; portalIsAdmin = false; syncedUid = null;
+          if (subUnsub) { subUnsub(); subUnsub = null; }
+        }
         renderAuth();
         renderFiles();
       });
     } catch (e) { fbReady = false; }
   }
-
-  /* ---------- ربط النماذج والأزرار ---------- */
   function setMode(mode) {
     authMode = mode;
-    var login = el("authModeLogin");
-    var reg = el("authModeRegister");
+    var login = el("authModeLogin"), reg = el("authModeRegister");
     if (login) login.setAttribute("aria-pressed", mode === "login" ? "true" : "false");
     if (reg) reg.setAttribute("aria-pressed", mode === "register" ? "true" : "false");
     var nameWrap = el("authNameWrap");
@@ -541,8 +1233,7 @@
     if (submit) submit.textContent = pt(mode === "register" ? "authRegisterBtn" : "authLoginBtn");
   }
   function bindAuth() {
-    var login = el("authModeLogin");
-    var reg = el("authModeRegister");
+    var login = el("authModeLogin"), reg = el("authModeRegister");
     if (login) login.addEventListener("click", function () { setMode("login"); showAuthError(""); });
     if (reg) reg.addEventListener("click", function () { setMode("register"); showAuthError(""); });
     var form = el("authForm");
@@ -550,9 +1241,8 @@
       ev.preventDefault();
       if (!auth) return;
       showAuthError("");
-      var email = (el("authEmail") || {}).value || "";
+      var email = ((el("authEmail") || {}).value || "").trim();
       var pass = (el("authPass") || {}).value || "";
-      email = email.trim();
       if (!email || !pass) { showAuthError(pt("authErrorDefault")); return; }
       var submit = el("authSubmit");
       if (submit) submit.disabled = true;
@@ -560,10 +1250,7 @@
       if (authMode === "register") {
         var name = ((el("authName") || {}).value || "").trim();
         auth.createUserWithEmailAndPassword(email, pass)
-          .then(function (cred) {
-            if (name && cred.user) return cred.user.updateProfile({ displayName: name });
-            return null;
-          })
+          .then(function (cred) { if (name && cred.user) return cred.user.updateProfile({ displayName: name }); return null; })
           .then(done)
           .catch(function (err) { done(); showAuthError(authErrMessage(err && err.code)); });
       } else {
@@ -576,10 +1263,8 @@
     if (gbtn) gbtn.addEventListener("click", function () {
       if (!auth) return;
       showAuthError("");
-      var provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider).catch(function (err) {
-        showAuthError(authErrMessage(err && err.code));
-      });
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+        .catch(function (err) { showAuthError(authErrMessage(err && err.code)); });
     });
     var reset = el("authReset");
     if (reset) reset.addEventListener("click", function (ev) {
@@ -592,40 +1277,71 @@
         .catch(function (err) { showAuthError(authErrMessage(err && err.code)); });
     });
     var logout = el("acctLogout");
-    if (logout) logout.addEventListener("click", function () {
-      if (auth) auth.signOut();
-    });
+    if (logout) logout.addEventListener("click", function () { if (auth) auth.signOut(); });
   }
+
+  /* ---------- ربط أدوات التصفح ---------- */
   function bindTools() {
-    var search = el("portalSearch");
+    var search = el("portalSearch"), timer = null;
     if (search) search.addEventListener("input", function () {
-      fQuery = search.value.trim();
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        fQuery = search.value.trim();
+        shownCount = CONFIG.pageSize;
+        ensureViewData();
+        renderFiles();
+      }, 180);
+    });
+    var typeSel = el("portalTypeSel");
+    if (typeSel) typeSel.addEventListener("change", function () {
+      fType = typeSel.value; shownCount = CONFIG.pageSize;
+      ensureViewData(); renderFiles();
+    });
+    var subjectSel = el("portalSubjectSel");
+    if (subjectSel) subjectSel.addEventListener("change", function () {
+      fSubject = subjectSel.value; shownCount = CONFIG.pageSize;
+      ensureViewData(); renderFiles();
+    });
+    var sortSel = el("portalSortSel");
+    if (sortSel) sortSel.addEventListener("change", function () {
+      fSort = sortSel.value; renderFiles();
+    });
+    var clearBtn = el("portalClearBtn");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      fQuery = ""; fBranch = "all"; fType = "all"; fSubject = "all"; shownCount = CONFIG.pageSize;
+      if (search) search.value = "";
+      renderAll();
+      if (search) search.focus();
+    });
+    var moreBtn = el("portalMoreBtn");
+    if (moreBtn) moreBtn.addEventListener("click", function () {
+      if (currentResults.length > shownCount) shownCount += CONFIG.pageSize;
+      else loadAllShards();
       renderFiles();
     });
-    var sel = el("portalTypeSel");
-    if (sel) sel.addEventListener("change", function () {
-      fType = sel.value;
-      renderFiles();
+    var retryBtn = el("portalRetryBtn");
+    if (retryBtn) retryBtn.addEventListener("click", function () { loadCatalog(); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-modal-close]"), function (n) {
+      n.addEventListener("click", closePreview);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closePreview();
     });
   }
 
-  function renderPortal() {
-    applyPortalI18n();
-    renderBranchChips();
-    renderTypeOptions();
-    renderAuth();
-    renderFiles();
-  }
+  function renderPortal() { renderAll(); setMode(authMode); }
   window.renderPortal = renderPortal;
 
   bindAuth();
   bindTools();
+  bindVoice();
+  bindRequestForm();
   setMode(window.location.hash === "#register" ? "register" : "login");
   if (window.location.hash === "#register" || window.location.hash === "#login") {
     var authCardEl = el("authCard");
     if (authCardEl) setTimeout(function () { authCardEl.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
   }
   initFirebase();
-  loadFiles();
-  renderPortal();
+  renderAll();
+  loadCatalog();
 })();
