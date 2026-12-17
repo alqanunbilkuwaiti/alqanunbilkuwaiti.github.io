@@ -23,21 +23,34 @@
    "slug": "commercial",
    "count": 16375,
    "shard": "commercial.json",
-   "bytes": 7851508
+   "bytes": 7851553,
+   "shards": [
+    "commercial-1.json",
+    "commercial-2.json",
+    "commercial-3.json"
+   ]
   },
   {
    "branch": "مدني",
    "slug": "civil",
    "count": 11276,
    "shard": "civil.json",
-   "bytes": 6193394
+   "bytes": 6193437,
+   "shards": [
+    "civil-1.json",
+    "civil-2.json"
+   ]
   },
   {
    "branch": "جنائي",
    "slug": "criminal",
    "count": 8896,
    "shard": "criminal.json",
-   "bytes": 4796001
+   "bytes": 4796047,
+   "shards": [
+    "criminal-1.json",
+    "criminal-2.json"
+   ]
   },
   {
    "branch": "أحوال-شخصية",

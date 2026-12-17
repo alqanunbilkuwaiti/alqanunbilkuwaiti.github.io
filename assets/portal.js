@@ -519,10 +519,12 @@
       (info.slug && info.branch ? String(info.branch).replace(/-/g, " ") : "");
     var labelEn = info.label_en || info.labelEn || info.name_en || info.en || "";
     if (isExcludedBranch(id, labelAr + " " + labelEn)) return;
-    var url = catalogUrl(info.shard || info.file || info.url || info.path || "");
-    if (!branchShards[id]) branchShards[id] = { url: url, count: info.count || info.total || 0, loaded: false, loading: false, labelAr: labelAr, labelEn: labelEn };
+    var rawShard = info.shards || info.shard || info.file || info.url || info.path || "";
+    var urls = (Array.isArray(rawShard) ? rawShard : [rawShard]).map(catalogUrl).filter(Boolean);
+    var url = urls[0] || "";
+    if (!branchShards[id]) branchShards[id] = { url: url, urls: urls, count: info.count || info.total || 0, loaded: false, loading: false, labelAr: labelAr, labelEn: labelEn };
     else {
-      if (url && !branchShards[id].url) branchShards[id].url = url;
+      if (urls.length && !(branchShards[id].urls||[]).length) { branchShards[id].urls = urls; branchShards[id].url = url; }
       if (labelAr) branchShards[id].labelAr = labelAr;
       if (labelEn) branchShards[id].labelEn = labelEn;
       if (info.count || info.total) branchShards[id].count = info.count || info.total;
@@ -537,9 +539,10 @@
     var sh = branchShards[branchId];
     if (!sh || !sh.url || sh.loaded || sh.loading) return Promise.resolve(false);
     sh.loading = true;
-    return fetchJson(sh.url).then(function (data) {
+    var urls = (sh.urls && sh.urls.length) ? sh.urls : [sh.url];
+    return Promise.all(urls.map(function(u){ return fetchJson(u).catch(function(){return null;}); })).then(function (parts) {
       sh.loaded = true; sh.loading = false;
-      addItems(extractList(data));
+      parts.forEach(function(data){ if (data) addItems(extractList(data)); });
       return true;
     }).catch(function () { sh.loading = false; return false; });
   }
