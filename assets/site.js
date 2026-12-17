@@ -4910,10 +4910,7 @@
     style.textContent='.qbk-ticker{display:flex;align-items:stretch;background:#0B2C4A;color:#fff;border-top:2px solid #C9A227;border-bottom:2px solid #C9A227;overflow:hidden;font-size:14px}'
     +'.qbk-ticker-label{flex:0 0 auto;background:#C9A227;color:#0B2C4A;font-weight:800;padding:7px 14px;display:flex;align-items:center;gap:6px;z-index:2}'
     +'.qbk-ticker-viewport{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr}'
-    +'.qbk-ticker-track{display:flex;flex:0 0 auto;width:max-content;gap:48px;white-space:nowrap;padding-left:24px;-webkit-animation:qbkTick 60s linear infinite;animation:qbkTick 60s linear infinite;will-change:transform}'
-    +'@media(hover:hover) and (pointer:fine){.qbk-ticker:hover .qbk-ticker-track{animation-play-state:paused}}'
-    +'@-webkit-keyframes qbkTick{from{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0)}}'
-    +'@keyframes qbkTick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}'
+    +'.qbk-ticker-track{display:flex;flex:0 0 auto;width:max-content;gap:48px;white-space:nowrap;padding-left:24px;will-change:transform}'
     +'.qbk-ticker a{color:#fff;text-decoration:none}.qbk-ticker a:hover{color:#f3d97b;text-decoration:underline}'
     +'.qbk-ticker .src{color:#C9A227;font-weight:700}'
     +'@media(max-width:640px){.qbk-ticker{font-size:13px}.qbk-ticker-label{padding:6px 9px}}';
@@ -4922,7 +4919,7 @@
     var label=document.createElement('div'); label.className='qbk-ticker-label';
     label.textContent=(lang==='en'?'Daily Bulletin':'النشرة اليومية')+' • '+data.updated;
     var vp=document.createElement('div'); vp.className='qbk-ticker-viewport';
-    var track=document.createElement('div'); track.className='qbk-ticker-track';
+    var track=document.createElement('div'); track.className='qbk-ticker-track'+(lang==='en'?'':' ar');
     function itemHtml(it){
       var a=document.createElement('a'); a.href=it.url; a.target='_blank'; a.rel='noopener'; a.style.direction=(lang==='en'?'ltr':'rtl');
       var src=document.createElement('span'); src.className='src';
@@ -4932,18 +4929,49 @@
     }
     for(var r=0;r<2;r++) data.items.forEach(function(it){track.appendChild(itemHtml(it));});
     vp.appendChild(track); bar.appendChild(label); bar.appendChild(vp);
-    /* Pause only while a finger/mouse is actually held down; always resume on release
-       (sticky :hover/:focus pause froze the ticker on phone browsers). */
-    function pauseTick(){track.style.animationPlayState='paused';}
-    function resumeTick(){track.style.animationPlayState='running';}
-    bar.addEventListener('pointerdown',pauseTick);
-    bar.addEventListener('pointerup',resumeTick);
-    bar.addEventListener('pointercancel',resumeTick);
-    bar.addEventListener('pointerleave',resumeTick);
-    bar.addEventListener('touchstart',pauseTick,{passive:true});
-    bar.addEventListener('touchend',resumeTick,{passive:true});
-    bar.addEventListener('touchcancel',resumeTick,{passive:true});
     header.parentNode.insertBefore(bar,header.nextSibling);
+    /* JS-driven scroll (requestAnimationFrame), not CSS animation: iOS standalone
+       (installed PWA) can leave CSS animations paused/sticky after touch.
+       Arabic moves rightward (natural reading flow), English leftward.
+       Pause only while actually held/hovered with a fine pointer, auto-resume
+       on release and after a safety timeout; restart on pageshow/visibility. */
+    var dir=(lang==='en'?-1:1), period=0, pos=0, last=0, raf=0, held=false, hovered=false, holdTimer=0;
+    function measure(){
+      var kids=track.children, n=data.items.length;
+      if(kids.length>n) period=kids[n].offsetLeft-kids[0].offsetLeft;
+      if(!(period>0)) period=track.scrollWidth/2;
+    }
+    function frame(ts){
+      raf=requestAnimationFrame(frame);
+      if(!period) measure();
+      if(!last){last=ts;return;}
+      var dt=Math.min(ts-last,100); last=ts;
+      if(held||hovered||document.hidden||!(period>0)) return;
+      pos+=dir*(period/60000)*dt;
+      if(pos>=0) pos-=period;
+      if(pos<=-period) pos+=period;
+      track.style.transform='translate3d('+pos.toFixed(2)+'px,0,0)';
+    }
+    function start(){ if(!raf){last=0; raf=requestAnimationFrame(frame);} }
+    measure(); pos=(dir>0?-period:0);
+    track.style.transform='translate3d('+pos+'px,0,0)';
+    start();
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){measure();});
+    window.addEventListener('resize',measure);
+    window.addEventListener('pageshow',start);
+    document.addEventListener('visibilitychange',function(){last=0;start();});
+    function hold(){held=true;clearTimeout(holdTimer);holdTimer=setTimeout(function(){held=false;},3000);}
+    function release(){held=false;clearTimeout(holdTimer);last=0;start();}
+    bar.addEventListener('pointerdown',hold);
+    bar.addEventListener('pointerup',release);
+    bar.addEventListener('pointercancel',release);
+    bar.addEventListener('touchstart',hold,{passive:true});
+    bar.addEventListener('touchend',release,{passive:true});
+    bar.addEventListener('touchcancel',release,{passive:true});
+    if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      bar.addEventListener('mouseenter',function(){hovered=true;});
+      bar.addEventListener('mouseleave',function(){hovered=false;last=0;});
+    }
     var lt=document.getElementById('langToggle');
     if(lt) lt.addEventListener('click',function(){setTimeout(function(){bar.remove();build(data);},0);});
   }
