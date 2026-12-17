@@ -46,11 +46,11 @@
 .dev7-map-cat .dev7-map-name{font-weight:800;font-size:1rem;line-height:1.45;color:#0B2C4A}
 .dev7-map-cat .dev7-map-count{font-size:.84rem;color:#5B7186;font-weight:700}
 .dev7-map-cat[aria-pressed="true"]{
-  background:#0B2C4A;border-color:#0B2C4A;
+  background:#F6ECD2;border-color:#C9A227;box-shadow:inset 0 0 0 1px #C9A227;
 }
-.dev7-map-cat[aria-pressed="true"] .dev7-map-name{color:#fff}
-.dev7-map-cat[aria-pressed="true"] .dev7-map-count{color:#E3C766}
-.dev7-map-cat[aria-pressed="true"] .dev7-map-ic{background:transparent;color:#E3C766}
+.dev7-map-cat[aria-pressed="true"] .dev7-map-name{color:#0B2C4A}
+.dev7-map-cat[aria-pressed="true"] .dev7-map-count{color:#7A5E0B}
+.dev7-map-cat[aria-pressed="true"] .dev7-map-ic{background:#fff;color:#0B2C4A;border-style:solid}
 .dev7-map-status{margin:0 0 10px;font-weight:700;color:#43586C;font-size:.94rem}
 .dev7-map-list{
   list-style:none;margin:0;padding:0;display:grid;gap:9px;

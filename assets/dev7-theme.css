@@ -328,10 +328,12 @@ html[data-qbk-theme="light"] .dev7-map-cat,html[data-qbk-theme="light"] .dev7-ma
 html[data-qbk-theme="light"] .dev7-map-cat .dev7-map-name{color:#0B2C4A}
 html[data-qbk-theme="light"] .dev7-map-cat .dev7-map-count{color:#5B7186}
 html[data-qbk-theme="light"] .dev7-map-cat .dev7-map-ic{color:#0B2C4A;background:#FBF6E3}
-html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"]{background:#0B2C4A;border-color:#0B2C4A}
-html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"] .dev7-map-name{color:#fff}
-html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"] .dev7-map-count{color:#E3C766}
-html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"] .dev7-map-ic{color:#E3C766;background:transparent}
+html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"]{background:#F6ECD2;border-color:#C9A227;box-shadow:inset 0 0 0 1px #C9A227}
+html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"] .dev7-map-name{color:#0B2C4A}
+html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"] .dev7-map-count{color:#7A5E0B}
+html[data-qbk-theme="light"] .dev7-map-cat[aria-pressed="true"] .dev7-map-ic{color:#0B2C4A;background:#fff;border-style:solid}
+/* عناصر اختيار مشابهة: ذهبي فاتح في النهاري بدل الكحلي الداكن */
+html[data-qbk-theme="light"] .chip[aria-pressed="true"],html[data-qbk-theme="light"] .dev8f-tab.is-active,html[data-qbk-theme="light"] .dev9-tab[aria-selected="true"],html[data-qbk-theme="light"] .dev8-updates .d8u-filter[aria-pressed="true"]{background:#F6ECD2;border-color:#C9A227;color:#0B2C4A;box-shadow:inset 0 0 0 1px #C9A227}
 html[data-qbk-theme="light"] .dev7-map-list a:hover{background:#F4F7FA;border-color:#0B2C4A}
 html[data-qbk-theme="light"] .dev7-map-empty{background:#F8FAFC;border-color:#B9C6D4;color:#43586C}
 html[data-qbk-theme="light"] .dev7-map-more{border-color:#0B2C4A;color:#0B2C4A}

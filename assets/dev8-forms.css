@@ -15,7 +15,7 @@ html[data-qbk-theme="dark"] .dev8f-privacy{color:#E3C766}
   transition:border-color .15s ease,background .15s ease,color .15s ease}
 .dev8f-tab:hover{border-color:#C9A227}
 .dev8f-tab:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
-.dev8f-tab.is-active{background:#0B2C4A;border-color:#0B2C4A;color:#F6ECD2}
+.dev8f-tab.is-active{background:#F6ECD2;border-color:#C9A227;color:#0B2C4A;box-shadow:inset 0 0 0 1px #C9A227}
 
 .dev8f-grid{display:grid;grid-template-columns:1fr;gap:22px}
 @media (min-width:920px){
