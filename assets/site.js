@@ -4909,15 +4909,14 @@
     var style=document.createElement('style');
     style.textContent='.qbk-ticker{display:flex;align-items:stretch;background:#0B2C4A;color:#fff;border-top:2px solid #C9A227;border-bottom:2px solid #C9A227;overflow:hidden;font-size:14px}'
     +'.qbk-ticker-label{flex:0 0 auto;background:#C9A227;color:#0B2C4A;font-weight:800;padding:7px 14px;display:flex;align-items:center;gap:6px;z-index:2}'
-    +'.qbk-ticker-viewport{flex:1;overflow:hidden;display:flex;align-items:center}'
-    +'.qbk-ticker-track{display:inline-flex;gap:48px;white-space:nowrap;padding-inline-start:24px;animation:qbkTick 55s linear infinite;will-change:transform}'
-    +'.qbk-ticker:hover .qbk-ticker-track,.qbk-ticker:active .qbk-ticker-track,.qbk-ticker:focus-within .qbk-ticker-track{animation-play-state:paused}'
-    +'@keyframes qbkTick{from{transform:translateX(0)}to{transform:translateX(50%)}}'
-    +'html[dir="ltr"] .qbk-ticker-track{animation-name:qbkTickL}@keyframes qbkTickL{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
+    +'.qbk-ticker-viewport{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr}'
+    +'.qbk-ticker-track{display:flex;flex:0 0 auto;width:max-content;gap:48px;white-space:nowrap;padding-left:24px;-webkit-animation:qbkTick 60s linear infinite;animation:qbkTick 60s linear infinite;will-change:transform}'
+    +'@media(hover:hover) and (pointer:fine){.qbk-ticker:hover .qbk-ticker-track{animation-play-state:paused}}'
+    +'@-webkit-keyframes qbkTick{from{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0)}}'
+    +'@keyframes qbkTick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}'
     +'.qbk-ticker a{color:#fff;text-decoration:none}.qbk-ticker a:hover{color:#f3d97b;text-decoration:underline}'
     +'.qbk-ticker .src{color:#C9A227;font-weight:700}'
-    +'@media(max-width:640px){.qbk-ticker{font-size:13px}.qbk-ticker-label{padding:6px 9px}}'
-    +'@media(prefers-reduced-motion:reduce){.qbk-ticker-track{animation:none}}';
+    +'@media(max-width:640px){.qbk-ticker{font-size:13px}.qbk-ticker-label{padding:6px 9px}}';
     document.head.appendChild(style);
     var bar=document.createElement('div'); bar.className='qbk-ticker'; bar.setAttribute('aria-label',lang==='en'?'Daily news bulletin':'نشرة الأخبار اليومية');
     var label=document.createElement('div'); label.className='qbk-ticker-label';
@@ -4925,7 +4924,7 @@
     var vp=document.createElement('div'); vp.className='qbk-ticker-viewport';
     var track=document.createElement('div'); track.className='qbk-ticker-track';
     function itemHtml(it){
-      var a=document.createElement('a'); a.href=it.url; a.target='_blank'; a.rel='noopener';
+      var a=document.createElement('a'); a.href=it.url; a.target='_blank'; a.rel='noopener'; a.style.direction=(lang==='en'?'ltr':'rtl');
       var src=document.createElement('span'); src.className='src';
       src.textContent='◆ '+(lang==='en'?it.sourceEn:it.sourceAr)+' '+it.date+': ';
       a.appendChild(src); a.appendChild(document.createTextNode(lang==='en'?it.en:it.ar));
@@ -4933,6 +4932,17 @@
     }
     for(var r=0;r<2;r++) data.items.forEach(function(it){track.appendChild(itemHtml(it));});
     vp.appendChild(track); bar.appendChild(label); bar.appendChild(vp);
+    /* Pause only while a finger/mouse is actually held down; always resume on release
+       (sticky :hover/:focus pause froze the ticker on phone browsers). */
+    function pauseTick(){track.style.animationPlayState='paused';}
+    function resumeTick(){track.style.animationPlayState='running';}
+    bar.addEventListener('pointerdown',pauseTick);
+    bar.addEventListener('pointerup',resumeTick);
+    bar.addEventListener('pointercancel',resumeTick);
+    bar.addEventListener('pointerleave',resumeTick);
+    bar.addEventListener('touchstart',pauseTick,{passive:true});
+    bar.addEventListener('touchend',resumeTick,{passive:true});
+    bar.addEventListener('touchcancel',resumeTick,{passive:true});
     header.parentNode.insertBefore(bar,header.nextSibling);
     var lt=document.getElementById('langToggle');
     if(lt) lt.addEventListener('click',function(){setTimeout(function(){bar.remove();build(data);},0);});
