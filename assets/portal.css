@@ -121,3 +121,14 @@ html[data-qbk-theme="light"] .portal-msg.ok{color:var(--wa-dark)}
   .portal-modal-actions .btn{flex:1 1 auto;justify-content:center}
   .portal-file-card .lib-actions .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* تعريف البوابة ومزاياها والأسئلة الشائعة */
+.portal-launch{margin-top:28px}
+.portal-benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0 8px}
+.portal-benefit{background:var(--card,var(--surface,#fff));border:1px solid var(--line,#e3d9bd);border-top:3px solid #C9A227;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.portal-benefit strong{color:#0B2C4A}
+html[data-qbk-theme="dark"] .portal-benefit strong{color:#e8c766}
+.portal-faq details{border:1px solid var(--line,#e3d9bd);border-radius:12px;padding:12px 16px;margin:8px 0;background:var(--card,var(--surface,#fff))}
+.portal-faq summary{cursor:pointer;font-weight:700;color:#0B2C4A}
+html[data-qbk-theme="dark"] .portal-faq summary{color:#e8c766}
+.portal-faq p{margin:8px 0 2px}

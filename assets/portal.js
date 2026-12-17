@@ -92,6 +92,7 @@
       requestNeedDetails: "اكتب وصف الملف الذي تطلبه أولًا.",
       requestSending: "جارٍ إرسال طلبك…",
       requestSent: "وصلنا طلبك — سنرد عليك قريبًا بإذن الله.",
+      feedbackNeed: "اكتب ملاحظتك أولًا.", feedbackSending: "جارٍ إرسال ملاحظتك…", feedbackSent: "وصلتنا ملاحظتك — شكرًا لك.", feedbackFallback: "تعذر الإرسال المباشر — أرسل ملاحظتك عبر واتساب.", waMsgFeedback: "مرحبًا، ملاحظتي على بوابة القانون بالكويتي: ",
       requestFallback: "تعذّر إرسال الطلب من هنا الآن — أرسله واتساب أو بالبريد وسنرد عليك.",
       requestBranchAny: "أي فرع / غير متأكد",
       closeAria: "إغلاق",
@@ -190,6 +191,7 @@
       requestNeedDetails: "Please describe the file you are requesting first.",
       requestSending: "Sending your request…",
       requestSent: "We received your request — we will reply soon.",
+      feedbackNeed: "Please write your note first.", feedbackSending: "Sending your feedback…", feedbackSent: "We received your feedback — thank you.", feedbackFallback: "Direct sending failed — send your feedback via WhatsApp.", waMsgFeedback: "Hello, my feedback on the Al-Qanun Bil-Kuwaiti Portal: ",
       requestFallback: "The request could not be sent from here now — send it on WhatsApp or by email and we will reply.",
       requestBranchAny: "Any branch / not sure",
       closeAria: "Close",
@@ -1083,6 +1085,35 @@
     });
   }
 
+
+  /* ---------- ملاحظات المشتركين ---------- */
+  function bindFeedbackForm() {
+    var form = el("portalFeedbackForm");
+    if (!form) return;
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var text = (el("fbText").value || "").trim();
+      var email = (el("fbEmail").value || "").trim() || (portalUser && portalUser.email) || "";
+      var rating = parseInt(el("fbRating").value, 10) || 5;
+      var msg = el("portalFeedbackMsg"), fallback = el("portalFeedbackFallback");
+      if (!text) { msg.textContent = pt("feedbackNeed"); el("fbText").focus(); return; }
+      el("fbWaBtn").href = "https://wa.me/" + WA_INTL + "?text=" + encodeURIComponent(pt("waMsgFeedback") + text + " (" + rating + "/5)" + (email ? " — " + email : ""));
+      fallback.hidden = true;
+      msg.textContent = pt("feedbackSending"); msg.className = "portal-msg";
+      var fail = function () { msg.textContent = pt("feedbackFallback"); fallback.hidden = false; };
+      if (!db) { fail(); return; }
+      db.collection("portal_feedback").add({
+        text: text, rating: rating, email: email,
+        uid: portalUser ? portalUser.uid : null,
+        lang: plang(), status: "new",
+        createdAt: (typeof firebase !== "undefined" && firebase.firestore) ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
+      }).then(function () {
+        msg.textContent = pt("feedbackSent"); msg.className = "portal-msg ok";
+        el("fbText").value = "";
+      }).catch(fail);
+    });
+  }
+
   /* ---------- طلب ملف ---------- */
   function bindRequestForm() {
     var form = el("portalRequestForm");
@@ -1338,7 +1369,7 @@
   bindAuth();
   bindTools();
   bindVoice();
-  bindRequestForm();
+  bindRequestForm(); bindFeedbackForm();
   setMode(window.location.hash === "#register" ? "register" : "login");
   if (window.location.hash === "#register" || window.location.hash === "#login") {
     var authCardEl = el("authCard");
