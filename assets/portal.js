@@ -32,9 +32,8 @@
       subWaBtn: "اشترك عبر واتساب", subWaNote: "للاشتراك راسلنا واتساب.",
       previewShow: "معاينة الصفحة الأولى", previewHide: "إخفاء المعاينة",
       previewSoon: "المعاينة تُجهز — ستظهر هنا قريبًا.",
-      previewLimitGuest: "استنفدت معايناتك المجانية — سجّل حسابك لمعاينات إضافية، أو اشترك للاطلاع الكامل على ملفات البوابة.",
-      previewLimitRegistered: "استنفدت معايناتك المجانية — اشترك للاطلاع الكامل على ملفات البوابة.",
-      previewRemaining: "معايناتك المجانية المتبقية:",
+      previewLimitGuest: "الاطلاع الكامل على ملفات البوابة للمشتركين — اشترك للمتابعة.",
+      previewLimitRegistered: "الاطلاع الكامل على ملفات البوابة للمشتركين — اشترك للمتابعة.",
       fullBtn: "الملف الكامل",
       lockedNote: "الملف الكامل للمشتركين.",
       lockedLogin: "سجّل الدخول واشترك للحصول على الملف الكامل.",
@@ -46,13 +45,13 @@
       latestEmpty: "مذكرات وصيغ وأحكام من واقع العمل القانوني في الكويت، مع معاينة للصفحة الأولى والملف الكامل للمشتركين.",
       gridEmpty: "لا توجد ملفات مطابقة لبحثك — جرّب كلمة أخرى أو امسح الفلاتر، أو اطلب الملف من الأسفل.",
       comingSoonFiles: "مكتبة المذكرات والصيغ والأحكام",
-      comingSoonFilesText: "تصفّح المعاينة المجانية (3 للزائر و5 للمسجل)، والملف الكامل بصيغة Word للمشتركين. للاشتراك راسلنا واتساب.",
+      comingSoonFilesText: "تصفّح المعاينة المجانية، والملف الكامل بصيغة Word للمشتركين. للاشتراك راسلنا واتساب.",
       catalogSoon: "ملفات البوابة تُجهز الآن وستظهر هنا قريبًا. يمكنك إنشاء حسابك وطلب ملف بعينه، وسنعلمك عند إتاحته.",
       catalogRetry: "إعادة المحاولة",
       catalogLoading: "جارٍ تحميل ملفات البوابة…",
       portalTitle: "بوابة القانون بالكويتي",
       portalSub: "مكتبة المذكرات والصيغ القانونية",
-      portalDesc: "مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت — منسقة وجاهزة للاستخدام، مع معاينة مجانية للصفحة الأولى (3 للزائر و5 للمسجل) والملف الكامل للمشتركين.",
+      portalDesc: "مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت — منسقة وجاهزة للاستخدام، مع معاينة مجانية للصفحة الأولى والملف الكامل للمشتركين.",
       portalVerifyBadge: "منسقة ومتحققة",
       portalSearchPh: "ابحث: موضوع المذكرة أو المادة أو حكم التمييز…",
       portalSearchAria: "بحث في ملفات البوابة",
@@ -67,7 +66,7 @@
       resultsTitle: "نتائج التصفح والبحث",
       portalFilesTitle: "ملفات البوابة",
       portalNoteTitle: "مزايا البوابة",
-      portalNote1: "معاينة مجانية للصفحة الأولى: 3 للزائر و5 للمسجل، وبعدها الاطلاع للمشتركين.",
+      portalNote1: "معاينة مجانية للصفحة الأولى، والاطلاع الكامل للمشتركين.",
       portalNote2: "الملف الكامل والاطلاع الكامل على أحكام التمييز للمشتركين.",
       portalNote3: "الملفات بصيغة Word قابلة للتعديل وجاهزة للاستخدام.",
       portalNote4: "المحتوى توعية عامة وليس استشارة قانونية.",
@@ -134,9 +133,8 @@
       subWaBtn: "Subscribe via WhatsApp", subWaNote: "Message us on WhatsApp to subscribe.",
       previewShow: "Preview first page", previewHide: "Hide preview",
       previewSoon: "The preview is being prepared — it will appear here soon.",
-      previewLimitGuest: "You have used your free previews — create an account for more previews, or subscribe for full access to the portal files.",
-      previewLimitRegistered: "You have used your free previews — subscribe for full access to the portal files.",
-      previewRemaining: "Your remaining free previews:",
+      previewLimitGuest: "Full access to the portal files is for subscribers — subscribe to continue.",
+      previewLimitRegistered: "Full access to the portal files is for subscribers — subscribe to continue.",
       fullBtn: "Full file",
       lockedNote: "The full file is for subscribers.",
       lockedLogin: "Log in and subscribe to get the full file.",
@@ -148,13 +146,13 @@
       latestEmpty: "Memos, forms and judgments from real legal practice in Kuwait, with a first-page preview and the full file for subscribers.",
       gridEmpty: "No files match your search — try another word, clear the filters, or request the file below.",
       comingSoonFiles: "Library of Memos, Forms and Judgments",
-      comingSoonFilesText: "Browse the free preview (3 for guests, 5 for registered users); the full Word file is for subscribers. Message us on WhatsApp to subscribe.",
+      comingSoonFilesText: "Browse the free preview; the full Word file is for subscribers. Message us on WhatsApp to subscribe.",
       catalogSoon: "The portal files are being prepared and will appear here soon. You can create your account and request a specific file, and we will let you know when it is available.",
       catalogRetry: "Try again",
       catalogLoading: "Loading the portal files…",
       portalTitle: "Al-Qanun Bil-Kuwaiti Portal",
       portalSub: "Library of Legal Memos and Forms",
-      portalDesc: "Memos, petitions, bundles and judgments from real legal practice in Kuwait — formatted and ready to use, with a free first-page preview (3 for guests, 5 for registered users) and the full file for subscribers.",
+      portalDesc: "Memos, petitions, bundles and judgments from real legal practice in Kuwait — formatted and ready to use, with a free first-page preview and the full file for subscribers.",
       portalVerifyBadge: "Formatted and verified",
       portalSearchPh: "Search: memo subject, article or cassation judgment…",
       portalSearchAria: "Search the portal files",
@@ -169,7 +167,7 @@
       resultsTitle: "Browse and search results",
       portalFilesTitle: "Portal files",
       portalNoteTitle: "Portal benefits",
-      portalNote1: "Free first-page previews: 3 for guests and 5 for registered users; after that, access is for subscribers.",
+      portalNote1: "A free first-page preview, with full access for subscribers.",
       portalNote2: "The full file and full access to cassation judgments for subscribers.",
       portalNote3: "Files are editable Word documents, ready to use.",
       portalNote4: "Content is general legal awareness, not legal advice.",
@@ -935,10 +933,6 @@
   /* ---------- معاينة الصفحة الأولى ---------- */
   var lastFocus = null;
   function previewLimit() { return portalUser ? 5 : 3; }
-  function previewRemaining() {
-    if (isSubscribed()) return null;
-    return Math.max(0, previewLimit() - previewRefs.length);
-  }
   /* ترجع false إذا استُنفدت المعاينات المجانية؛ إعادة فتح ملف سبقت معاينته لا تُحتسب مرة أخرى */
   function claimPreview(f) {
     if (isSubscribed()) return true;
@@ -967,8 +961,6 @@
       '<span class="lib-badge free">' + esc(typeName(f.type)) + "</span></div>";
     if (f.subject) html += '<div class="portal-subject">' + esc(f.subject) + "</div>";
     if (f.summary) html += '<p class="portal-summary">' + esc(f.summary) + "</p>";
-    var remaining = previewRemaining();
-    if (remaining !== null) html += '<div class="portal-preview-remaining">' + esc(pt("previewRemaining")) + " <b>" + remaining + "</b></div>";
     if (f.preview_url) {
       if (/\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(f.preview_url)) {
         html += '<img class="portal-preview-img" src="' + esc(f.preview_url) + '" alt="' + esc(pt("previewShow")) + ": " + esc(f.title) + '" loading="lazy" />';
