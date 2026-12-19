@@ -5547,7 +5547,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
       if (art.querySelector(".qbk-portal-related")) return;
       var h = art.querySelector("h3[id]"); if (!h) return;
       var q = cleanTitle(h.textContent); if (!q) return;
-      (art.querySelector("div") || art).appendChild(relatedLink(q));
+      (art.querySelector(":scope > div:last-of-type") || art).appendChild(relatedLink(q));
     });
   }
 
