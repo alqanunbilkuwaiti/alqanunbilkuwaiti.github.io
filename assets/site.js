@@ -5414,7 +5414,8 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
       if(!last){last=ts;return;}
       var dt=Math.min(ts-last,100); last=ts;
       if(held||hovered||document.hidden||!(period>0)) return;
-      pos+=dir*(period/60000)*dt;
+      var speed=(window.innerWidth<=640?38:48); /* px/sec: calm, readable pace */
+      pos+=dir*speed*dt/1000;
       if(pos>=0) pos-=period;
       if(pos<=-period) pos+=period;
       track.style.transform='translate3d('+pos.toFixed(2)+'px,0,0)';
