@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v3-20261220e";
+var VERSION = "qbk-v3-20261220f";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -45,6 +45,10 @@ var CORE_URLS = [
   "./courts.html",
   "./assets/courts-map.css",
   "./assets/courts-map.js",
+  "./dictionary.html",
+  "./official-links.html",
+  "./assets/dictionary-links.css",
+  "./assets/dictionary-links.js",
   "./manifest.webmanifest",
   "./assets/site.css",
   "./assets/site.js",
