@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font'),l=localStorage.getItem('qbk-lang');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f);if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-qbk-lang-pending','en')}}catch(e){}</script>
-    <link rel="stylesheet" href="assets/site.css?v=20261220d" />
+    <link rel="stylesheet" href="assets/site.css?v=20261220e" />
     <link rel="stylesheet" href="assets/dev7-theme.css?v=20261217l" />
     <link rel="stylesheet" href="assets/dev7-map.css?v=20261217l" />
     <link rel="stylesheet" href="assets/dev7-search.css?v=20261214w" />
@@ -154,6 +154,7 @@ body[data-page="home"] .home-section-card.portal{border:2px solid var(--gold)}
             <div class="nav-drop-menu">
               <a href="tools.html" data-i18n="navTools">الأدوات القانونية</a>
               <a href="guide.html" data-i18n="navGuide">دليلك القانوني</a>
+              <a href="courts.html" data-i18n="navCourts">خريطة المحاكم والجهات</a>
               <a href="quiz.html" data-i18n="navQuiz">اختبر معلوماتك القانونية</a>
               <a href="portal.html" data-i18n="navPortal">بوابة القانون بالكويتي</a>
             </div>
@@ -223,6 +224,7 @@ body[data-page="home"] .home-section-card.portal{border:2px solid var(--gold)}
           <a class="home-section-card" href="updates.html"><div class="ic" aria-hidden="true">📜</div><h3 data-ar="جديد التشريعات" data-en="New legislation">جديد التشريعات</h3><p data-ar="أحدث القوانين والتعديلات والقرارات." data-en="Latest laws, amendments and decisions.">أحدث القوانين والتعديلات والقرارات.</p></a>
           <a class="home-section-card" href="tools.html"><div class="ic" aria-hidden="true">🧮</div><h3 data-ar="الأدوات القانونية" data-en="Legal tools">الأدوات القانونية</h3><p data-ar="حاسبات وأدوات عملية للمحامي والمتقاضي." data-en="Practical calculators and tools.">حاسبات وأدوات عملية للمحامي والمتقاضي.</p></a>
           <a class="home-section-card" href="guide.html"><div class="ic" aria-hidden="true">🧭</div><h3 data-ar="دليلك القانوني" data-en="Legal guide">دليلك القانوني</h3><p data-ar="خطوات عملية مرتبة لموضوعك القانوني." data-en="Ordered practical steps for your legal matter.">خطوات عملية مرتبة لموضوعك القانوني.</p></a>
+          <a class="home-section-card" href="courts.html"><div class="ic" aria-hidden="true">🗺️</div><h3 data-ar="خريطة المحاكم والجهات" data-en="Courts &amp; authorities map">خريطة المحاكم والجهات</h3><p data-ar="محاكم وجهات المحافظات الست مع الاتجاهات." data-en="Courts and authorities in all six governorates, with directions.">محاكم وجهات المحافظات الست مع الاتجاهات.</p></a>
           <a class="home-section-card" href="quiz.html"><div class="ic" aria-hidden="true">🎯</div><h3 data-ar="اختبر معلوماتك القانونية" data-en="Legal quiz">اختبر معلوماتك القانونية</h3><p data-ar="أسئلة قصيرة لقياس معرفتك القانونية." data-en="Short questions to test your legal knowledge.">أسئلة قصيرة لقياس معرفتك القانونية.</p></a>
           <a class="home-section-card portal" href="portal.html"><div class="ic" aria-hidden="true">🔐</div><h3 data-ar="بوابة القانون بالكويتي" data-en="Alqanun Balkuwaiti Portal">بوابة القانون بالكويتي</h3><p data-ar="مذكرات وصحف وحافظات وأحكام للمشتركين." data-en="Memos, petitions, bundles and judgments for subscribers.">مذكرات وصحف وحافظات وأحكام للمشتركين.</p></a>
           <a class="home-section-card" href="follow.html"><div class="ic" aria-hidden="true">📲</div><h3 data-ar="تابعنا" data-en="Follow us">تابعنا</h3><p data-ar="حساباتنا وتطبيقاتنا على كل المنصات." data-en="Our accounts and apps on every platform.">حساباتنا وتطبيقاتنا على كل المنصات.</p></a>
@@ -364,6 +366,7 @@ body[data-page="home"] .home-section-card.portal{border:2px solid var(--gold)}
               <li><a href="updates.html" data-i18n="navUpdates">جديد التشريعات</a></li>
               <li><a href="tools.html" data-i18n="navTools">الأدوات القانونية</a></li>
               <li><a href="guide.html" data-i18n="navGuide">دليلك القانوني</a></li>
+              <li><a href="courts.html" data-i18n="navCourts">خريطة المحاكم والجهات</a></li>
               <li><a href="quiz.html" data-i18n="navQuiz">اختبر معلوماتك القانونية</a></li>
               <li><a href="portal.html" data-i18n="navPortal">بوابة القانون بالكويتي</a></li>
               <li><a href="follow.html" data-i18n="navFollow">تابعنا</a></li>
@@ -404,7 +407,7 @@ body[data-page="home"] .home-section-card.portal{border:2px solid var(--gold)}
     </a>
 
 
-    <script src="assets/site.js?v=20261220d"></script>
+    <script src="assets/site.js?v=20261220e"></script>
     <script src="assets/auth-nav.js?v=20261217l" defer></script>
     <script src="assets/dev7-map.js?v=20261214w"></script>
     <script src="assets/dev7-search.js?v=20261217l"></script>

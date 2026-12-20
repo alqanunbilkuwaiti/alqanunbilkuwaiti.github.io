@@ -777,7 +777,9 @@
   }
 
   function renderAuthorities(t) {
-    return '<div class="dev9-grid">' + AUTHORITIES.map(function (a) {
+    return '<p class="dev9-note"><a href="courts.html">' +
+      esc(lang === "en" ? "Open the Courts & Authorities Map" : "افتح خريطة المحاكم والجهات") +
+      '</a></p><div class="dev9-grid">' + AUTHORITIES.map(function (a) {
       return '<article class="dev9-card"><h4>' + esc(L(a.name)) + "</h4>" +
         "<p><strong>" + esc(t.role) + ":</strong> " + esc(L(a.role)) + "</p>" +
         "<p><strong>" + esc(t.whenGo) + "</strong> " + esc(L(a.when)) + "</p>" +
