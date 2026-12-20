@@ -40,7 +40,50 @@
          حساب حقيقي من الخدمة.
          ============================================================ -->
   <meta name="mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /><meta name="apple-mobile-web-app-title" content="القانون بالكويتي" /><link rel="manifest" href="manifest.webmanifest" /><meta name="theme-color" content="#0B2C4A" /><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" /><link rel="stylesheet" href="assets/alerts.css?v=20261215g" />    <link rel="stylesheet" href="assets/dev8-notify.css?v=20261215p" />
-  </head>
+  
+<style id="home-light-2026-12-20">
+/* واجهة رئيسية أخف — 2026-12-20: مساحات أوسع وعناصر أهدأ، بلا حذف أي قسم */
+body[data-page="home"] .wrap{max-width:1280px;padding-inline:clamp(16px,4vw,28px)}
+body[data-page="home"] header.site .nav{padding-block:16px 12px;gap:14px 22px}
+body[data-page="home"] nav.main{gap:8px}
+body[data-page="home"] nav.main a{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07)}
+body[data-page="home"] nav.main a.btn-gold{background:var(--gold);color:var(--navy)}
+body[data-page="home"] nav.main a.page-current{background:var(--gold);color:var(--navy)}
+body[data-page="home"] .hero-grid{gap:clamp(28px,5vw,56px);padding-block:clamp(44px,7vw,72px)}
+body[data-page="home"] .hero h1{font-size:clamp(2rem,1.3rem + 3.4vw,3.4rem);line-height:1.35}
+body[data-page="home"] .hero .lede{font-size:clamp(1.05rem,1rem + .45vw,1.25rem);max-width:38em;text-align:justify}
+body[data-page="home"] .hero-cta{margin-top:30px;gap:14px}
+body[data-page="home"] .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:0;padding-top:0;margin-top:36px}
+body[data-page="home"] .hero-stats .st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;text-align:center}
+body[data-page="home"] .hero-art{border-radius:28px}
+body[data-page="home"] section.block{padding-block:clamp(38px,6vw,64px)}
+body[data-page="home"] .sec-head{margin-bottom:24px}
+body[data-page="home"] .sec-head h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.15rem)}
+body[data-page="home"] .about-body{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,38px)}
+body[data-page="home"] .about-body p{text-align:justify;margin-bottom:14px}
+body[data-page="home"] .search-inner{padding-block:clamp(38px,6vw,58px)}
+body[data-page="home"] .search-box{gap:12px;margin-top:22px}
+body[data-page="home"] .quick-tags{gap:10px;margin-top:20px}
+body[data-page="home"] .lib-note,body[data-page="home"] .alerts-card{border-radius:26px;padding:clamp(24px,4vw,40px)}
+body[data-page="home"] .foot{gap:36px;padding-block:52px 34px}
+body[data-page="home"] .home-sections-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+body[data-page="home"] .home-section-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;min-height:152px;text-decoration:none;color:var(--ink)}
+body[data-page="home"] .home-section-card:hover{border-color:var(--gold)}
+body[data-page="home"] .home-section-card .ic{font-size:1.8rem;line-height:1.2;margin-bottom:10px}
+body[data-page="home"] .home-section-card h3{font-size:1.18rem;color:var(--navy);margin-bottom:6px}
+html[data-qbk-theme="dark"] body[data-page="home"] .home-section-card h3{color:#fff}
+@media (prefers-color-scheme:dark){body[data-page="home"] .home-section-card h3{color:#fff}}
+body[data-page="home"] .home-section-card p{color:var(--ink-soft);font-size:.95rem}
+body[data-page="home"] .home-section-card.portal{border:2px solid var(--gold)}
+@media(max-width:900px){
+ body[data-page="home"] .hero .slogan{font-size:.72rem;padding-inline:8px;max-width:100%;width:100%;box-sizing:border-box}
+ body[data-page="home"] .hero-stats{grid-template-columns:repeat(2,1fr)}
+ body[data-page="home"] .home-sections-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ body[data-page="home"] .home-section-card{padding:18px;min-height:138px}
+ body[data-page="home"] nav.main a{background:transparent}
+}
+</style>
+</head>
 <body data-page="home">
 
 
@@ -142,7 +185,36 @@
         </div>
       </section>
 
-      <!-- نبذة -->
+  
+    <!-- كل أقسام الموقع — واجهة أخف 2026-12-20 -->
+    <section class="block" id="allSections" aria-labelledby="allSectionsTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="allSectionsTitle" data-ar="كل أقسام الموقع" data-en="All website sections">كل أقسام الموقع</h2>
+          <p data-ar="كل قسم ظاهر هنا وفي القائمة فوق — لا قسم مخفي ولا محذوف." data-en="Every section is shown here and in the menu above — nothing hidden or removed.">كل قسم ظاهر هنا وفي القائمة فوق — لا قسم مخفي ولا محذوف.</p>
+        </div>
+        <div class="home-sections-grid">
+          <a class="home-section-card" href="index.html"><div class="ic" aria-hidden="true">🏠</div><h3 data-ar="الرئيسية" data-en="Home">الرئيسية</h3><p data-ar="واجهة الموقع والبحث والنشرة اليومية." data-en="Homepage, search and the daily bulletin.">واجهة الموقع والبحث والنشرة اليومية.</p></a>
+          <a class="home-section-card" href="about.html"><div class="ic" aria-hidden="true">ℹ️</div><h3 data-ar="نبذة" data-en="About">نبذة</h3><p data-ar="نبذة عن القانون بالكويتي ورسالته." data-en="About Alqanun Balkuwaiti and its mission.">نبذة عن القانون بالكويتي ورسالته.</p></a>
+          <a class="home-section-card" href="founder.html"><div class="ic" aria-hidden="true">👤</div><h3 data-ar="عن المؤسس" data-en="About the founder">عن المؤسس</h3><p data-ar="المستشار إبراهيم أبوزيد وسيرته المهنية." data-en="Counsel Ibrahim Abozaid and his professional profile.">المستشار إبراهيم أبوزيد وسيرته المهنية.</p></a>
+          <a class="home-section-card" href="departments.html"><div class="ic" aria-hidden="true">🗂️</div><h3 data-ar="أقسام القانون" data-en="Legal departments">أقسام القانون</h3><p data-ar="17 قسمًا من أقسام القانون الكويتي." data-en="17 departments of Kuwaiti law.">17 قسمًا من أقسام القانون الكويتي.</p></a>
+          <a class="home-section-card" href="topics.html"><div class="ic" aria-hidden="true">🆕</div><h3 data-ar="أحدث مواضيعنا" data-en="Latest topics">أحدث مواضيعنا</h3><p data-ar="مواضيع يومية مبسّطة بنص المادة." data-en="Daily simplified topics citing the article text.">مواضيع يومية مبسّطة بنص المادة.</p></a>
+          <a class="home-section-card" href="judgments.html"><div class="ic" aria-hidden="true">⚖️</div><h3 data-ar="أحكام التمييز" data-en="Cassation judgments">أحكام التمييز</h3><p data-ar="أحكام تحصلنا عليها ومبادئ التمييز." data-en="Judgments we obtained and cassation principles.">أحكام تحصلنا عليها ومبادئ التمييز.</p></a>
+          <a class="home-section-card" href="faq.html"><div class="ic" aria-hidden="true">❓</div><h3 data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</h3><p data-ar="إجابات مبسّطة عن أكثر الأسئلة تكرارًا." data-en="Simplified answers to frequent questions.">إجابات مبسّطة عن أكثر الأسئلة تكرارًا.</p></a>
+          <a class="home-section-card" href="library.html"><div class="ic" aria-hidden="true">📚</div><h3 data-ar="المكتبة القانونية" data-en="Legal library">المكتبة القانونية</h3><p data-ar="القوانين بنصوصها الكاملة للقراءة والتحميل." data-en="Full law texts to read and download.">القوانين بنصوصها الكاملة للقراءة والتحميل.</p></a>
+          <a class="home-section-card" href="updates.html"><div class="ic" aria-hidden="true">📜</div><h3 data-ar="جديد التشريعات" data-en="New legislation">جديد التشريعات</h3><p data-ar="أحدث القوانين والتعديلات والقرارات." data-en="Latest laws, amendments and decisions.">أحدث القوانين والتعديلات والقرارات.</p></a>
+          <a class="home-section-card" href="tools.html"><div class="ic" aria-hidden="true">🧮</div><h3 data-ar="الأدوات القانونية" data-en="Legal tools">الأدوات القانونية</h3><p data-ar="حاسبات وأدوات عملية للمحامي والمتقاضي." data-en="Practical calculators and tools.">حاسبات وأدوات عملية للمحامي والمتقاضي.</p></a>
+          <a class="home-section-card" href="guide.html"><div class="ic" aria-hidden="true">🧭</div><h3 data-ar="دليلك القانوني" data-en="Legal guide">دليلك القانوني</h3><p data-ar="خطوات عملية مرتبة لموضوعك القانوني." data-en="Ordered practical steps for your legal matter.">خطوات عملية مرتبة لموضوعك القانوني.</p></a>
+          <a class="home-section-card" href="quiz.html"><div class="ic" aria-hidden="true">🎯</div><h3 data-ar="اختبر معلوماتك القانونية" data-en="Legal quiz">اختبر معلوماتك القانونية</h3><p data-ar="أسئلة قصيرة لقياس معرفتك القانونية." data-en="Short questions to test your legal knowledge.">أسئلة قصيرة لقياس معرفتك القانونية.</p></a>
+          <a class="home-section-card portal" href="portal.html"><div class="ic" aria-hidden="true">🔐</div><h3 data-ar="بوابة القانون بالكويتي" data-en="Alqanun Balkuwaiti Portal">بوابة القانون بالكويتي</h3><p data-ar="مذكرات وصحف وحافظات وأحكام للمشتركين." data-en="Memos, petitions, bundles and judgments for subscribers.">مذكرات وصحف وحافظات وأحكام للمشتركين.</p></a>
+          <a class="home-section-card" href="follow.html"><div class="ic" aria-hidden="true">📲</div><h3 data-ar="تابعنا" data-en="Follow us">تابعنا</h3><p data-ar="حساباتنا وتطبيقاتنا على كل المنصات." data-en="Our accounts and apps on every platform.">حساباتنا وتطبيقاتنا على كل المنصات.</p></a>
+          <a class="home-section-card" href="consult.html"><div class="ic" aria-hidden="true">💬</div><h3 data-ar="اطلب استشارة" data-en="Request a consultation">اطلب استشارة</h3><p data-ar="تواصل لطلب رأي قانوني في موضوعك." data-en="Contact us for a legal opinion on your matter.">تواصل لطلب رأي قانوني في موضوعك.</p></a>
+          <a class="home-section-card" href="portal.html#login"><div class="ic" aria-hidden="true">👥</div><h3 data-ar="حساب المشترك" data-en="Subscriber account">حساب المشترك</h3><p data-ar="تسجيل الدخول أو إنشاء حساب مشترك جديد." data-en="Sign in or create a new subscriber account.">تسجيل الدخول أو إنشاء حساب مشترك جديد.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- نبذة -->
       <section class="block" id="about" aria-labelledby="aboutTitle">
         <div class="wrap">
           <div class="sec-head">
