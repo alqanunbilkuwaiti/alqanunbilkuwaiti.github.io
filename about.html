@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font'),l=localStorage.getItem('qbk-lang');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f);if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-qbk-lang-pending','en')}}catch(e){}</script>
-    <link rel="stylesheet" href="assets/site.css?v=20261217l" />
+    <link rel="stylesheet" href="assets/site.css?v=20261220c" />
     <link rel="stylesheet" href="assets/dev7-theme.css?v=20261217l" />
   
     <!-- ============================================================
@@ -81,18 +81,38 @@
                 <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة" data-i18n-aria="navMenu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
                 <nav class="main" id="mainNav" aria-label="التنقل الرئيسي" data-i18n-aria="navAria">
           <a href="index.html" data-i18n="navHome">الرئيسية</a>
-          <a href="about.html" data-i18n="navAbout" class="page-current" aria-current="page">نبذة</a>
-          <a href="departments.html" data-i18n="navDepts">أقسام القانون</a>
-          <a href="topics.html" data-i18n="navLatest">أحدث مواضيعنا</a>
-          <a href="judgments.html" data-i18n="navJudgments">أحكام التمييز</a>
-          <a href="faq.html" data-i18n="navFaq">الأسئلة الشائعة</a>
-          <a href="library.html" data-i18n="navLibrary">المكتبة القانونية</a>
-          <a href="updates.html" data-i18n="navUpdates">جديد التشريعات</a>
-          <a href="tools.html" data-i18n="navTools">الأدوات القانونية</a>
-          <a href="guide.html" data-i18n="navGuide">دليلك القانوني</a>
-          <a href="quiz.html" data-i18n="navQuiz">اختبر معلوماتك القانونية</a>
-          <a href="portal.html" data-i18n="navPortal">بوابة القانون بالكويتي</a>
-          <a href="follow.html" data-i18n="navFollow">تابعنا</a>
+          <div class="nav-drop has-current">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span data-i18n="navGroupAbout">عن الموقع</span><span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-drop-menu">
+              <a href="about.html" data-i18n="navAbout" class="page-current" aria-current="page">نبذة</a>
+              <a href="follow.html" data-i18n="navFollow">تابعنا</a>
+            </div>
+          </div>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span data-i18n="navGroupContent">المحتوى القانوني</span><span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-drop-menu">
+              <a href="departments.html" data-i18n="navDepts">أقسام القانون</a>
+              <a href="topics.html" data-i18n="navLatest">أحدث مواضيعنا</a>
+              <a href="judgments.html" data-i18n="navJudgments">أحكام التمييز</a>
+              <a href="faq.html" data-i18n="navFaq">الأسئلة الشائعة</a>
+            </div>
+          </div>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span data-i18n="navGroupLibrary">المكتبة والتشريعات</span><span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-drop-menu">
+              <a href="library.html" data-i18n="navLibrary">المكتبة القانونية</a>
+              <a href="updates.html" data-i18n="navUpdates">جديد التشريعات</a>
+            </div>
+          </div>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true"><span data-i18n="navGroupServices">الأدوات والخدمات</span><span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-drop-menu">
+              <a href="tools.html" data-i18n="navTools">الأدوات القانونية</a>
+              <a href="guide.html" data-i18n="navGuide">دليلك القانوني</a>
+              <a href="quiz.html" data-i18n="navQuiz">اختبر معلوماتك القانونية</a>
+              <a href="portal.html" data-i18n="navPortal">بوابة القانون بالكويتي</a>
+            </div>
+          </div>
           <a href="portal.html#login" data-i18n="navLogin" class="nav-auth nav-login">تسجيل الدخول</a>
           <a href="portal.html#register" data-i18n="navRegister" class="nav-auth nav-register">مشترك جديد</a>
           <a href="consult.html" data-i18n="navConsult" class="btn btn-gold">اطلب استشارة</a>
@@ -200,7 +220,7 @@
     </a>
 
 
-    <script src="assets/site.js?v=20261220a"></script>
+    <script src="assets/site.js?v=20261220c"></script>
     <script src="assets/auth-nav.js?v=20261217l" defer></script>
   <script src="assets/pwa-register.js?v=20261216b" defer></script>    <script src="assets/dev7-theme.js?v=20261215p" defer></script>
       <script src="assets/dev8-notify.js?v=20261215q" defer></script>

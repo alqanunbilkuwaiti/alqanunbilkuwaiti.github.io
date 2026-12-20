@@ -2295,6 +2295,10 @@
           brandSub: "محامٍ ومستشار قانوني",
           brandAria: "القانون بالكويتي — الرئيسية",
           navHome: "الرئيسية",
+          navGroupAbout: "عن الموقع",
+          navGroupContent: "المحتوى القانوني",
+          navGroupLibrary: "المكتبة والتشريعات",
+          navGroupServices: "الأدوات والخدمات",
           navMenu: "القائمة",
           navAbout: "نبذة",
           navDepts: "أقسام القانون",
@@ -3700,6 +3704,10 @@ art70LeaveTitle: "المادتان 70 و73 من قانون العمل — بدل
           brandSub: "Lawyer & Legal Consultant",
           brandAria: "Alqanun Balkuwaiti — Home",
           navHome: "Home",
+          navGroupAbout: "About the Site",
+          navGroupContent: "Legal Content",
+          navGroupLibrary: "Library & Legislation",
+          navGroupServices: "Tools & Services",
           navMenu: "Menu",
           navAbout: "About",
           navDepts: "Branches of Law",
@@ -5151,12 +5159,44 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           __setNav(!__siteHeader.classList.contains("nav-open"));
         });
         if (__mainNav) __mainNav.addEventListener("click", function(ev){
+          if (ev.target.closest(".nav-drop-btn")) return;
           if (ev.target.closest("a,button")) __setNav(false);
         });
         document.addEventListener("keydown", function(ev){
           if (ev.key === "Escape") __setNav(false);
         });
       }
+      /* قوائم منسدلة بسهم للأقسام الفرعية: الضغط يفتح/يغلق،
+         وواحدة فقط مفتوحة، وتُغلق بالضغط خارجها أو Escape */
+      (function initNavDrops(){
+        var drops = Array.prototype.slice.call(document.querySelectorAll("header.site nav.main .nav-drop"));
+        if (!drops.length) return;
+        function closeAll(except){
+          drops.forEach(function(d){
+            if (d === except) return;
+            d.classList.remove("open");
+            var b = d.querySelector(".nav-drop-btn");
+            if (b) b.setAttribute("aria-expanded", "false");
+          });
+        }
+        drops.forEach(function(d){
+          var btn = d.querySelector(".nav-drop-btn");
+          if (!btn) return;
+          btn.addEventListener("click", function(ev){
+            ev.stopPropagation();
+            var willOpen = !d.classList.contains("open");
+            closeAll(d);
+            d.classList.toggle("open", willOpen);
+            btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          });
+        });
+        document.addEventListener("click", function(ev){
+          if (!ev.target.closest("header.site nav.main .nav-drop")) closeAll(null);
+        });
+        document.addEventListener("keydown", function(ev){
+          if (ev.key === "Escape") closeAll(null);
+        });
+      })();
       if (lang === "en") setLang("en"); else setPageTitle();
       applyPageQuery();
       renderTopicShares();
