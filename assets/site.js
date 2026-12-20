@@ -5865,3 +5865,40 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
       { attributes: true, attributeFilter: ["lang"] });
   }
 })();
+
+
+/* ---- سهم الرجوع للأعلى — Back to top ---- */
+(function () {
+  "use strict";
+  function init() {
+    if (!document.body || document.querySelector(".qbk-back-top")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "qbk-back-top";
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+    function label() {
+      var en = document.documentElement.lang === "en";
+      var text = en ? "Back to top" : "الرجوع للأعلى";
+      btn.setAttribute("aria-label", text);
+      btn.title = text;
+    }
+    function toggle() {
+      btn.classList.toggle("is-visible", window.scrollY > 600);
+    }
+    label();
+    btn.addEventListener("click", function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    document.body.appendChild(btn);
+    window.addEventListener("scroll", toggle, { passive: true });
+    window.addEventListener("resize", toggle);
+    if (window.MutationObserver) {
+      new MutationObserver(label).observe(document.documentElement,
+        { attributes: true, attributeFilter: ["lang"] });
+    }
+    toggle();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

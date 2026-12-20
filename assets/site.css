@@ -1097,3 +1097,25 @@ body[data-page="home"] nav.main .nav-drop-menu a.page-current{background:rgba(20
   }
   body[data-page="home"] nav.main .nav-drop-menu a{padding-inline-start:22px}
 }
+
+
+      /* ---------- سهم الرجوع للأعلى — Back to top ---------- */
+      .qbk-back-top{
+        position:fixed;inset-inline-end:26px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:1100;
+        width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+        background:linear-gradient(160deg,var(--navy-2),var(--navy-deep));
+        color:var(--gold-2);border:1.5px solid var(--gold);cursor:pointer;padding:0;
+        box-shadow:0 10px 26px rgba(7,30,51,.4);
+        opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+        transition:opacity .2s ease,transform .2s ease,visibility .2s;
+      }
+      .qbk-back-top svg{width:24px;height:24px}
+      .qbk-back-top.is-visible{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+      .qbk-back-top:hover{border-color:var(--gold-2);color:#fff}
+      .qbk-back-top:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+      @media (max-width:640px){
+        .qbk-back-top{inset-inline-end:19px;bottom:calc(82px + env(safe-area-inset-bottom));width:48px;height:48px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .qbk-back-top{transition:none}
+      }
