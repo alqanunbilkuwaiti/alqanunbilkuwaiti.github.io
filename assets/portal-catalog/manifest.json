@@ -2,7 +2,7 @@
  "name": "portal-catalog",
  "version": 1,
  "generated_at": "2026-12-17T14:13:44.396944+00:00",
- "total": 56524,
+ "total": 56370,
  "fields": [
   "ref",
   "branch",
@@ -21,9 +21,9 @@
   {
    "branch": "تجاري",
    "slug": "commercial",
-   "count": 18085,
+   "count": 18036,
    "shard": "commercial.json",
-   "bytes": 8741073,
+   "bytes": 8713615,
    "shards": [
     "commercial-1.json",
     "commercial-2.json",
@@ -49,9 +49,9 @@
   {
    "branch": "مدني",
    "slug": "civil",
-   "count": 13182,
+   "count": 13158,
    "shard": "civil.json",
-   "bytes": 7489746,
+   "bytes": 7476363,
    "shards": [
     "civil-1.json",
     "civil-2.json",
@@ -72,9 +72,9 @@
   {
    "branch": "جنائي",
    "slug": "criminal",
-   "count": 9469,
+   "count": 9426,
    "shard": "criminal.json",
-   "bytes": 5132608,
+   "bytes": 5112546,
    "shards": [
     "criminal-1.json",
     "criminal-2.json",
@@ -91,9 +91,9 @@
   {
    "branch": "أحوال-شخصية",
    "slug": "personal-status",
-   "count": 6842,
+   "count": 6823,
    "shard": "personal-status.json",
-   "bytes": 3307654,
+   "bytes": 3298428,
    "shards": [
     "personal-status-1.json",
     "personal-status-2.json",
@@ -107,9 +107,9 @@
   {
    "branch": "إداري",
    "slug": "administrative",
-   "count": 4253,
+   "count": 4247,
    "shard": "administrative.json",
-   "bytes": 3658758,
+   "bytes": 3653568,
    "shards": [
     "administrative-1.json",
     "administrative-2.json",
@@ -121,9 +121,9 @@
   {
    "branch": "عمالي",
    "slug": "labor",
-   "count": 3242,
+   "count": 3235,
    "shard": "labor.json",
-   "bytes": 1839515,
+   "bytes": 1836242,
    "shards": [
     "labor-1.json",
     "labor-2.json",
@@ -134,9 +134,9 @@
   {
    "branch": "عقاري",
    "slug": "real-estate",
-   "count": 1451,
+   "count": 1445,
    "shard": "real-estate.json",
-   "bytes": 820954,
+   "bytes": 817261,
    "shards": [
     "real-estate-1.json",
     "real-estate-2.json"
@@ -145,45 +145,45 @@
  ],
  "featured": {
   "file": "featured.json",
-  "count": 140,
-  "bytes": 106241
+  "count": 139,
+  "bytes": 120766
  },
  "types": [
   {
    "type": "حكم",
-   "count": 33532
+   "count": 33522
   },
   {
    "type": "مذكرة دفاع",
-   "count": 4774
+   "count": 4761
   },
   {
    "type": "طلب التماس",
-   "count": 3618
+   "count": 3572
   },
   {
    "type": "حافظة مستندات",
-   "count": 3435
+   "count": 3418
   },
   {
    "type": "خطاب",
-   "count": 2557
+   "count": 2533
   },
   {
    "type": "صحيفة دعوى",
-   "count": 2513
+   "count": 2512
   },
   {
    "type": "صحيفة استئناف",
-   "count": 1336
+   "count": 1333
   },
   {
    "type": "عقد",
-   "count": 1194
+   "count": 1173
   },
   {
    "type": "صحيفة",
-   "count": 896
+   "count": 895
   },
   {
    "type": "مستند مالي",
@@ -195,23 +195,23 @@
   },
   {
    "type": "مذكرة",
-   "count": 286
-  },
-  {
-   "type": "توكيل",
-   "count": 274
+   "count": 285
   },
   {
    "type": "إنذار",
-   "count": 273
+   "count": 270
   },
   {
    "type": "كشف جدول",
    "count": 269
   },
   {
+   "type": "توكيل",
+   "count": 268
+  },
+  {
    "type": "إقرار تنازل",
-   "count": 189
+   "count": 186
   },
   {
    "type": "إقرار",
@@ -219,15 +219,15 @@
   },
   {
    "type": "مذكرة تمييز",
-   "count": 100
-  },
-  {
-   "type": "محضر",
    "count": 99
   },
   {
+   "type": "محضر",
+   "count": 98
+  },
+  {
    "type": "تظلم",
-   "count": 48
+   "count": 47
   },
   {
    "type": "قرار اتهام",
@@ -235,7 +235,7 @@
   },
   {
    "type": "تشريع",
-   "count": 14
+   "count": 12
   },
   {
    "type": "نوتة حضور",
