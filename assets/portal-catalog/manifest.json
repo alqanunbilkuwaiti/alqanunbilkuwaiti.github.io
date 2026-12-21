@@ -2,7 +2,7 @@
  "name": "portal-catalog",
  "version": 1,
  "generated_at": "2026-12-17T14:13:44.396944+00:00",
- "total": 56512,
+ "total": 56524,
  "fields": [
   "ref",
   "branch",
@@ -21,51 +21,111 @@
   {
    "branch": "تجاري",
    "slug": "commercial",
-   "count": 18083,
+   "count": 18085,
    "shard": "commercial.json",
-   "bytes": 8739252
+   "bytes": 8741073,
+   "shards": [
+    "commercial-1.json",
+    "commercial-2.json",
+    "commercial-3.json",
+    "commercial-4.json",
+    "commercial-5.json",
+    "commercial-6.json",
+    "commercial-7.json",
+    "commercial-8.json",
+    "commercial-9.json",
+    "commercial-10.json",
+    "commercial-11.json",
+    "commercial-12.json",
+    "commercial-13.json",
+    "commercial-14.json",
+    "commercial-15.json",
+    "commercial-16.json",
+    "commercial-17.json",
+    "commercial-18.json",
+    "commercial-19.json"
+   ]
   },
   {
    "branch": "مدني",
    "slug": "civil",
-   "count": 13180,
+   "count": 13182,
    "shard": "civil.json",
-   "bytes": 7488248
+   "bytes": 7489746,
+   "shards": [
+    "civil-1.json",
+    "civil-2.json",
+    "civil-3.json",
+    "civil-4.json",
+    "civil-5.json",
+    "civil-6.json",
+    "civil-7.json",
+    "civil-8.json",
+    "civil-9.json",
+    "civil-10.json",
+    "civil-11.json",
+    "civil-12.json",
+    "civil-13.json",
+    "civil-14.json"
+   ]
   },
   {
    "branch": "جنائي",
    "slug": "criminal",
-   "count": 9464,
+   "count": 9469,
    "shard": "criminal.json",
-   "bytes": 5129575
+   "bytes": 5132608,
+   "shards": [
+    "criminal-1.json",
+    "criminal-2.json",
+    "criminal-3.json",
+    "criminal-4.json",
+    "criminal-5.json",
+    "criminal-6.json",
+    "criminal-7.json",
+    "criminal-8.json",
+    "criminal-9.json",
+    "criminal-10.json"
+   ]
   },
   {
    "branch": "أحوال-شخصية",
    "slug": "personal-status",
    "count": 6842,
    "shard": "personal-status.json",
-   "bytes": 3307313
+   "bytes": 3307654
   },
   {
    "branch": "إداري",
    "slug": "administrative",
-   "count": 4251,
+   "count": 4253,
    "shard": "administrative.json",
-   "bytes": 3657491
+   "bytes": 3658758,
+   "shards": [
+    "administrative-1.json",
+    "administrative-2.json",
+    "administrative-3.json",
+    "administrative-4.json",
+    "administrative-5.json"
+   ]
   },
   {
    "branch": "عمالي",
    "slug": "labor",
    "count": 3242,
    "shard": "labor.json",
-   "bytes": 1839378
+   "bytes": 1839515
   },
   {
    "branch": "عقاري",
    "slug": "real-estate",
-   "count": 1450,
+   "count": 1451,
    "shard": "real-estate.json",
-   "bytes": 820429
+   "bytes": 820954,
+   "shards": [
+    "real-estate-1.json",
+    "real-estate-2.json"
+   ]
   }
  ],
  "featured": {
