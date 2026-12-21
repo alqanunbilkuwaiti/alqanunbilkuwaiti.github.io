@@ -243,6 +243,7 @@
   ];
   var catalogTypes = [];      /* كل أنواع الكتالوج من manifest */
   var catalogSubjects = {};   /* مواضيع رئيسية لكل فرع من manifest */
+  var catalogSubjectsByType = {};
 
   var WA_INTL = "96551795131";
   var CONTACT_EMAIL = "info.iAbozaidLaw@gmail.com";
@@ -622,6 +623,7 @@
         }
         if (Array.isArray(m.types)) catalogTypes = m.types.map(function (t) { return String((t && (t.type || t.id)) || t || "").trim(); }).filter(Boolean);
         if (m.subjects && typeof m.subjects === "object") catalogSubjects = m.subjects;
+        if (m.subjects_by_type && typeof m.subjects_by_type === "object") catalogSubjectsByType = m.subjects_by_type;
         addItems(extractList(m));
         if (typeof m.featured === "string") CONFIG.featuredFile = m.featured;
         else if (m.featured && typeof m.featured.file === "string") CONFIG.featuredFile = m.featured.file;
@@ -720,6 +722,10 @@
     } else {
       Object.keys(catalogSubjects).forEach(function (k) { manifestSubjects = manifestSubjects.concat(catalogSubjects[k] || []); });
     }
+    if (fType !== "all" && catalogSubjectsByType[fType]) {
+      var typeSubs = catalogSubjectsByType[fType];
+      manifestSubjects = fBranch === "all" ? typeSubs.slice() : manifestSubjects.filter(function (sub) { return typeSubs.indexOf(sub) !== -1; });
+    }
     manifestSubjects.forEach(function (sub) {
       sub = String(sub || "").trim();
       if (sub && !seen[sub]) { seen[sub] = 1; list.push(sub); }
@@ -727,6 +733,7 @@
     itemOrder.forEach(function (r) {
       var f = itemsByRef[r];
       if (fBranch !== "all" && f.branch !== fBranch) return;
+      if (fType !== "all" && f.type !== fType) return;
       if (f.subject && !seen[f.subject]) { seen[f.subject] = 1; list.push(f.subject); }
     });
     list.sort(function (a, b) { return a.localeCompare(b, plang() === "en" ? "en" : "ar"); });
@@ -855,7 +862,7 @@
     renderRails();
 
     if (empty) {
-      var showEmpty = catalogState !== "loading" && currentResults.length === 0;
+      var showEmpty = catalogState !== "loading" && !anyShardLoading() && currentResults.length === 0;
       empty.classList.toggle("show", showEmpty);
       var et = empty.querySelector("[data-pi='comingSoonFiles']");
       var ex = empty.querySelector("[data-pi='comingSoonFilesText']");
@@ -870,10 +877,10 @@
     if (status) {
       if (catalogState === "loading" || anyShardLoading()) status.textContent = pt("catalogLoading");
       else if (catalogState === "missing") status.textContent = "";
-      else if (currentResults.length) {
+      else {
         status.innerHTML = esc(pt("resultsShowing")) + " <b>" + visible.length + "</b> " +
           esc(pt("resultsOf")) + " <b>" + currentResults.length + "</b> " + esc(pt("resultsCount"));
-      } else status.textContent = "";
+      }
     }
     if (moreWrap) {
       var hasMore = currentResults.length > shownCount ||
@@ -1456,12 +1463,14 @@
     var typeSel = el("portalTypeSel");
     if (typeSel) typeSel.addEventListener("change", function () {
       fType = typeSel.value; shownCount = CONFIG.pageSize;
-      ensureViewData(); renderFiles();
+      ensureViewData(); renderFilterSelects(); renderFiles();
+      var st = el("portalStatus"); if (st) st.scrollIntoView({ behavior: "smooth", block: "center" });
     });
     var subjectSel = el("portalSubjectSel");
     if (subjectSel) subjectSel.addEventListener("change", function () {
       fSubject = subjectSel.value; shownCount = CONFIG.pageSize;
       ensureViewData(); renderFiles();
+      var st = el("portalStatus"); if (st) st.scrollIntoView({ behavior: "smooth", block: "center" });
     });
     var sortSel = el("portalSortSel");
     if (sortSel) sortSel.addEventListener("change", function () {
@@ -1474,6 +1483,8 @@
       renderAll();
       if (search) search.focus();
     });
+    var emptyClear = el("portalEmptyClearBtn");
+    if (emptyClear) emptyClear.addEventListener("click", function () { if (clearBtn) clearBtn.click(); });
     var moreBtn = el("portalMoreBtn");
     if (moreBtn) moreBtn.addEventListener("click", function () {
       if (currentResults.length > shownCount) shownCount += CONFIG.pageSize;
