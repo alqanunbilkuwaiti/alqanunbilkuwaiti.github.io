@@ -122,20 +122,41 @@
       location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
   var scriptUrl = (document.currentScript && document.currentScript.src) || location.href;
   var swUrl = new URL("../sw.js", scriptUrl).href;
-  window.addEventListener("load", function () {
-    var hadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register(swUrl).then(function (reg) {
-      if (reg.update) reg.update().catch(function () {});
-    }).catch(function () {});
-    /* عند تفعيل نسخة جديدة من عامل الخدمة على جهاز كان عنده نسخة
-       قديمة، إعادة تحميل واحدة حتى تظهر آخر نسخة من الموقع فورًا */
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (!hadController) return;
-      try {
-        if (sessionStorage.getItem("qbk-sw-reloaded")) return;
-        sessionStorage.setItem("qbk-sw-reloaded", "1");
-      } catch (e) { return; }
-      location.reload();
+  var hadController = !!navigator.serviceWorker.controller;
+  var registration = null;
+  function checkUpdate() {
+    if (registration && registration.update) registration.update().catch(function () {});
+  }
+  navigator.serviceWorker.register(swUrl, { updateViaCache: "none" }).then(function (reg) {
+    registration = reg;
+    checkUpdate();
+    /* نسخة منتظرة من قبل: فعّلها فورًا */
+    if (reg.waiting && hadController) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+    reg.addEventListener("updatefound", function () {
+      var nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener("statechange", function () {
+        if (nw.state === "installed" && hadController) nw.postMessage({ type: "SKIP_WAITING" });
+      });
     });
+  }).catch(function () {});
+  /* التطبيق المثبت على آيفون يبقى مفتوحًا في الخلفية: افحص التحديث
+     عند كل عودة إليه، لا عند أول تحميل فقط */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") checkUpdate();
+  });
+  window.addEventListener("focus", checkUpdate);
+  window.addEventListener("pageshow", checkUpdate);
+  setInterval(checkUpdate, 5 * 60 * 1000);
+  /* عند تفعيل نسخة جديدة إعادة تحميل واحدة لكل تحديث حتى تظهر
+     آخر نسخة فورًا؛ الحارس زمني قصير لا يمنع تحديثات لاحقة */
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadController) { hadController = true; return; }
+    try {
+      var last = +(sessionStorage.getItem("qbk-sw-reloaded-at") || 0);
+      if (Date.now() - last < 15000) return;
+      sessionStorage.setItem("qbk-sw-reloaded-at", String(Date.now()));
+    } catch (e) {}
+    location.reload();
   });
 })();

@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v3-20261221mob1";
+var VERSION = "qbk-v3-20261221pwa2";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -74,7 +74,7 @@ self.addEventListener("install", function (event) {
       /* كل ملف على حدة: غياب ملف (مثل judgments قبل نشره)
          لا يُفشل تثبيت الـService Worker كله */
       return Promise.allSettled(
-        CORE_URLS.map(function (url) { return cache.add(url); })
+        CORE_URLS.map(function (url) { return cache.add(new Request(url, { cache: "reload" })); })
       );
     }).then(function () { return self.skipWaiting(); })
   );
@@ -162,7 +162,7 @@ self.addEventListener("fetch", function (event) {
      المخزنة، ثم صفحة عدم الاتصال */
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: "no-store" }).then(function (res) {
         var copy = res.clone();
         caches.open(RUNTIME_CACHE).then(function (cache) { cache.put(req, copy); });
         return res;
@@ -187,7 +187,7 @@ self.addEventListener("fetch", function (event) {
      تغيير ?v= في الصفحات)، والكاش احتياطي دون اتصال فقط */
   if (/\.(?:js|css|json)$/i.test(url.pathname)) {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: "no-store" }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(RUNTIME_CACHE).then(function (cache) { cache.put(req, copy); });
