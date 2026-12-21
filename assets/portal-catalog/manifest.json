@@ -93,7 +93,16 @@
    "slug": "personal-status",
    "count": 6842,
    "shard": "personal-status.json",
-   "bytes": 3307654
+   "bytes": 3307654,
+   "shards": [
+    "personal-status-1.json",
+    "personal-status-2.json",
+    "personal-status-3.json",
+    "personal-status-4.json",
+    "personal-status-5.json",
+    "personal-status-6.json",
+    "personal-status-7.json"
+   ]
   },
   {
    "branch": "إداري",
@@ -114,7 +123,13 @@
    "slug": "labor",
    "count": 3242,
    "shard": "labor.json",
-   "bytes": 1839515
+   "bytes": 1839515,
+   "shards": [
+    "labor-1.json",
+    "labor-2.json",
+    "labor-3.json",
+    "labor-4.json"
+   ]
   },
   {
    "branch": "عقاري",
