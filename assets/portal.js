@@ -834,12 +834,15 @@
   }
   function renderRails() {
     var favSec = el("favSection"), recSec = el("recentSection");
+    var filtering = filtersActive();
+    var latestSec = el("latestSection");
+    if (latestSec) latestSec.hidden = filtering;
     if (favSec) {
-      favSec.hidden = !favorites.length;
+      favSec.hidden = filtering || !favorites.length;
       fillGrid(el("favGrid"), favorites.slice(0, 24).map(itemForSnapshot));
     }
     if (recSec) {
-      recSec.hidden = !recent.length;
+      recSec.hidden = filtering || !recent.length;
       fillGrid(el("recentGrid"), recent.slice(0, 6).map(itemForSnapshot));
     }
   }
@@ -1155,6 +1158,16 @@
       return;
     }
     if (!CONFIG.downloadEndpoint) { closePreview(); showLocked(pt("deliverySoon"), waFileUrl(f), pt("deliveryWa")); return; }
+    var modal = el("portalPreviewModal");
+    if (!modal || modal.hidden) openPreview(f);
+    var body = el("portalPreviewBody");
+    var slot = body.querySelector(".portal-preview-img, .portal-preview-frame, .portal-preview-soon, .portal-pdf-frame");
+    var loading = document.createElement("div");
+    loading.className = "portal-preview-soon"; loading.id = "portalPdfLoading";
+    loading.textContent = pt("downloadPreparing");
+    if (slot) slot.replaceWith(loading); else body.appendChild(loading);
+    var oldOpen = body.querySelector(".portal-pdf-open");
+    if (oldOpen) oldOpen.remove();
     if (btn) { btn.disabled = true; btn.textContent = pt("downloadPreparing"); }
     var done = function () { if (btn) { btn.disabled = false; btn.textContent = pt("pdfBtn"); } };
     var tokenP = (portalUser && portalUser.getIdToken) ? portalUser.getIdToken().catch(function () { return ""; }) : Promise.resolve("");
@@ -1167,21 +1180,20 @@
     }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (j) {
       var url = safeUrl(j && j.url); if (!url) throw new Error("no url");
-      return fetch(url);
-    }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.blob(); })
-    .then(function (blob) {
-      var objUrl = URL.createObjectURL(new Blob([blob], { type: "application/pdf" }));
-      var body = el("portalPreviewBody");
-      var old = body.querySelector(".portal-preview-img, .portal-preview-frame, .portal-preview-soon");
       var frame = document.createElement("iframe");
-      frame.className = "portal-pdf-frame"; frame.src = objUrl; frame.title = pt("pdfBtn") + ": " + f.title;
+      frame.className = "portal-pdf-frame"; frame.src = url; frame.title = pt("pdfBtn") + ": " + f.title;
       var open = document.createElement("a");
-      open.className = "btn btn-outline-navy"; open.href = objUrl; open.target = "_blank"; open.rel = "noopener";
+      open.className = "btn btn-outline-navy portal-pdf-open"; open.href = url; open.target = "_blank"; open.rel = "noopener";
       open.textContent = pt("pdfOpen");
-      if (old) old.replaceWith(frame); else body.appendChild(frame);
-      frame.after(open);
+      var cur = el("portalPdfLoading");
+      if (cur) { cur.replaceWith(frame); frame.after(open); }
       done();
-    }).catch(function () { done(); closePreview(); showLocked(pt("downloadFailed"), waFileUrl(f), pt("deliveryWa")); });
+    }).catch(function () {
+      done();
+      var cur = el("portalPdfLoading");
+      if (cur) cur.textContent = pt("downloadFailed");
+      else { closePreview(); showLocked(pt("downloadFailed"), waFileUrl(f), pt("deliveryWa")); }
+    });
   }
   function findItem(ref) {
     if (itemsByRef[ref]) return itemsByRef[ref];

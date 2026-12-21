@@ -139,3 +139,18 @@ html[data-qbk-theme="dark"] .portal-faq summary{color:#e8c766}
   html:not([data-qbk-theme="light"]) .portal-benefit strong{color:#e8c766}
   html:not([data-qbk-theme="light"]) .portal-faq summary{color:#e8c766}
 }
+
+/* هاتف: أزرار البطاقة كاملة بلا تغطية عائمة، ومساحة أسفل النتائج */
+.portal-pdf-open{justify-self:start}
+#latestSection[hidden]{display:none}
+@media (max-width:560px){
+  #portalFiles{padding-bottom:150px}
+  .portal-file-card .lib-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .portal-file-card .lib-actions .btn{width:100%;min-height:50px;justify-content:center;font-size:1rem}
+  .portal-modal-actions{display:grid;grid-template-columns:1fr}
+  .portal-modal-actions .btn{width:100%;min-height:50px;justify-content:center}
+  .wa-float{width:52px;height:52px;bottom:14px;inset-inline-start:14px}
+  .qbk-asst-btn{width:52px;height:52px;bottom:14px;inset-inline-end:14px}
+  .qbk-asst-btn .lbl{display:none}
+  .qbk-back-top{bottom:calc(74px + env(safe-area-inset-bottom))}
+}

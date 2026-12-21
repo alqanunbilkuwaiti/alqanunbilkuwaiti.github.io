@@ -26,7 +26,7 @@
     <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font'),l=localStorage.getItem('qbk-lang');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f);if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-qbk-lang-pending','en')}}catch(e){}</script>
     <link rel="stylesheet" href="assets/site.css?v=20261220e" />
     <link rel="stylesheet" href="assets/dev7-theme.css?v=20261217l" />
-    <link rel="stylesheet" href="assets/portal.css?v=20261221pdf1" />
+    <link rel="stylesheet" href="assets/portal.css?v=20261221mob1" />
   
     <!-- ============================================================
          إحصائيات الزوار — Visitor analytics
@@ -338,22 +338,6 @@
             <a class="btn btn-wa" id="subWaBtn2" href="#" target="_blank" rel="noopener" data-pi="subWaBtn">اشترك عبر واتساب</a>
           </div>
 
-          <div class="portal-rail" id="favSection" hidden>
-            <h3 class="portal-subhead" data-pi="favTitle">مفضلتي</h3>
-            <div class="lib-grid" id="favGrid"></div>
-          </div>
-          <div class="portal-rail" id="recentSection" hidden>
-            <h3 class="portal-subhead" data-pi="recentTitle">آخر ما شاهدت</h3>
-            <div class="lib-grid" id="recentGrid"></div>
-          </div>
-
-          <h3 class="portal-subhead" data-pi="latestTitle">ملفات مختارة</h3>
-          <p class="portal-subdesc" data-pi="latestDesc">مذكرات وصيغ وأحكام مختارة من البوابة.</p>
-          <div class="lib-grid" id="latestGrid"></div>
-          <div class="lib-empty" id="latestEmpty">
-            <p data-pi="latestEmpty">مذكرات وصيغ وأحكام من واقع العمل القانوني في الكويت، مع معاينة للصفحة الأولى والملف الكامل للمشتركين.</p>
-          </div>
-
           <h3 class="portal-subhead" data-pi="resultsTitle">نتائج التصفح والبحث</h3>
           <div class="lib-grid" id="portalGrid"></div>
           <div class="lib-empty" id="portalEmpty">
@@ -363,6 +347,24 @@
           </div>
           <div class="portal-more-wrap" id="portalMoreWrap" hidden>
             <button type="button" class="btn btn-navy" id="portalMoreBtn" data-pi="showMore">عرض المزيد</button>
+          </div>
+
+          <div class="portal-rail" id="favSection" hidden>
+            <h3 class="portal-subhead" data-pi="favTitle">مفضلتي</h3>
+            <div class="lib-grid" id="favGrid"></div>
+          </div>
+          <div class="portal-rail" id="recentSection" hidden>
+            <h3 class="portal-subhead" data-pi="recentTitle">آخر ما شاهدت</h3>
+            <div class="lib-grid" id="recentGrid"></div>
+          </div>
+
+          <div id="latestSection">
+          <h3 class="portal-subhead" data-pi="latestTitle">ملفات مختارة</h3>
+          <p class="portal-subdesc" data-pi="latestDesc">مذكرات وصيغ وأحكام مختارة من البوابة.</p>
+          <div class="lib-grid" id="latestGrid"></div>
+          <div class="lib-empty" id="latestEmpty">
+            <p data-pi="latestEmpty">مذكرات وصيغ وأحكام من واقع العمل القانوني في الكويت، مع معاينة للصفحة الأولى والملف الكامل للمشتركين.</p>
+          </div>
           </div>
 
           <div class="portal-two">
@@ -546,7 +548,7 @@
     <script src="assets/firebase-config.js"></script>
     <script src="assets/site.js?v=20261221c"></script>
     <script src="assets/auth-nav.js?v=20261217l" defer></script>
-    <script src="assets/portal.js?v=20261221pdf3"></script>
+    <script src="assets/portal.js?v=20261221mob1"></script>
     <script src="assets/account.js?v=20261215u" defer></script>
   <script src="assets/pwa-register.js?v=20261216b" defer></script>    <script src="assets/dev7-theme.js?v=20261215p" defer></script>
       <script src="assets/dev8-notify.js?v=20261215q" defer></script>
