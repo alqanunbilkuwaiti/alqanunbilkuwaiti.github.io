@@ -185,7 +185,7 @@ self.addEventListener("fetch", function (event) {
   /* ملفات JS/CSS: الشبكة أولًا دائمًا حتى لا يعلق الهاتف على نسخة
      قديمة من الكاش (كان ignoreSearch يقدّم النسخة المخزنة رغم
      تغيير ?v= في الصفحات)، والكاش احتياطي دون اتصال فقط */
-  if (/\.(?:js|css)$/i.test(url.pathname)) {
+  if (/\.(?:js|css|json)$/i.test(url.pathname)) {
     event.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) {
