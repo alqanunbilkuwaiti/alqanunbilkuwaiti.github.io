@@ -238,7 +238,8 @@
     manifestFile: "manifest.json",
     featuredFile: "featured.json",
     downloadEndpoint: "",
-    dailyDownloadLimit: 20,
+    previewEndpoint: "",
+    dailyDownloadLimit: 0,
     pageSize: 24
   };
 
@@ -574,7 +575,7 @@
     renderFiles();
     fetchJson("assets/portal-config.json").then(function (cfg) {
       if (cfg && typeof cfg === "object") {
-        ["catalogBase", "manifestFile", "featuredFile", "downloadEndpoint"].forEach(function (k) {
+        ["catalogBase", "manifestFile", "featuredFile", "downloadEndpoint", "previewEndpoint"].forEach(function (k) {
           if (typeof cfg[k] === "string") CONFIG[k] = cfg[k];
         });
         if (typeof cfg.dailyDownloadLimit === "number") CONFIG.dailyDownloadLimit = cfg.dailyDownloadLimit;
@@ -967,6 +968,8 @@
       } else {
         html += '<iframe class="portal-preview-frame" src="' + esc(f.preview_url) + '" title="' + esc(pt("previewShow")) + ": " + esc(f.title) + '" loading="lazy"></iframe>';
       }
+    } else if (CONFIG.previewEndpoint) {
+      html += '<div class="portal-preview-soon" id="portalPreviewLoading">' + esc(pt("downloadPreparing")) + "</div>";
     } else {
       html += '<div class="portal-preview-soon">' + esc(pt("previewSoon")) + "</div>";
     }
@@ -977,6 +980,20 @@
       (f.topic_link ? '<a class="btn btn-outline-navy" href="' + esc(f.topic_link) + '">' + esc(pt("topicLink")) + "</a>" : "");
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    if (!f.preview_url && CONFIG.previewEndpoint) {
+      fetch(CONFIG.previewEndpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ref: f.ref, branch: f.branch })
+      }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function (j) {
+          var url = safeUrl(j && j.url); var slot = el("portalPreviewLoading");
+          if (!slot) return;
+          if (!url) { slot.textContent = pt("previewSoon"); return; }
+          var img = document.createElement("img");
+          img.className = "portal-preview-img"; img.src = url; img.alt = pt("previewShow") + ": " + f.title; img.loading = "lazy";
+          slot.replaceWith(img);
+        }).catch(function () { var slot = el("portalPreviewLoading"); if (slot) slot.textContent = pt("previewSoon"); });
+    }
     bindCardButtons();
     var close = modal.querySelector(".portal-modal-close");
     if (close) close.focus();
@@ -1049,7 +1066,7 @@
         opts = {
           method: "POST",
           headers: Object.assign({ "Content-Type": "application/json" }, token ? { "Authorization": "Bearer " + token } : {}),
-          body: JSON.stringify({ ref: f.ref })
+          body: JSON.stringify({ ref: f.ref, branch: f.branch, kind: "docx" })
         };
       }
       return fetch(endpoint, opts);
