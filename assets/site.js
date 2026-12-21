@@ -2355,6 +2355,7 @@
           navGuide: "دليلك القانوني",
           navCourts: "خريطة المحاكم والجهات",
           navDictionary: "قاموس المصطلحات القانونية",
+          navQawaed: "مجموعة القواعد القانونية",
           navOfficialLinks: "الروابط الرسمية",
           navUpdates: "جديد التشريعات",
           navQuiz: "اختبر معلوماتك القانونية",
@@ -3833,6 +3834,7 @@ art70LeaveTitle: "المادتان 70 و73 من قانون العمل — بدل
           navGuide: "Legal Guide",
           navCourts: "Courts & Authorities Map",
           navDictionary: "Legal Terms Dictionary",
+          navQawaed: "Collection of Legal Principles",
           navOfficialLinks: "Official Links",
           navUpdates: "New Legislation",
           navQuiz: "Test Your Legal Knowledge",
@@ -5505,6 +5507,10 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
               simpleAr: "", simpleEn: "", refsAr: deptName(f.dept), refsEn: "",
               url: "faq.html?q=" + encodeURIComponent(f.q.split(" ").slice(0, 4).join(" ")) });
           });
+          entries.push({ kind: "lib", titleAr: "مجموعة القواعد القانونية", titleEn: "Collection of Legal Principles",
+            bodyAr: "322 موضوعًا مرتبًا أبجديًا بالحروف: إثبات، أحوال شخصية، تعويض، حضانة وغيرها، كل موضوع بقواعده ومبادئه.",
+            bodyEn: "322 topics arranged alphabetically by letter, each with its legal principles.",
+            simpleAr: "", simpleEn: "", refsAr: "المكتبة القانونية", refsEn: "Legal Library", url: "qawaed.html" });
           LIBRARY.forEach(function(it){
             entries.push({ kind: "lib", libItem: it, titleAr: it.title, titleEn: it.titleEn, bodyAr: it.desc, bodyEn: it.descEn,
               simpleAr: "", simpleEn: "", refsAr: it.ref, refsEn: it.refEn,
