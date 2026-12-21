@@ -220,14 +220,29 @@
     { id: "unclassified", ar: "أخرى", en: "Other" }
   ];
   var KNOWN_TYPES = [
-    { id: "memo", ar: "مذكرة", en: "Memo" },
-    { id: "petition", ar: "صحيفة دعوى", en: "Statement of Claim" },
-    { id: "bundle", ar: "حافظة مستندات", en: "Bundle of Documents" },
-    { id: "judgment", ar: "حكم", en: "Judgment" },
-    { id: "request", ar: "طلب", en: "Request" },
-    { id: "notice", ar: "إنذار", en: "Notice" },
-    { id: "contract", ar: "عقد", en: "Contract" }
+    { id: "حكم", ar: "حكم", en: "Judgment" },
+    { id: "مذكرة دفاع", ar: "مذكرة دفاع", en: "Defence Memo" },
+    { id: "طلب التماس", ar: "طلب التماس", en: "Petition for Reconsideration" },
+    { id: "حافظة مستندات", ar: "حافظة مستندات", en: "Bundle of Documents" },
+    { id: "خطاب", ar: "خطاب", en: "Letter" },
+    { id: "صحيفة دعوى", ar: "صحيفة دعوى", en: "Statement of Claim" },
+    { id: "صحيفة استئناف", ar: "صحيفة استئناف", en: "Appeal Petition" },
+    { id: "عقد", ar: "عقد", en: "Contract" },
+    { id: "صحيفة", ar: "صحيفة", en: "Petition" },
+    { id: "مستند مالي", ar: "مستند مالي", en: "Financial Document" },
+    { id: "صحيفة تمييز", ar: "صحيفة تمييز", en: "Cassation Petition" },
+    { id: "مذكرة", ar: "مذكرة", en: "Memo" },
+    { id: "توكيل", ar: "توكيل", en: "Power of Attorney" },
+    { id: "إنذار", ar: "إنذار", en: "Notice" },
+    { id: "كشف جدول", ar: "كشف جدول", en: "Schedule" },
+    { id: "إقرار تنازل", ar: "إقرار تنازل", en: "Waiver Declaration" },
+    { id: "إقرار", ar: "إقرار", en: "Declaration" },
+    { id: "مذكرة تمييز", ar: "مذكرة تمييز", en: "Cassation Memo" },
+    { id: "محضر", ar: "محضر", en: "Minutes" },
+    { id: "تظلم", ar: "تظلم", en: "Grievance" }
   ];
+  var catalogTypes = [];      /* كل أنواع الكتالوج من manifest */
+  var catalogSubjects = {};   /* مواضيع رئيسية لكل فرع من manifest */
 
   var WA_INTL = "96551795131";
   var CONTACT_EMAIL = "info.iAbozaidLaw@gmail.com";
@@ -605,6 +620,8 @@
           if (fBranch !== "all" && manifestIds.indexOf(fBranch) === -1) fBranch = "all";
           branchAlerts = branchAlerts.filter(function (id) { return manifestIds.indexOf(id) !== -1; });
         }
+        if (Array.isArray(m.types)) catalogTypes = m.types.map(function (t) { return String((t && (t.type || t.id)) || t || "").trim(); }).filter(Boolean);
+        if (m.subjects && typeof m.subjects === "object") catalogSubjects = m.subjects;
         addItems(extractList(m));
         if (typeof m.featured === "string") CONFIG.featuredFile = m.featured;
         else if (m.featured && typeof m.featured.file === "string") CONFIG.featuredFile = m.featured.file;
@@ -672,7 +689,8 @@
       if (s < 0) return;
       out.push({ f: f, s: s });
     });
-    out.sort(function (a, b) {
+    var curatedDefault = !filtersActive() && !allShardsRequested && featuredRefs.length && fSort !== "title" && !q;
+    if (!curatedDefault) out.sort(function (a, b) {
       if (fSort === "title") return a.f.title.localeCompare(b.f.title, plang() === "en" ? "en" : "ar");
       if (q && b.s !== a.s) return b.s - a.s;
       if ((b.f.importance || 0) !== (a.f.importance || 0)) return (b.f.importance || 0) - (a.f.importance || 0);
@@ -682,13 +700,30 @@
   }
   function availableTypes() {
     var seen = {}, list = [];
+    catalogTypes.concat(KNOWN_TYPES.map(function (t) { return t.id; })).forEach(function (t) {
+      if (t && !seen[t]) { seen[t] = 1; list.push(t); }
+    });
     itemOrder.forEach(function (r) { var t = itemsByRef[r].type; if (t && !seen[t]) { seen[t] = 1; list.push(t); } });
-    if (!list.length) list = KNOWN_TYPES.map(function (t) { return t.id; });
     list.sort(function (a, b) { return typeName(a).localeCompare(typeName(b), plang() === "en" ? "en" : "ar"); });
     return list;
   }
   function availableSubjects() {
     var seen = {}, list = [];
+    var manifestSubjects = [];
+    if (fBranch !== "all") {
+      manifestSubjects = catalogSubjects[fBranch] || [];
+      if (!manifestSubjects.length) {
+        Object.keys(catalogSubjects).forEach(function (k) {
+          if (branchIdFromValue(k) === fBranch) manifestSubjects = catalogSubjects[k];
+        });
+      }
+    } else {
+      Object.keys(catalogSubjects).forEach(function (k) { manifestSubjects = manifestSubjects.concat(catalogSubjects[k] || []); });
+    }
+    manifestSubjects.forEach(function (sub) {
+      sub = String(sub || "").trim();
+      if (sub && !seen[sub]) { seen[sub] = 1; list.push(sub); }
+    });
     itemOrder.forEach(function (r) {
       var f = itemsByRef[r];
       if (fBranch !== "all" && f.branch !== fBranch) return;
