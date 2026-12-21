@@ -481,7 +481,7 @@
       ref: ref,
       branch: branch,
       type: String(raw.type || "memo").trim() || "memo",
-      subject: String(raw.subject || "").trim(),
+      subject: (String(raw.subject || "").replace(/[0-9٠-٩]+/g, " ").replace(/\s+/g, " ").trim().replace(/^[\s\-–—\/،]+|[\s\-–—\/،]+$/g, "") || "عام"),
       title: title || ref,
       summary: String(raw.summary || raw.description || raw.preview || "").trim(),
       keywords: asList(raw.keywords || raw.tags),
