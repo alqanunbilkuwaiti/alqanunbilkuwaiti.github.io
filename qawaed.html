@@ -131,7 +131,7 @@
     <main id="top">
 <section class="block" id="qawaed" aria-labelledby="qTitle"><div class="wrap">
 <div class="sec-head"><h2 id="qTitle" data-ar="مجموعة القواعد القانونية" data-en="Collection of Legal Principles">مجموعة القواعد القانونية</h2>
-<p data-ar="322 موضوعًا مرتبًا أبجديًا بالحروف كما في المجموعة، كل موضوع بقواعده ومبادئه — اختر حرفًا أو ابحث عن موضوعك واطّلع عليه كاملًا هنا." data-en="322 topics arranged alphabetically by letter, each with its legal principles — pick a letter or search and read the full topic here.">322 موضوعًا مرتبًا أبجديًا بالحروف كما في المجموعة، كل موضوع بقواعده ومبادئه — اختر حرفًا أو ابحث عن موضوعك واطّلع عليه كاملًا هنا.</p></div>
+<p data-ar="322 موضوعًا مرتبًا أبجديًا بالحروف كما في المجموعة — معاينة للزائر، والاطّلاع الكامل وتنزيل Word وPDF للمشتركين." data-en="322 topics arranged alphabetically by letter — preview for visitors; full access and Word/PDF downloads for subscribers.">322 موضوعًا مرتبًا أبجديًا بالحروف كما في المجموعة — معاينة للزائر، والاطّلاع الكامل وتنزيل Word وPDF للمشتركين.</p></div>
 <div class="lib-tools"><div class="lib-filters" id="qLetters" role="group" aria-label="حروف المجموعة"></div>
 <div class="search-field"><input type="search" id="qSearch" placeholder="ابحث في القواعد: إثبات، حضانة، تعويض…" aria-label="بحث في مجموعة القواعد القانونية" autocomplete="off" style="width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--border,#c9a227);background:var(--surface,transparent);color:inherit"></div></div>
 <p id="qCount" aria-live="polite"></p>
@@ -142,38 +142,89 @@
 <div class="pdf-backdrop" data-q-close></div>
 <div class="pdf-box" style="max-width:900px">
 <div class="pdf-head"><h3 id="qModalTitle"></h3><button type="button" class="btn" data-q-close aria-label="إغلاق">✕</button></div>
-<div id="qBody" dir="rtl" style="overflow:auto;max-height:75vh;padding:1rem 1.2rem;text-align:justify;line-height:2"></div>
+<div id="qBody" dir="rtl" style="overflow:auto;max-height:75vh;padding:1rem 1.2rem;text-align:justify;line-height:2"></div><div id="qActions" style="display:flex;gap:.6rem;flex-wrap:wrap;padding:0 1.2rem 1.2rem"></div>
 </div></div>
 <script>
 (function(){
-var letters=[],topics=[],cur=-1,cache={};
+var letters=[],topics=[],cur=-1,current=null;
 var grid=document.getElementById('qGrid'),count=document.getElementById('qCount'),empty=document.getElementById('qEmpty'),search=document.getElementById('qSearch'),lettersEl=document.getElementById('qLetters');
+var EP='https://portal-delivery.info-iabozaidlaw.workers.dev';
 function lang(){return document.documentElement.lang==='en'?'en':'ar'}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ref(t){return 'QK-'+String(900000+t.l*1000+t.i)}
+function L(ar,en){return lang()==='en'?en:ar}
 function render(){
  var q=search.value.trim();
  var list=topics.filter(function(t){return (cur<0||t.l===cur)&&(!q||t.t.indexOf(q)>-1)});
  count.textContent=lang()==='en'?('Showing '+list.length+' of '+topics.length+' topics'):('عرض '+list.length+' من '+topics.length+' موضوعًا');
  empty.hidden=list.length>0;
  grid.innerHTML=list.map(function(t){
-  return '<article class="lib-card"><span class="lib-cat">'+esc(letters[t.l])+'</span><h3>'+esc(t.t)+'</h3><button type="button" class="btn btn-gold" data-q-open="'+t.l+':'+t.i+'">'+(lang()==='en'?'Read topic':'اطّلع على الموضوع')+'</button></article>';
+  return '<article class="lib-card"><span class="lib-cat">'+esc(letters[t.l])+'</span><h3>'+esc(t.t)+'</h3>'
+  +'<button type="button" class="btn btn-gold" data-q-open="'+t.l+':'+t.i+'">'+L('معاينة','Preview')+'</button> '
+  +'<button type="button" class="btn" data-q-dl="pdf:'+t.l+':'+t.i+'">'+L('اطّلاع كامل PDF','Full PDF')+'</button> '
+  +'<button type="button" class="btn" data-q-dl="docx:'+t.l+':'+t.i+'">'+L('تنزيل Word','Download Word')+'</button> '
+  +'<button type="button" class="btn" data-q-dl="pdfdl:'+t.l+':'+t.i+'">'+L('تنزيل PDF','Download PDF')+'</button></article>';
  }).join('');
 }
 fetch('assets/qawaed/index.json').then(function(r){return r.json()}).then(function(d){
  letters=d.letters;topics=d.topics;
- lettersEl.innerHTML='<button type="button" class="chip" data-q-letter="-1" aria-pressed="true">'+(lang()==='en'?'All':'الكل')+'</button>'+letters.map(function(L,i){return '<button type="button" class="chip" data-q-letter="'+i+'" aria-pressed="false">'+esc(L)+'</button>'}).join('');
+ lettersEl.innerHTML='<button type="button" class="chip" data-q-letter="-1" aria-pressed="true">'+L('الكل','All')+'</button>'+letters.map(function(x,i){return '<button type="button" class="chip" data-q-letter="'+i+'" aria-pressed="false">'+esc(x)+'</button>'}).join('');
  render();
  var wanted=new URLSearchParams(location.search).get('q'); if(wanted){search.value=wanted;render();}
 });
 lettersEl.addEventListener('click',function(e){var b=e.target.closest('[data-q-letter]');if(!b)return;cur=parseInt(b.getAttribute('data-q-letter'),10);
  Array.prototype.forEach.call(lettersEl.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});render();});
 search.addEventListener('input',render);
-grid.addEventListener('click',function(e){var b=e.target.closest('[data-q-open]');if(!b)return;
- var parts=b.getAttribute('data-q-open').split(':'),l=parts[0],i=parseInt(parts[1],10);
- function show(d){var t=d.topics[i];document.getElementById('qModalTitle').textContent=t.t;
-  document.getElementById('qBody').innerHTML=t.p.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
-  document.getElementById('qModal').hidden=false;document.getElementById('qBody').scrollTop=0;}
- if(cache[l])show(cache[l]);else fetch('assets/qawaed/'+l+'.json').then(function(r){return r.json()}).then(function(d){cache[l]=d;show(d);});
+function topicOf(v){var p=v.split(':');return topics.filter(function(t){return t.l==p[p.length-2]&&t.i==p[p.length-1]})[0]}
+function lockedMsg(){return '<p>'+L('الاطّلاع الكامل والتنزيل للمشتركين.','Full access and downloads are for subscribers.')+'</p><p><a class="btn btn-gold" href="portal.html#login">'+L('تسجيل الدخول','Log in')+'</a> <a class="btn" href="portal.html#register">'+L('مشترك جديد','New subscriber')+'</a></p>'}
+function openModal(t,bodyHtml){
+ current=t;document.getElementById('qModalTitle').textContent=t.t;
+ document.getElementById('qBody').innerHTML=bodyHtml;
+ document.getElementById('qActions').innerHTML=
+  '<button type="button" class="btn btn-gold" data-q-dl="pdf:'+t.l+':'+t.i+'">'+L('اطّلاع كامل PDF','Full PDF')+'</button>'
+ +'<button type="button" class="btn" data-q-dl="docx:'+t.l+':'+t.i+'">'+L('تنزيل Word','Download Word')+'</button>'
+ +'<button type="button" class="btn" data-q-dl="pdfdl:'+t.l+':'+t.i+'">'+L('تنزيل PDF','Download PDF')+'</button>';
+ document.getElementById('qModal').hidden=false;document.getElementById('qBody').scrollTop=0;
+}
+function preview(t){
+ openModal(t,'<p>'+L('جارٍ تجهيز المعاينة…','Preparing preview…')+'</p>');
+ fetch(EP+'/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref(t),branch:'civil'})})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(j){document.getElementById('qBody').innerHTML='<img src="'+esc(j.url)+'" alt="'+esc(t.t)+'" style="max-width:100%;height:auto;display:block;margin:auto">';})
+ .catch(function(){document.getElementById('qBody').innerHTML='<p>'+L('تعذّرت المعاينة الآن — حاول مرة أخرى.','Preview unavailable now — try again.')+'</p>';});
+}
+function token(){
+ return new Promise(function(res){
+  var tries=0;(function chk(){
+   if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().currentUser){
+     firebase.auth().currentUser.getIdToken().then(res).catch(function(){res('')});return;}
+   if(++tries>20){res('');return;} setTimeout(chk,300);
+  })();
+ });
+}
+function full(kind,t){
+ openModal(t,'<p>'+L('جارٍ تجهيز الملف…','Preparing file…')+'</p>');
+ token().then(function(tok){
+  if(!tok){document.getElementById('qBody').innerHTML=lockedMsg();return null;}
+  return fetch(EP+'/download',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+   body:JSON.stringify({ref:ref(t),branch:'civil',kind:kind==='docx'?'docx':'pdf'})});
+ }).then(function(r){
+  if(!r)return;
+  if(r.status===401||r.status===403){document.getElementById('qBody').innerHTML=lockedMsg();return;}
+  if(!r.ok)throw 0;return r.json();
+ }).then(function(j){
+  if(!j)return;
+  if(kind==='pdf'){
+   document.getElementById('qBody').innerHTML='<iframe src="'+esc(j.url)+'" title="'+esc(t.t)+'" style="width:100%;height:70vh;border:0"></iframe><p><a class="btn" target="_blank" rel="noopener" href="'+esc(j.url)+'">'+L('فتح PDF في نافذة جديدة','Open PDF in a new window')+'</a></p>';
+  }else{
+   document.getElementById('qBody').innerHTML='<p>'+L('بدأ التنزيل.','Download started.')+'</p>';
+   var a=document.createElement('a');a.href=j.url;a.download=t.t+(kind==='docx'?'.docx':'.pdf');document.body.appendChild(a);a.click();a.remove();
+  }
+ }).catch(function(){document.getElementById('qBody').innerHTML='<p>'+L('تعذّر تجهيز الملف الآن — حاول مرة أخرى.','Could not prepare the file — try again.')+'</p>';});
+}
+document.addEventListener('click',function(e){
+ var o=e.target.closest('[data-q-open]');if(o){preview(topicOf(o.getAttribute('data-q-open')));return;}
+ var d=e.target.closest('[data-q-dl]');if(d){var v=d.getAttribute('data-q-dl');full(v.split(':')[0],topicOf(v));}
 });
 document.getElementById('qModal').addEventListener('click',function(e){if(e.target.closest('[data-q-close]'))document.getElementById('qModal').hidden=true;});
 })();
