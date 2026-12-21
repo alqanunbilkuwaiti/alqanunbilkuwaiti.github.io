@@ -34,7 +34,7 @@
       previewSoon: "المعاينة تُجهز — ستظهر هنا قريبًا.",
       previewLimitGuest: "الاطلاع الكامل على ملفات البوابة للمشتركين — اشترك للمتابعة.",
       previewLimitRegistered: "الاطلاع الكامل على ملفات البوابة للمشتركين — اشترك للمتابعة.",
-      fullBtn: "الملف الكامل",
+      fullBtn: "تنزيل Word الكامل", pdfBtn: "اطّلاع كامل PDF", pdfOpen: "فتح PDF في نافذة جديدة",
       lockedNote: "الملف الكامل للمشتركين.",
       lockedLogin: "سجّل الدخول واشترك للحصول على الملف الكامل.",
       deliverySoon: "تسليم الملف الكامل يُجهز الآن — راسلنا واتساب وسنرسله لك.",
@@ -135,7 +135,7 @@
       previewSoon: "The preview is being prepared — it will appear here soon.",
       previewLimitGuest: "Full access to the portal files is for subscribers — subscribe to continue.",
       previewLimitRegistered: "Full access to the portal files is for subscribers — subscribe to continue.",
-      fullBtn: "Full file",
+      fullBtn: "Download full Word", pdfBtn: "Full PDF view", pdfOpen: "Open PDF in a new window",
       lockedNote: "The full file is for subscribers.",
       lockedLogin: "Log in and subscribe to get the full file.",
       deliverySoon: "Full-file delivery is being prepared — message us on WhatsApp and we will send it to you.",
@@ -803,7 +803,8 @@
       (f.topic_link ? '<a class="portal-topic-link" href="' + esc(f.topic_link) + '">' + esc(pt("topicLink")) + "</a>" : "") +
       '<div class="lib-actions">' +
         '<button type="button" class="btn btn-outline-navy" data-portal-preview="' + esc(f.ref) + '">' + esc(pt("previewShow")) + "</button>" +
-        '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-full="' + esc(f.ref) + '">' + esc(pt("fullBtn")) + "</button>" +
+        '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-pdf="' + esc(f.ref) + '">' + esc(pt("pdfBtn")) + "</button>" +
+      '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-full="' + esc(f.ref) + '">' + esc(pt("fullBtn")) + "</button>" +
       "</div>" +
     "</article>";
   }
@@ -1011,6 +1012,7 @@
     body.innerHTML = html;
     var actions = el("portalPreviewActions");
     actions.innerHTML =
+      '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-pdf="' + esc(f.ref) + '">' + esc(pt("pdfBtn")) + "</button>" +
       '<button type="button" class="btn ' + (isSubscribed() ? "btn-navy" : "btn-outline-navy") + '" data-portal-full="' + esc(f.ref) + '">' + esc(pt("fullBtn")) + "</button>" +
       (f.topic_link ? '<a class="btn btn-outline-navy" href="' + esc(f.topic_link) + '">' + esc(pt("topicLink")) + "</a>" : "");
     modal.hidden = false;
@@ -1138,6 +1140,42 @@
       showLocked(pt("downloadFailed"), waFileUrl(f), pt("deliveryWa"));
     });
   }
+
+  function openFullPdf(f, btn) {
+    if (!isSubscribed()) {
+      closePreview();
+      showLocked(portalUser ? pt("lockedNote") : pt("lockedLogin"));
+      return;
+    }
+    if (!CONFIG.downloadEndpoint) { closePreview(); showLocked(pt("deliverySoon"), waFileUrl(f), pt("deliveryWa")); return; }
+    if (btn) { btn.disabled = true; btn.textContent = pt("downloadPreparing"); }
+    var done = function () { if (btn) { btn.disabled = false; btn.textContent = pt("pdfBtn"); } };
+    var tokenP = (portalUser && portalUser.getIdToken) ? portalUser.getIdToken().catch(function () { return ""; }) : Promise.resolve("");
+    tokenP.then(function (token) {
+      return fetch(CONFIG.downloadEndpoint, {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, token ? { "Authorization": "Bearer " + token } : {}),
+        body: JSON.stringify({ ref: f.ref, branch: f.branch, kind: "pdf" })
+      });
+    }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (j) {
+      var url = safeUrl(j && j.url); if (!url) throw new Error("no url");
+      return fetch(url);
+    }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.blob(); })
+    .then(function (blob) {
+      var objUrl = URL.createObjectURL(new Blob([blob], { type: "application/pdf" }));
+      var body = el("portalPreviewBody");
+      var old = body.querySelector(".portal-preview-img, .portal-preview-frame, .portal-preview-soon");
+      var frame = document.createElement("iframe");
+      frame.className = "portal-pdf-frame"; frame.src = objUrl; frame.title = pt("pdfBtn") + ": " + f.title;
+      var open = document.createElement("a");
+      open.className = "btn btn-outline-navy"; open.href = objUrl; open.target = "_blank"; open.rel = "noopener";
+      open.textContent = pt("pdfOpen");
+      if (old) old.replaceWith(frame); else body.appendChild(frame);
+      frame.after(open);
+      done();
+    }).catch(function () { done(); closePreview(); showLocked(pt("downloadFailed"), waFileUrl(f), pt("deliveryWa")); });
+  }
   function findItem(ref) {
     if (itemsByRef[ref]) return itemsByRef[ref];
     var snap = favorites.concat(recent).filter(function (x) { return x.ref === ref; })[0];
@@ -1156,6 +1194,13 @@
       btn.addEventListener("click", function () {
         var f = findItem(btn.getAttribute("data-portal-full"));
         if (f) requestFullFile(f, btn);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-portal-pdf]"), function (btn) {
+      if (btn._portalBound) return; btn._portalBound = true;
+      btn.addEventListener("click", function () {
+        var f = findItem(btn.getAttribute("data-portal-pdf"));
+        if (f) openFullPdf(f, btn);
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-portal-fav]"), function (btn) {
