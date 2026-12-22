@@ -178,7 +178,7 @@ search.addEventListener('input',render);
 function topicOf(v){var p=v.split(':');return topics.filter(function(t){return t.l==p[p.length-2]&&t.i==p[p.length-1]})[0]}
 function lockedMsg(){return '<p>'+L('الاطّلاع الكامل والتنزيل للمشتركين.','Full access and downloads are for subscribers.')+'</p><p><a class="btn btn-gold" href="portal.html#login">'+L('تسجيل الدخول','Log in')+'</a> <a class="btn" href="portal.html#register">'+L('مشترك جديد','New subscriber')+'</a></p>'}
 function openModal(t,bodyHtml){
- current=t;document.getElementById('qModalTitle').textContent=t.t;
+ viewSeq++;current=t;document.getElementById('qModalTitle').textContent=t.t;
  document.getElementById('qBody').innerHTML=bodyHtml;
  document.getElementById('qActions').innerHTML=
   '<button type="button" class="btn btn-gold" data-q-dl="pdf:'+t.l+':'+t.i+'">'+L('اطّلاع كامل PDF','Full PDF')+'</button>'
@@ -202,6 +202,42 @@ function token(){
   })();
  });
 }
+var viewSeq=0;
+function renderPdf(url,t){
+ var seq=++viewSeq,body=document.getElementById('qBody');
+ body.innerHTML='<p>'+L('جارٍ فتح الملف كاملًا داخل الصفحة…','Opening the full file inside the page…')+'</p><div id="qPdfPages"></div>';
+ if(!window.pdfjsLib){body.innerHTML='<p>'+L('تعذّر عرض الملف داخل الصفحة الآن — استخدم زر تنزيل PDF.','Could not display the file inside the page — use Download PDF.')+'</p>';return;}
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}
+ fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+ .then(function(buf){return pdfjsLib.getDocument({data:buf}).promise;})
+ .then(function(doc){
+  if(seq!==viewSeq)return;
+  var holder=document.getElementById('qPdfPages');if(!holder)return;
+  body.querySelector('p').textContent=L('الملف كاملًا — مرّر لقراءة الصفحات ('+doc.numPages+').','Full file — scroll to read the pages ('+doc.numPages+').');
+  var chain=Promise.resolve();
+  for(var n=1;n<=doc.numPages;n++)(function(n){
+   chain=chain.then(function(){
+    if(seq!==viewSeq)return;
+    return doc.getPage(n).then(function(page){
+     if(seq!==viewSeq)return;
+     var w=Math.min(body.clientWidth-24,860);if(w<220)w=220;
+     var base=page.getViewport({scale:1});
+     var scale=(w/base.width)*Math.min(window.devicePixelRatio||1,2);
+     var vp=page.getViewport({scale:scale});
+     var c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+     c.style.cssText='width:100%;height:auto;display:block;margin:0 auto 1rem;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25)';
+     c.setAttribute('aria-label',t.t+' — '+n+'/'+doc.numPages);
+     holder.appendChild(c);
+     return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    });
+   });
+  })(n);
+  return chain;
+ }).catch(function(){
+  if(seq!==viewSeq)return;
+  body.innerHTML='<p>'+L('تعذّر عرض الملف داخل الصفحة الآن — استخدم زر تنزيل PDF.','Could not display the file inside the page — use Download PDF.')+'</p>';
+ });
+}
 function full(kind,t){
  openModal(t,'<p>'+L('جارٍ تجهيز الملف…','Preparing file…')+'</p>');
  token().then(function(tok){
@@ -215,7 +251,7 @@ function full(kind,t){
  }).then(function(j){
   if(!j)return;
   if(kind==='pdf'){
-   document.getElementById('qBody').innerHTML='<iframe src="'+esc(j.url)+'" title="'+esc(t.t)+'" style="width:100%;height:70vh;border:0"></iframe><p><a class="btn" target="_blank" rel="noopener" href="'+esc(j.url)+'">'+L('فتح PDF في نافذة جديدة','Open PDF in a new window')+'</a></p>';
+   renderPdf(j.url,t);
   }else{
    document.getElementById('qBody').innerHTML='<p>'+L('بدأ التنزيل.','Download started.')+'</p>';
    var a=document.createElement('a');a.href=j.url;a.download=t.t+(kind==='docx'?'.docx':'.pdf');document.body.appendChild(a);a.click();a.remove();
