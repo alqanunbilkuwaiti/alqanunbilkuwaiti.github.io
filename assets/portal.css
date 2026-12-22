@@ -92,6 +92,9 @@
 .portal-modal-body{overflow:auto;padding:18px;display:grid;gap:14px}
 .portal-modal-body .portal-summary{color:var(--ink-soft);text-align:justify;text-justify:inter-word}
 .portal-pdf-frame{width:100%;height:min(72dvh,820px);border:1px solid var(--line);border-radius:10px;background:#fff}
+.portal-pdf-pages{display:grid;gap:14px}
+.portal-pdf-note{color:var(--ink-soft);font-weight:700}
+.portal-pdf-page{width:100%;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 .portal-preview-frame{width:100%;height:min(62dvh,720px);border:1px solid var(--line);border-radius:10px;background:#fff}
 .portal-preview-img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 .portal-preview-soon{

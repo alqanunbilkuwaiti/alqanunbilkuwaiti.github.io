@@ -1,6 +1,7 @@
 /* بوابة القانون بالكويتي — الحساب، تصفح الملفات، المعاينة، المفضلة، التنبيهات، طلب ملف */
 (function () {
   "use strict";
+  var pdfViewSeq = 0;
 
   /* ---------- نصوص ديناميكية (عربي / English) ---------- */
   var PORTAL_I18N = {
@@ -34,7 +35,7 @@
       previewSoon: "المعاينة تُجهز — ستظهر هنا قريبًا.",
       previewLimitGuest: "الاطلاع الكامل على ملفات البوابة للمشتركين — اشترك للمتابعة.",
       previewLimitRegistered: "الاطلاع الكامل على ملفات البوابة للمشتركين — اشترك للمتابعة.",
-      fullBtn: "تنزيل Word الكامل", pdfBtn: "اطّلاع كامل PDF", pdfOpen: "فتح PDF في نافذة جديدة",
+      fullBtn: "تنزيل Word الكامل", pdfBtn: "اطّلاع كامل PDF", pdfOpen: "فتح PDF في نافذة جديدة", pdfOpening: "جارٍ فتح الملف كاملًا داخل الصفحة…", pdfPages: "الملف كاملًا — مرّر لقراءة الصفحات", pdfViewFailed: "تعذّر عرض الملف داخل الصفحة الآن — استخدم زر تنزيل Word الكامل أو حاول مرة أخرى.",
       lockedNote: "الملف الكامل للمشتركين.",
       lockedLogin: "سجّل الدخول واشترك للحصول على الملف الكامل.",
       deliverySoon: "تسليم الملف الكامل يُجهز الآن — راسلنا واتساب وسنرسله لك.",
@@ -135,7 +136,7 @@
       previewSoon: "The preview is being prepared — it will appear here soon.",
       previewLimitGuest: "Full access to the portal files is for subscribers — subscribe to continue.",
       previewLimitRegistered: "Full access to the portal files is for subscribers — subscribe to continue.",
-      fullBtn: "Download full Word", pdfBtn: "Full PDF view", pdfOpen: "Open PDF in a new window",
+      fullBtn: "Download full Word", pdfBtn: "Full PDF view", pdfOpen: "Open PDF in a new window", pdfOpening: "Opening the full file inside the page…", pdfPages: "Full file — scroll to read the pages", pdfViewFailed: "Could not display the file inside the page — use Download full Word or try again.",
       lockedNote: "The full file is for subscribers.",
       lockedLogin: "Log in and subscribe to get the full file.",
       deliverySoon: "Full-file delivery is being prepared — message us on WhatsApp and we will send it to you.",
@@ -1047,6 +1048,7 @@
     markRecent(f);
   }
   function closePreview() {
+    pdfViewSeq++;
     var modal = el("portalPreviewModal");
     if (!modal || modal.hidden) return;
     modal.hidden = true;
@@ -1151,6 +1153,50 @@
     });
   }
 
+  function renderPdfInPage(url, f, loadingEl) {
+    var seq = ++pdfViewSeq;
+    var body = el("portalPreviewBody");
+    if (!window.pdfjsLib) { if (loadingEl) loadingEl.textContent = pt("pdfViewFailed"); return Promise.resolve(); }
+    try { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
+    if (loadingEl) loadingEl.textContent = pt("pdfOpening");
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.arrayBuffer(); })
+      .then(function (buf) { return pdfjsLib.getDocument({ data: buf }).promise; })
+      .then(function (doc) {
+        if (seq !== pdfViewSeq) return;
+        var holder = document.createElement("div");
+        holder.className = "portal-pdf-pages";
+        var note = document.createElement("p");
+        note.className = "portal-pdf-note";
+        note.textContent = pt("pdfPages") + " (" + doc.numPages + ").";
+        holder.appendChild(note);
+        var cur = el("portalPdfLoading");
+        if (cur) cur.replaceWith(holder); else if (body) body.appendChild(holder);
+        var chain = Promise.resolve();
+        for (var n = 1; n <= doc.numPages; n++) (function (n) {
+          chain = chain.then(function () {
+            if (seq !== pdfViewSeq) return;
+            return doc.getPage(n).then(function (page) {
+              if (seq !== pdfViewSeq) return;
+              var w = Math.min((body ? body.clientWidth : 860) - 36, 860); if (w < 220) w = 220;
+              var baseVp = page.getViewport({ scale: 1 });
+              var scale = (w / baseVp.width) * Math.min(window.devicePixelRatio || 1, 2);
+              var vp = page.getViewport({ scale: scale });
+              var c = document.createElement("canvas");
+              c.className = "portal-pdf-page";
+              c.width = vp.width; c.height = vp.height;
+              c.setAttribute("aria-label", f.title + " — " + n + "/" + doc.numPages);
+              holder.appendChild(c);
+              return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+            });
+          });
+        })(n);
+        return chain;
+      }).catch(function () {
+        if (seq !== pdfViewSeq) return;
+        var cur = el("portalPdfLoading");
+        if (cur) cur.textContent = pt("pdfViewFailed");
+      });
+  }
   function openFullPdf(f, btn) {
     if (!isSubscribed()) {
       closePreview();
@@ -1161,7 +1207,7 @@
     var modal = el("portalPreviewModal");
     if (!modal || modal.hidden) openPreview(f);
     var body = el("portalPreviewBody");
-    var slot = body.querySelector(".portal-preview-img, .portal-preview-frame, .portal-preview-soon, .portal-pdf-frame");
+    var slot = body.querySelector(".portal-preview-img, .portal-preview-frame, .portal-preview-soon, .portal-pdf-frame, .portal-pdf-pages");
     var loading = document.createElement("div");
     loading.className = "portal-preview-soon"; loading.id = "portalPdfLoading";
     loading.textContent = pt("downloadPreparing");
@@ -1180,14 +1226,8 @@
     }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (j) {
       var url = safeUrl(j && j.url); if (!url) throw new Error("no url");
-      var frame = document.createElement("iframe");
-      frame.className = "portal-pdf-frame"; frame.src = url; frame.title = pt("pdfBtn") + ": " + f.title;
-      var open = document.createElement("a");
-      open.className = "btn btn-outline-navy portal-pdf-open"; open.href = url; open.target = "_blank"; open.rel = "noopener";
-      open.textContent = pt("pdfOpen");
-      var cur = el("portalPdfLoading");
-      if (cur) { cur.replaceWith(frame); frame.after(open); }
       done();
+      return renderPdfInPage(url, f, el("portalPdfLoading"));
     }).catch(function () {
       done();
       var cur = el("portalPdfLoading");
