@@ -5639,6 +5639,10 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             bodyAr: "322 موضوعًا مرتبًا أبجديًا بالحروف: إثبات، أحوال شخصية، تعويض، حضانة وغيرها، كل موضوع بقواعده ومبادئه.",
             bodyEn: "322 topics arranged alphabetically by letter, each with its legal principles.",
             simpleAr: "", simpleEn: "", refsAr: "المكتبة القانونية", refsEn: "Legal Library", url: "qawaed.html" });
+          entries.push({ kind: "lib", titleAr: "الرسوم القضائية — حاسبة وجداول", titleEn: "Court Fees — Calculator & Tables",
+            bodyAr: "حساب رسوم رفع دعوى مالية محددة القيمة حسب جدول الرسوم القضائية المعتمد لدينا: من 1 إلى 200 دينار رسم ثابت 10 دنانير، ومن 201 حتى 30,000 نسبة 5%، ومن 30,001 حتى 150,000 نسبة 3.5%، ومن 150,001 حتى 500,000 نسبة 2.5%، ومن 500,001 حتى 5,000,000 نسبة 1.5%، وأكثر من ذلك 1%. الدعوى غير محددة القيمة 10 دنانير، وغير المالية أمام المحكمة الكلية أو الجزئية 100 دينار، والمستعجلة 150 دينارًا، وطلب تعيين خبير إضافي 300 دينار.",
+            bodyEn: "Calculate court fees for a monetary claim under our approved court-fee schedule: KD 1–200 fixed KD 10; KD 201–30,000 at 5%; KD 30,001–150,000 at 3.5%; KD 150,001–500,000 at 2.5%; KD 500,001–5,000,000 at 1.5%; above that 1%. Unspecified amount KD 10; non-monetary Court of First Instance or partial court KD 100; urgent KD 150; additional expert request KD 300.",
+            simpleAr: "", simpleEn: "", refsAr: "أدوات القانون بالكويتي — قانون الرسوم القضائية 17/1973", refsEn: "Legal tools — Court Fees Law 17/1973", url: "tools.html#courtFees" });
           LIBRARY.forEach(function(it){
             entries.push({ kind: "lib", libItem: it, titleAr: it.title, titleEn: it.titleEn, bodyAr: it.desc, bodyEn: it.descEn,
               simpleAr: "", simpleEn: "", refsAr: it.ref, refsEn: it.refEn,
@@ -5868,8 +5872,77 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           return '<p><a class="qbk-asst-forward" target="_blank" rel="noopener" href="https://wa.me/' + WA +
             "?text=" + encodeURIComponent(t.waMsg + query) + '">' + esc(t.forward) + "</a></p>";
         }
+        /* رسوم الدعوى: نفس جدول أداة الاحتساب بالموقع (كشف الرسوم الحالي) */
+        function feeAmount(query){
+          var s = normalize(query)
+            .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+            .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+            .replace(/(\d)[,٬](?=\d{3}\b)/g, "$1");
+          var words = { "الف":1000, "ألف":1000, "الفين":2000, "ألفين":2000, "عشره الاف":10000, "عشرة الاف":10000,
+            "عشرين الف":20000, "ثلاثين الف":30000, "خمسين الف":50000, "مائه الف":100000, "مائة الف":100000, "مليون":1000000 };
+          var m = s.match(/(\d+(?:\.\d+)?)\s*(الف|ألف|الاف|آلاف|مليون)?/);
+          if (m) {
+            var n = parseFloat(m[1]);
+            if (m[2] === "مليون") n *= 1000000;
+            else if (m[2]) n *= 1000;
+            return n;
+          }
+          for (var k in words) if (s.indexOf(normalize(k)) !== -1) return words[k];
+          return NaN;
+        }
+        function feeAnswer(query){
+          var q = normalize(query), en = lang === "en";
+          var asksFees = /(رسوم|رسم|court fees?|filing fees?)/.test(q);
+          if (!asksFees) return null;
+          var expert = /(خبير|expert)/.test(q) ? 300 : 0;
+          var amount = feeAmount(query), base, bracketAr, bracketEn, kindAr, kindEn;
+          if (/(غير محدده|غير محددة|unspecified)/.test(q)) {
+            base = 10; bracketAr = "رسم ثابت"; bracketEn = "fixed fee";
+            kindAr = "دعوى مالية غير محددة القيمة"; kindEn = "a monetary claim of unspecified amount";
+          } else if (/(مستعجل|urgent)/.test(q) && !(amount > 0)) {
+            base = 150; bracketAr = "رسم ثابت"; bracketEn = "fixed fee";
+            kindAr = "دعوى مستعجلة"; kindEn = "an urgent claim";
+          } else if (/(غير ماليه|غير مالية|non-?monetary)/.test(q) && !(amount > 0)) {
+            base = 100; bracketAr = "رسم ثابت"; bracketEn = "fixed fee";
+            kindAr = /جزئيه|جزئية|partial/.test(q) ? "دعوى غير مالية أمام المحكمة الجزئية" : "دعوى غير مالية أمام المحكمة الكلية";
+            kindEn = /partial/.test(q) ? "a non-monetary claim before the partial court" : "a non-monetary claim before the Court of First Instance";
+          } else if (amount > 0) {
+            kindAr = "دعوى مالية قيمتها " + amount.toLocaleString("en-US") + " دينار";
+            kindEn = "a monetary claim of KD " + amount.toLocaleString("en-US");
+            if (amount <= 200) { base = 10; bracketAr = "شريحة 1–200 دينار: رسم ثابت"; bracketEn = "KD 1–200 bracket: fixed fee"; }
+            else if (amount <= 30000) { base = amount * 0.05; bracketAr = "شريحة 201–30,000 دينار: 5% من القيمة"; bracketEn = "KD 201–30,000 bracket: 5% of the amount"; }
+            else if (amount <= 150000) { base = amount * 0.035; bracketAr = "شريحة 30,001–150,000 دينار: 3.5% من القيمة"; bracketEn = "KD 30,001–150,000 bracket: 3.5% of the amount"; }
+            else if (amount <= 500000) { base = amount * 0.025; bracketAr = "شريحة 150,001–500,000 دينار: 2.5% من القيمة"; bracketEn = "KD 150,001–500,000 bracket: 2.5% of the amount"; }
+            else if (amount <= 5000000) { base = amount * 0.015; bracketAr = "شريحة 500,001–5,000,000 دينار: 1.5% من القيمة"; bracketEn = "KD 500,001–5,000,000 bracket: 1.5% of the amount"; }
+            else { base = amount * 0.01; bracketAr = "أكثر من 5,000,000 دينار: 1% من القيمة"; bracketEn = "over KD 5,000,000: 1% of the amount"; }
+          } else {
+            return "<p>" + (en
+              ? "Court fees depend on the claim amount and type. Tell me the amount claimed — for example, a KD 10,000 claim falls in the 5% bracket, so the estimated fee is KD 500."
+              : "رسوم الدعوى تتحدد بحسب قيمة المطالبة ونوعها. اذكر لي قيمة الدعوى؛ فمثلًا دعوى قيمتها 10,000 دينار تقع في شريحة 5%، فرسمها التقديري 500 دينار.") + "</p>" +
+              '<p><a class="qbk-asst-link" href="tools.html#courtFees">' + (en ? "Open the court-fee calculator" : "افتح حاسبة الرسوم القضائية") + "</a></p>" +
+              '<p><a class="qbk-asst-link" href="library.html?q=' + encodeURIComponent("قانون الرسوم القضائية") + '">' + (en ? "Open the Court Fees Law in the library" : "افتح قانون الرسوم القضائية في المكتبة") + "</a></p>";
+          }
+          var fmtFee = function(n){ return n.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); };
+          var total = base + expert;
+          var html = "<p>" + (en
+            ? "For " + kindEn + ", the estimated court fee is <strong>KD " + fmtFee(total) + "</strong> (" + bracketEn + (expert ? ", plus KD 300 for the expert-appointment request" : "") + "), under our approved court-fee schedule."
+            : "رسم " + kindAr + " التقديري <strong>" + fmtFee(total) + " دينار</strong> (" + bracketAr + (expert ? "، مضافًا إليه 300 دينار لطلب تعيين خبير" : "") + ")، حسب جدول الرسوم القضائية المعتمد لدينا.") + "</p>";
+          if (/(عمالي|عامل|مستحقات|labour|labor|worker)/.test(q)) {
+            html += "<p>" + (en
+              ? "Note: claims brought by workers or their beneficiaries are exempt from court fees under Labour Law 6/2010, Art. 144, though costs may be awarded if the claim is dismissed."
+              : "تنبيه: الدعاوى التي يرفعها العمال أو المستحقون عنهم معفاة من الرسوم القضائية وفق قانون العمل 6/2010، المادة 144، مع جواز الحكم بالمصروفات عند رفضها.") + "</p>";
+          }
+          html += "<p>" + (en
+            ? "This is an estimate for general awareness; additional requests may carry separate fees."
+            : "هذه نتيجة تقديرية للتوعية العامة، وقد تكون للطلبات الإضافية رسوم مستقلة.") + "</p>" +
+            '<p><a class="qbk-asst-link" href="tools.html#courtFees">' + (en ? "Open the court-fee calculator" : "افتح حاسبة الرسوم القضائية") + "</a></p>" +
+            '<p><a class="qbk-asst-link" href="library.html?q=' + encodeURIComponent("قانون الرسوم القضائية") + '">' + (en ? "Open the Court Fees Law in the library" : "افتح قانون الرسوم القضائية في المكتبة") + "</a></p>";
+          return html;
+        }
         function answer(query){
           var t = T(), en = lang === "en";
+          var feeHtml = feeAnswer(query);
+          if (feeHtml) { addMsg("bot", feeHtml + forwardHtml(query)); return; }
           var hits = search(query);
           if (!hits.length) {
             addMsg("bot", "<p>" + esc(t.notFound) + '</p><p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
@@ -5928,7 +6001,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         var lt = document.getElementById("langToggle");
         if (lt) lt.addEventListener("click", function(){ setTimeout(renderChrome, 0); });
         renderChrome();
-        window.__qbkAssistant = { search: search, buildIndex: buildIndex, tokens: tokens };
+        window.__qbkAssistant = { search: search, buildIndex: buildIndex, tokens: tokens, feeAnswer: feeAnswer };
       })();
 
 /* ===== News ticker under header (daily bulletin) ===== */
