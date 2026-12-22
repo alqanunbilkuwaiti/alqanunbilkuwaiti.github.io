@@ -1029,10 +1029,17 @@
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     if (!f.preview_url && CONFIG.previewEndpoint) {
-      fetch(CONFIG.previewEndpoint, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ref: f.ref, branch: f.branch })
-      }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      var previewTokenP = (portalUser && portalUser.getIdToken) ? portalUser.getIdToken().catch(function () { return ""; }) : Promise.resolve("");
+      previewTokenP.then(function (token) {
+        return fetch(CONFIG.previewEndpoint, {
+          method: "POST",
+          headers: Object.assign({ "Content-Type": "application/json" }, token ? { "Authorization": "Bearer " + token } : {}),
+          body: JSON.stringify({ ref: f.ref, branch: f.branch })
+        });
+      }).then(function (r) {
+          if (r.status === 403) { closePreview(); showLocked(portalUser ? pt("previewLimitRegistered") : pt("previewLimitGuest")); return null; }
+          if (!r.ok) throw new Error("http " + r.status); return r.json();
+        })
         .then(function (j) {
           var url = safeUrl(j && j.url); var slot = el("portalPreviewLoading");
           if (!slot) return;

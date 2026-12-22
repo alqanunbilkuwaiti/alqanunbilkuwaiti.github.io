@@ -188,9 +188,9 @@ function openModal(t,bodyHtml){
 }
 function preview(t){
  openModal(t,'<p>'+L('جارٍ تجهيز المعاينة…','Preparing preview…')+'</p>');
- fetch(EP+'/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref(t),branch:'civil'})})
- .then(function(r){if(!r.ok)throw 0;return r.json()})
- .then(function(j){document.getElementById('qBody').innerHTML='<img src="'+esc(j.url)+'" alt="'+esc(t.t)+'" style="max-width:100%;height:auto;display:block;margin:auto">';})
+ token().then(function(tok){return fetch(EP+'/preview',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),body:JSON.stringify({ref:ref(t),branch:'civil'})});})
+ .then(function(r){if(r.status===403){document.getElementById('qBody').innerHTML=lockedMsg();return null;}if(!r.ok)throw 0;return r.json()})
+ .then(function(j){if(!j)return;document.getElementById('qBody').innerHTML='<img src="'+esc(j.url)+'" alt="'+esc(t.t)+'" style="max-width:100%;height:auto;display:block;margin:auto">';})
  .catch(function(){document.getElementById('qBody').innerHTML='<p>'+L('تعذّرت المعاينة الآن — حاول مرة أخرى.','Preview unavailable now — try again.')+'</p>';});
 }
 function token(){
