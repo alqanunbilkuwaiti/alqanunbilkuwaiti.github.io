@@ -6454,6 +6454,87 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             '<p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
             encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>";
         }
+
+        /* ردود طبيعية ودودة للتحية والشكر والوداع والأسئلة العامة،
+           والإجابة القانونية بعدها مباشرة من بيانات الموقع المنشورة فقط */
+        function socialReply(query){
+          var q = normA(query).replace(/[؟?!.،,؛:;"'«»()\[\]{}]/g, " ").replace(/\s+/g, " ").trim();
+          var enQ = /^[a-z0-9 ]+$/.test(q);
+          function R(ar, en, rest){ return { text: enQ ? en : ar, rest: rest || "" }; }
+          /* تحية أو شكر في أول الرسالة وبعدها سؤال: نرد بود ونكمل للسؤال نفسه */
+          var pre = q.match(/^(السلام عليكم ورحمه الله وبركاته|السلام عليكم|صباح الخير|صباح النور|صباح الورد|مساء الخير|مساء النور|مرحبا|اهلا وسهلا|اهلا|هلا|شكرا جزيلا|شكرا|مشكور|good morning|good afternoon|good evening|hello|hi|hey|thank you|thanks)\s+(.+)$/);
+          if (pre && pre[2].split(" ").length >= 2 && !/^(يا|يويو|لك|جدا|جزيلا|كثيرا|so much|very much)/.test(pre[2])) {
+            var g = /شكرا|مشكور|thank/.test(pre[1])
+              ? R("العفو، يسعدني أساعدك.", "You are welcome, happy to help.")
+              : (/السلام/.test(pre[1])
+                ? R("وعليكم السلام ورحمة الله وبركاته، أهلًا بيك.", "Peace be upon you too, and welcome.")
+                : (/صباح/.test(pre[1])
+                  ? R("صباح النور والسرور، أهلًا بيك.", "Good morning, and welcome.")
+                  : (/مساء/.test(pre[1])
+                    ? R("مساء النور، أهلًا بيك.", "Good evening, and welcome.")
+                    : R("أهلًا وسهلًا بيك، نورت.", "Hello, and welcome."))));
+            g.rest = pre[2];
+            return g;
+          }
+          var c = q.replace(/^(يا\s+)?(يويو|مساعد القانون بالكويتي|مساعد|استاذه)\s+/, "")
+                   .replace(/\s+(يا\s+)?(يويو|لو سمحت|من فضلك|please)$/, "").trim();
+          var rules = [
+            [/^(السلام عليكم ورحمه الله وبركاته|السلام عليكم|سلام عليكم|assalamu alaikum|salam alaikum|salam)$/,
+             "وعليكم السلام ورحمة الله وبركاته، أهلًا وسهلًا بيك، نورت «القانون بالكويتي». تفضل، اسألني عن موضوعك القانوني وأنا أجاوبك مباشرة من بيانات الموقع.",
+             "Peace be upon you too, and welcome to Alqanun Balkuwaiti. Please ask me your legal question and I will answer directly from the site data."],
+            [/^(صباح الخير|صباح النور|صباح الورد|صباح الفل|صباحك عسل|good morning)$/,
+             "صباح النور والسرور، نورت. تفضل، اسألني عن موضوعك القانوني وأنا جاهزة أساعدك.",
+             "Good morning, and welcome. Please ask me your legal question; I am ready to help."],
+            [/^(مساء الخير|مساء النور|مساء الورد|good afternoon|good evening)$/,
+             "مساء النور، أهلًا بيك ونورت. تفضل، اسألني عن موضوعك القانوني وأنا جاهزة أساعدك.",
+             "Good evening, and welcome. Please ask me your legal question; I am ready to help."],
+            [/^(مرحبا|مرحبتين|اهلا|اهلا وسهلا|هلا|هلا والله|يا هلا|اهلين|hello|hi|hey|greetings|welcome)$/,
+             "أهلًا وسهلًا بيك، نورت «القانون بالكويتي». أنا يويو، مساعدتك الذكية هنا، اسألني عن موضوعك القانوني وأنا أجاوبك مباشرة من بيانات الموقع.",
+             "Hello, and welcome to Alqanun Balkuwaiti. I am Yoyo, your smart assistant here; ask me your legal question and I will answer directly from the site data."],
+            [/^(كيف حالك|شلونك|شلونج|عامل ايه|عامله ايه|اخبارك|اخبارج|ازيك|كيفك|طمنيني عنك|how are you|how is it going|hows it going|how do you feel)$/,
+             "الحمد لله تمام، تسلم على سؤالك، كلامك يسعدني. أنت عامل إيه؟ لو عندك سؤال قانوني أنا جاهزة أساعدك على طول.",
+             "I am doing well, thank you for asking. How are you? If you have a legal question, I am ready to help right away."],
+            [/^(من انت|من انتي|مين انت|مين انتي|انت مين|انتي مين|عرفيني بنفسك|ما اسمك|اسمك ايه|who are you|what is your name|your name)$/,
+             "أنا يويو، مساعدة «القانون بالكويتي» الذكية. شغلتي أوصّلك للإجابة القانونية مباشرة من موضوعات الموقع وأسئلته ومكتبته وبوابته ومجموعة قواعده، من غير ما أخترع إجابة. تفضل اسألني.",
+             "I am Yoyo, the Alqanun Balkuwaiti smart assistant. I help you reach a direct legal answer from the site topics, FAQs, library, portal and principles collection, without inventing answers. Please ask me."],
+            [/^(هل انت انسانه|هل انتي انسانه|انت انسانه|انتي انسانه|هل انت بشر|انت بشر|are you human|are you a human)$/,
+             "لا، أنا مساعدة ذكية مش إنسانة، لكني هنا أكلمك بود وأساعدك توصل للإجابة القانونية من بيانات الموقع. تفضل اسألني عن موضوعك.",
+             "No, I am a smart assistant, not a human, but I am here to help you warmly and guide you to the legal answer in the site data. Please ask me."],
+            [/^(ماذا تستطيعين|ماذا تستطيع|تقدري تعملي ايه|تقدر تعمل ايه|بتعملي ايه|تساعديني ازاي|ساعديني|ساعدني|مساعده|اريد مساعده|عايز مساعده|what can you do|help|help me|i need help)$/,
+             "أقدر أساعدك في أسئلة القانون الكويتي من بيانات موقعنا: أجيبك بالمادة ونصها، وأحسب الرسوم القضائية، وأوصّلك للموضوعات والأسئلة الشائعة والمكتبة والبوابة ومجموعة القواعد والأدوات والمحاكم والجهات الرسمية. اكتب سؤالك على طول، مثل: عقوبة الزنا، أو رسوم دعوى قيمتها 10000 دينار.",
+             "I can help with Kuwaiti law questions from our site data: answer with the article and its text, calculate court fees, and guide you to topics, FAQs, the library, portal, principles collection, tools, courts and official bodies. Just type your question, for example: the penalty for adultery, or fees for a KD 10,000 claim."],
+            [/^(شكرا|شكرا جزيلا|شكرا لك|شكرا ليك|مشكور|مشكوره|تسلم|تسلمي|يعطيك العافيه|يعطيج العافيه|بارك الله فيك|جزاك الله خيرا|الف شكر|thank you|thanks|thank you so much|thanks a lot|thx)$/,
+             "العفو، ده واجبي وسعيدة إني قدرت أساعدك. لو احتجت أي سؤال قانوني تاني أنا موجودة، تفضل في أي وقت.",
+             "You are very welcome; I am glad I could help. If you need anything else, I am here for you anytime."],
+            [/^(ممتاز|رائع|احسنت|احسنتي|برافو|جميل|حلو|عسل|انت عسل|انتي عسل|كلامك عسل|excellent|great|awesome|wonderful|well done|bravo)$/,
+             "تسلم، كلامك عسل ويسعدني. لو عندك سؤال قانوني تاني تفضل، أنا معاك.",
+             "Thank you, that makes me happy. If you have another legal question, please go ahead; I am with you."],
+            [/^(اسف|اسفه|اعتذر|معذره|حقك علي|sorry|i am sorry|my apologies)$/,
+             "ولا يهمك خالص، مفيش حاجة تعتذر عنها. أنا موجودة أساعدك، تفضل اسألني عن موضوعك القانوني.",
+             "No need to apologise at all. I am here to help; please ask me your legal question."],
+            [/^(مع السلامه|الي اللقاء|وداعا|باي|سلام|اشوفك بعدين|تصبح علي خير|تصبحي علي خير|ليله سعيده|bye|goodbye|see you|see you later|good night)$/,
+             "مع السلامة، سعيدة بكلامنا معاك. لو احتجتني في أي سؤال قانوني ارجع لي في أي وقت، أنا موجودة.",
+             "Goodbye; I enjoyed talking with you. If you need me for any legal question, come back anytime; I am here."],
+            [/^(تمام|ماشي|حاضر|اوك|اوكي|ok|okay|alright)$/,
+             "تمام، أنا معاك وسامعاك. تفضل اسألني عن موضوعك القانوني.",
+             "Alright, I am with you and listening. Please ask me your legal question."],
+            [/^(ايوه|ايوا|نعم|اه|yes|yeah|yep)$/,
+             "أيوه، أنا سامعاك. تفضل، قولي سؤالك القانوني وأنا أجاوبك مباشرة.",
+             "Yes, I am listening. Please tell me your legal question and I will answer directly."],
+            [/^(لا|لاء|no|nope)$/,
+             "تمام، براحتك خالص. لو احتجت أي حاجة قانونية أنا موجودة.",
+             "Alright, take your time. If you need anything legal, I am here."],
+            [/^(ههه+|هاها+|ضحكتني|lol|haha+)$/,
+             "ضحكتك حلوة، ربنا يديمها عليك. تفضل، لو عندك سؤال قانوني أنا جاهزة.",
+             "Your laugh is lovely; may it always stay. If you have a legal question, I am ready."],
+            [/^(عفوا|العفو|you are welcome|youre welcome)$/,
+             "تسلم، ده من ذوقك. تفضل، أنا موجودة لو احتجت أي سؤال قانوني.",
+             "Thank you, that is kind of you. I am here if you need any legal question answered."]
+          ];
+          for (var i = 0; i < rules.length; i++)
+            if (rules[i][0].test(c)) return R(rules[i][1], rules[i][2]);
+          return null;
+        }
         function answer(query){
           var feeHtml = feeAnswer(query);
           if (feeHtml) { addMsg("bot", feeHtml + forwardHtml(query)); return; }
@@ -6511,6 +6592,12 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           query = (query || "").trim(); if (!query) return;
           addMsg("user", "<p>" + esc(query) + "</p>");
           input.value = "";
+          var social = socialReply(query);
+          if (social && !social.rest) { addMsg("bot", "<p>" + esc(social.text) + "</p>"); return; }
+          if (social && social.rest) {
+            addMsg("bot", "<p>" + esc(social.text) + "</p>");
+            query = social.rest;
+          }
           if (!unlimited() && triesUsed() >= TRIAL_MAX) {
             var t = T();
             addMsg("bot", "<p>" + esc(t.trialEnd) + '</p><p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' +
@@ -6542,7 +6629,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         renderChrome();
         window.__qbkAssistant = { search: search, buildIndex: buildIndex, tokens: tokens, feeAnswer: feeAnswer,
           articleAnswer: articleAnswer, lawsFullText: lawsFullText, pickLaw: pickLaw, loadLaws: loadLaws,
-          hasPenaltyIntent: hasPenaltyIntent, indexCount: function(){ return index ? index.length : 0; },
+          hasPenaltyIntent: hasPenaltyIntent, socialReply: socialReply, indexCount: function(){ return index ? index.length : 0; },
           indexKinds: function(){ var c = {}; (index || []).forEach(function(e){ c[e.kind] = (c[e.kind] || 0) + 1; }); return c; } };
       })();
 
