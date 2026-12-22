@@ -1160,7 +1160,7 @@
     try { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
     if (loadingEl) loadingEl.textContent = pt("pdfOpening");
     return fetch(url).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.arrayBuffer(); })
-      .then(function (buf) { return pdfjsLib.getDocument({ data: buf }).promise; })
+      .then(function (buf) { return pdfjsLib.getDocument({ data: buf, disableFontFace: true, useSystemFonts: false }).promise; })
       .then(function (doc) {
         if (seq !== pdfViewSeq) return;
         var holder = document.createElement("div");

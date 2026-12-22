@@ -1906,7 +1906,7 @@
 
         if (!window.pdfjsLib) { showPdfFallback(item); return; }
         var token = pdfRenderToken;
-        var loadingTask = window.pdfjsLib.getDocument({ url: item.pdf });
+        var loadingTask = window.pdfjsLib.getDocument({ url: item.pdf, disableFontFace: true, useSystemFonts: false });
         loadingTask.onProgress = function(prog){
           if (pdfCurrent !== item || token !== pdfRenderToken) return;
           if (prog && prog.total > 0) {
