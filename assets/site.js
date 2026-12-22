@@ -5545,7 +5545,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             greet: "أهلًا بك في «القانون بالكويتي». هذا المساعد تحت التجربة، وقد لا يكون رده دقيقًا أو مقنعًا دائمًا. اسألني عن أي موضوع قانوني، مثل الإجازة السنوية أو الشيك بدون رصيد أو زيادة الإيجار، وسأجيبك مع رابط الموضوع.",
             ph: "اكتب سؤالك القانوني…", send: "إرسال", close: "إغلاق المساعد",
             disclaimer: "تنبيه: ردود المساعد توعية قانونية عامة، وليست استشارة قانونية لحالتك.",
-            found: "الموضوع الأقرب لسؤالك:", more: "موضوعات ذات صلة:", readMore: "اقرأ الموضوع كاملًا",
+            found: "", more: "موضوعات ذات صلة:", readMore: "اقرأ الموضوع كاملًا",
             faqLink: "افتح السؤال في الأسئلة الشائعة", libLink: "افتح في المكتبة القانونية",
             notFound: "لم أجد إجابة دقيقة عن سؤالك. يمكنك مراسلتنا واتساب لطلب استشارة، أو جرّب صياغة أخرى بكلمات أبسط.",
             wa: "اطلب استشارة عبر واتساب", waMsg: "السلام عليكم، عندي سؤال قانوني: ",
@@ -5569,7 +5569,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             greet: "Welcome to Alqanun Balkuwaiti. This assistant is in beta and its replies may not always be accurate or convincing. Ask me about any legal topic — annual leave, a bounced cheque, a rent increase — and I will answer with a link to the topic.",
             ph: "Type your legal question…", send: "Send", close: "Close assistant",
             disclaimer: "Note: the assistant's replies are general legal awareness, not legal advice for your case.",
-            found: "Closest topic to your question:", more: "Related topics:", readMore: "Read the full topic",
+            found: "", more: "Related topics:", readMore: "Read the full topic",
             faqLink: "Open in the FAQs", libLink: "Open in the legal library",
             notFound: "I could not find an accurate answer to your question. You can message us on WhatsApp to request a consultation, or try simpler words.",
             wa: "Request a consultation on WhatsApp", waMsg: "Hello, I have a legal question: ",
@@ -5609,32 +5609,32 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           "مستهلك": ["مستهلك","consumer"], "استرجاع": ["استرجاع","استبدال","return"],
           "عربون": ["عربون","deposit"], "عيب": ["عيب","خفي","defect"],
           "leave": ["اجازه","leave"], "annual": ["annual","سنويه","سنوي"], "salary": ["راتب","اجر","salary"], "rent": ["ايجار","rent"],
-          "cheque": ["شيك","cheque"], "check": ["شيك","cheque"], "dismissal": ["فصل","dismissal"],
+          "cheque": ["اصدر شيكا","شيك","cheque"], "check": ["شيك","cheque"], "dismissal": ["فصل","dismissal"],
           "fired": ["فصل","dismissal"], "custody": ["حضانه","custody"], "divorce": ["طلاق","divorce"],
           "معاش": ["راتب","اجر","تقاعد","تامينات"], "شغل": ["عمل","وظيفه","عامل"], "دوام": ["عمل","ساعات العمل"],
           "بصمه": ["حضور","انصراف","دوام"], "تغيب": ["بلاغ تغيب","غياب","انقطاع"], "غياب": ["تغيب","انقطاع"],
           "هروب": ["تغيب","بلاغ"], "تحويل": ["نقل كفاله","تحويل اقامه"], "كفاله": ["كفيل","اقامه"],
           "جنسيه": ["جنسيه","تجنس","مواطنه"], "تجنس": ["جنسيه"], "ابعاد": ["ترحيل","اقامه","جنسيه"],
           "ترحيل": ["ابعاد"], "منع": ["منع سفر"], "سفر": ["منع سفر","جواز"],
-          "رخصه": ["رخصه قياده","ليسن","مرور"], "ليسن": ["رخصه قياده","مرور"], "قياده": ["مرور","رخصه"],
+          "رخصه": ["بدون رخصه","رخصه سوق","رخصه قياده","رخصه"], "ليسن": ["رخصه قياده","مرور"], "قياده": ["مرور","رخصه"],
           "نقاط": ["مرور","مخالفه"], "حجز": ["حجز","تنفيذ","ضبط"], "قرض": ["دين","بنك","اقساط"],
           "بنك": ["قرض","شيك","حساب"], "كمبياله": ["سند","ورقه تجاريه"], "ايصال": ["امانه","سند"],
           "امانه": ["خيانه امانه","ايصال"], "نصب": ["احتيال","نصب"], "احتيال": ["نصب","غش"],
-          "سرقه": ["سرقه","جزائي"], "ضرب": ["اعتداء","ايذاء"], "سب": ["قذف","تشهير","سب"],
-          "قذف": ["سب","تشهير"], "تشهير": ["سب","قذف","نشر"], "واتساب": ["الكتروني","نشر","تشهير"],
-          "الكتروني": ["تقنيه معلومات","نشر","معاملات الكترونيه"], "مخدرات": ["مخدرات","تعاطي","اتجار"],
+          "سرقه": ["سرقه","جزائي"], "ضرب": ["ضرب شخصا","ضرب","جرح"], "سب": ["قذف","تشهير","سب"],
+          "قذف": ["سب","تشهير"], "تشهير": ["سب","قذف","الشبكه المعلوماتيه","تقنيه المعلومات"], "واتساب": ["تقنيه المعلومات","الشبكه المعلوماتيه","تشهير"],
+          "الكتروني": ["تقنيه معلومات","نشر","معاملات الكترونيه"], "مخدرات": ["مخدرات","مخدر"],
           "خمر": ["مسكر","خمر"], "مسكر": ["خمر"], "شركه": ["شركات","شريك","تجاري"],
           "شريك": ["شركه","شراكه"], "افلاس": ["افلاس","تصفيه","اعسار"], "تصفيه": ["افلاس","شركه"],
           "علامه": ["علامه تجاريه","تجاري"], "وكيل": ["وكاله","توزيع"], "عقار": ["عقاري","تسجيل عقاري","بيع"],
           "بيع": ["بيع","شراء","عقد"], "شراء": ["بيع","مستهلك"], "تركه": ["ميراث","ارث","ورثه"],
-          "ورثه": ["ميراث","تركه"], "وصيه": ["ميراث","وصيه"], "هبه": ["هبه","تبرع"], "وقف": ["وقف","ميراث"],
+          "ورثه": ["ميراث","تركه"], "وصيه": ["ميراث","وصيه"], "هبه": ["هبه","اهب","وهب","تبرع"], "وقف": ["وقف","اوقاف"],
           "مهر": ["صداق","زواج"], "صداق": ["مهر","زواج"], "رويه": ["رؤيه","حضانه","زياره"],
           "زياره": ["رؤيه","حضانه"], "نسب": ["اثبات نسب","احوال شخصيه"], "ضبط": ["ضبط واحضار","تنفيذ"],
           "افراج": ["كفاله","حبس"], "حبس": ["سجن","عقوبه","حبس"], "سجن": ["حبس","عقوبه"],
-          "تنفيذ": ["تنفيذ","حجز","امر اداء"], "اقساط": ["قسط","دين","اقساط سيارات"],
+          "تنفيذ": ["تنفيذ","تنفيذ حكم"], "امتناع": ["امتناع","امتنع"], "اذن": ["اذن","رضاء","رضا"], "اقساط": ["قسط","دين","اقساط سيارات"],
           "تامين": ["تامين","تامينات","حادث"], "اصابه": ["اصابه عمل","تعويض","عجز"],
           "عجز": ["عجز","اصابه","تعويض"], "ديه": ["ديه","ارش","تعويض"], "ارش": ["ارش","ديه"],
-          "خبير": ["خبره","خبير","ندب خبير"], "خبره": ["خبير"], "تحكيم": ["تحكيم","وساطه"],
+          "خبير": ["خبره","خبير","ندب خبير"], "خبره": ["خبير","خبراء","ندب خبير"], "تحكيم": ["تحكيم","وساطه"],
           "صلح": ["صلح","تصالح","تسويه"], "تنازل": ["تنازل","مخالصه","ابراء"], "اقرار": ["اقرار","اعتراف"],
           "انذار": ["انذار رسمي","اخطار"], "اعلان": ["اعلان","تبليغ","صحيفه"], "صحيفه": ["صحيفه دعوي","دعوي"],
           "مذكره": ["مذكره دفاع","دفاع"], "استئناف": ["استئناف","طعن"], "تمييز": ["تمييز","طعن","حكم"],
@@ -5645,14 +5645,36 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           "عنف": ["عنف اسري","اعتداء"], "فاتوره": ["فاتوره","مستهلك","شراء"], "ضمان": ["ضمان","كفاله","مستهلك"],
           "صيانه": ["ضمان","مستهلك","عيب"], "غش": ["غش تجاري","احتيال","مستهلك"],
           "تبرع": ["تبرعات","جمع","خيري"], "جمعيه": ["جمعيات","تبرعات"], "بيئه": ["بيئه","تلوث","تدخين"],
-          "تدخين": ["تدخين","بيئه","غرامه"], "بناء": ["بناء","ترخيص","بلديه"], "بلديه": ["بلديه","ترخيص","مخالفه"],
+          "تدخين": ["تدخين","بيئه","غرامه"], "بناء": ["بناء","مبني","انشاء"], "بلديه": ["بلديه","ترخيص","مخالفه"],
           "شاطي": ["شاطئ","شواء","نظافه"], "شواء": ["شواء","شاطئ","حظر"], "سكن": ["سكن","ايجار","اقامه"],
           "خادمه": ["عماله منزليه","عامله منزليه"], "منزليه": ["عماله منزليه"], "مربيه": ["عماله منزليه"],
           "سائق": ["عماله منزليه","مرور"], "طباخ": ["عماله منزليه"], "مستهلك": ["مستهلك","حمايه المستهلك"],
-          "زنا": ["زنا","زاني","زانيه","اتصل جنسيا بغير زوجه"], "زاني": ["زنا"], "قتل": ["قتل"], "خطا": ["خطا","غير عمد","قتل نفسا خطا"]
+          "زنا": ["زنا","زاني","زانيه","اتصل جنسيا بغير زوجه"], "زاني": ["زنا"], "قتل": ["قتل","قتل نفسا"], "خطا": ["خطا","غير عمد","قتل نفسا خطا"],
+          "اغتصاب": ["واقع انثي بغير رضاها","مواقعه"], "هتك": ["هتك عرض"], "سرقه": ["سرقه","سارق","اختلس"],
+          "عمد": ["عمدا","قتل عمد"], "نصب": ["نصب","تدليس","طرق احتياليه"], "احتيال": ["تدليس","طرق احتياليه","نصب"],
+          "خيانه": ["خيانه امانه","حاز مالا مملوكا لغيره"], "اتلاف": ["اتلف","خرب مالا"], "دخول": ["دخل مكانا مسكونا","دخل عقارا"],
+          "مسكن": ["مكانا مسكونا","مسكن"], "بشر": ["اشخاص","اتجار بالاشخاص"], "اتجار": ["اتجار","اتجار بالاشخاص"],
+          "تعاطي": ["تعاطي","مخدرات"], "اهانه": ["اهان","اهانه"], "موظف": ["موظف عام","موظفا عاما","عامل","موظف"],
+          "تجاري": ["تجاري","غش تجاري"], "سرعه": ["سرعه","تجاوز السرعه"], "تجاوز": ["تجاوز","تجاوزت"],
+          "مخالف": ["مخالف","مخالفه"], "ترخيص": ["ترخيص","رخصه"], "غسل": ["غسل اموال","جرائم الاموال"],
+          "اموال": ["اموال","غسل اموال"], "تزوير": ["تزوير","محرر رسمي"], "رشوه": ["رشوه"],
+          "رصيد": ["رصيد","مقابل وفاء"], "بدون": ["بدون","دون","ليس له مقابل وفاء"], "استشاره": ["استشارتك","تواصل","consult"],
+          "حاسبه": ["حاسبه","اداه","calculator"], "معني": ["معني","قاموس"], "نشره": ["نشرة","خبر"],
+          "قواعد": ["قواعد","مجموعه القواعد"], "نصيب": ["نصيب","ميراث"], "زوجه": ["زوجه","زوج"],
+          "ولي": ["ولي","ولايه"], "عده": ["عده","مطلقه"], "مطلقه": ["طلاق","عده"], "مدين": ["مدين","دين"],
+          "تحكيم": ["تحكيم"], "شكوي": ["شكوي"], "bounced": ["شيك بدون رصيد","اصدر شيكا"], "penalty": ["عقوبه"], "مقلده": ["تقليد علامه","مقلده","تقليد"]
         };
+        /* خريطة مرادفات بمفاتيح مجذّرة حتى تطابق كلمات السؤال بعد التجذير */
+        var SYN_STEM = null;
+        function synFor(w){
+          if (!SYN_STEM) { SYN_STEM = {};
+            Object.keys(SYN).forEach(function(k){
+              var sk = stem(k); SYN_STEM[sk] = (SYN_STEM[sk] || []).concat(SYN[k]);
+            }); }
+          return SYN_STEM[w] || SYN[w] || [];
+        }
         var STOP = {};
-        ("ما ماذا هل كيف متى اين لماذا من في على الى عن ان أن إن أو او و يا لا لم لن هو هي كان كانت يكون تكون عند بعد قبل مع هذا هذه ذلك التي الذي ما هي شو شنو كم ليه ليش ابي اريد عندي عليه عليّ فيه فيها منه منها به بها له لها لي لك لنا هل يجوز يمكن اقدر أقدر the a an is are was were what how when where why can could do does i my me to of in on for and or if it this that with from at be am have has days day قانونيا قانوني يوم ايام شنو شلون وين متين عشان علشان بس يعني طيب لو سمحت ممكن اعرف ابغى ابي اريد عايز عاوز عندي عندنا صار صارت يصير لازم المفروض حق حقوق حقي حقيقي موضوع بخصوص بشأن اكثر اقل اول ثاني").split(" ").forEach(function(w){ STOP[normalize(w)] = 1; });
+        ("ما ماذا هل كيف متى اين لماذا من في على الى عن ان أن إن أو او و يا لا لم لن هو هي كان كانت يكون تكون عند بعد قبل مع هذا هذه ذلك التي الذي ما هي شو شنو كم ليه ليش ابي اريد عندي عليه عليّ فيه فيها منه منها به بها له لها لي لك لنا هل يجوز يمكن اقدر أقدر the a an is are was were what how when where why can could do does i my me to of in on for and or if it this that with from at be am have has days day قانونيا قانوني يوم ايام شنو شلون وين متين عشان علشان بس يعني طيب لو سمحت ممكن اعرف ابغى ابي اريد عايز عاوز عندي عندنا صار صارت يصير لازم المفروض حق حقوق حقي حقيقي موضوع بخصوص بشأن اكثر اقل اول ثاني كويت الكويت كويتي الكويتيه").split(" ").forEach(function(w){ STOP[normalize(w)] = 1; });
 
         function normA(s){
           return normalize(s).replace(/ـ/g, "").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
@@ -5662,7 +5684,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         function stem(w){
           w = normA(w).replace(/[^a-z0-9ء-ي]/g, "");
           if (w.length > 5) w = w.replace(/^(وال|بال|كال|فال|لل|ال)/, "");
-          else if (w.length > 4 && w.indexOf("ال") === 0) w = w.slice(2);
+          else if (w.length >= 4 && w.indexOf("ال") === 0) w = w.slice(2);
           if (w.length > 6) w = w.replace(/(ات|ون|ين|وني|تي|ها|هم|هن|نا|ني)$/, "");
           else if (w.length > 4) w = w.replace(/(ات|وني|تي|ها|هم|هن|نا|ني)$/, "");
           else if (w.length > 3) w = w.replace(/(ها|هم|نا|ني|ي|ه)$/, "");
@@ -5675,7 +5697,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           var out = {}, list = [];
           toks.forEach(function(w){
             if (!out[w]) { out[w] = 1; list.push({ w: w, weight: 1 }); }
-            (SYN[w] || []).forEach(function(s){
+            synFor(w).forEach(function(s){
               tokens(s).forEach(function(sw){
                 if (!out[sw]) { out[sw] = 1; list.push({ w: sw, weight: 0.6 }); }
               });
@@ -5690,20 +5712,27 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         ("عقوبه عقوبات جزاء حكم احكام قانون ماده مواد جريمه جرائم يعاقب حبس سجن غرامه penalty punishment crime law article").split(" ")
           .forEach(function(w){ GENERIC[stem(w)] = 1; });
         function distinctiveToks(query){
-          return tokens(query).filter(function(w){ return !GENERIC[w]; });
+          var dist = tokens(query).filter(function(w){ return !GENERIC[w]; });
+          if (/تنفيذ\s+(ال)?حكم/.test(normA(query)) && dist.indexOf("حكم") === -1) dist.push("حكم");
+          return dist;
         }
         function hasGeneric(query){
           return tokens(query).some(function(w){ return GENERIC[w]; });
         }
+        /* نية العقوبة وحدها توجّه لنص المادة أولًا — كلمة قانون/حكم/مادة لا تكفي */
+        function hasPenaltyIntent(query){
+          return /عقوب|يعاقب|penalt|punish/.test(normA(query));
+        }
         function formHit(hay, f){
           f = normA(f);
+          if (hay.indexOf(f) === -1) return false;
           if (f.indexOf(" ") !== -1) return hay.indexOf(f) !== -1;
           /* حد كلمة حتى لا تطابق «زنا» داخل «مخزنا» مثلًا */
-          return new RegExp("(^|[^a-z0-9ء-ي])" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(hay);
+          return new RegExp("(^|[^a-z0-9ء-ي])(وال|بال|كال|فال|لل|ال|و|ب|ل|ف)?" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(hay);
         }
         function distForms(w){
           var forms = [w];
-          (SYN[w] || []).forEach(function(syn){
+          synFor(w).forEach(function(syn){
             forms.push(normA(syn));
             /* العبارة التعريفية تطابق كاملة فقط، لا بكلماتها منفردة */
             if (normA(syn).indexOf(" ") === -1) tokens(syn).forEach(function(sw){ forms.push(sw); });
@@ -5783,7 +5812,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
              ولا يُعرض إلا العنوان والنبذة العامة — النص الكامل في البوابة للمشتركين. */
           var portalReady = Promise.resolve();
           if (window.fetch) {
-            portalReady = fetch("assets/portal-catalog/featured.json")
+            portalReady = fetch("assets/portal-catalog/featured.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(data){
                 var items = Array.isArray(data) ? data : (data && (data.items || data.featured)) || [];
@@ -5822,7 +5851,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           /* فهرس إضافي: أدوات وقاموس ومحاكم ودليل وأحكام وأقسام الموقع */
           var extraReady = Promise.resolve();
           if (window.fetch) {
-            extraReady = fetch("assets/assistant-extra.json?v=20261222e")
+            extraReady = fetch("assets/assistant-extra.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(data){
                 (data.entries || []).forEach(function(e){
@@ -5835,7 +5864,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           /* عناوين موضوعات مجموعة القواعد (322) — العناوين العامة فقط */
           var qawaedReady = Promise.resolve();
           if (window.fetch) {
-            qawaedReady = fetch("assets/qawaed/index.json")
+            qawaedReady = fetch("assets/qawaed/index.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(data){
                 (data.topics || []).forEach(function(t){
@@ -5850,7 +5879,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           /* كتالوج البوابة كاملًا بمستوى الفرع والنوع والموضوع وعدد الملفات */
           var manifestReady = Promise.resolve();
           if (window.fetch) {
-            manifestReady = fetch("assets/portal-catalog/manifest.json")
+            manifestReady = fetch("assets/portal-catalog/manifest.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(m){
                 var BR_EN = { "تجاري": "commercial", "مدني": "civil", "جنائي": "criminal", "أحوال-شخصية": "personal-status",
@@ -5893,7 +5922,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           /* النشرة اليومية */
           var newsReady = Promise.resolve();
           if (window.fetch) {
-            newsReady = fetch("assets/news.json")
+            newsReady = fetch("assets/news.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(data){
                 (data.items || []).forEach(function(it){
@@ -5908,7 +5937,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           var topicsReady;
           if (document.querySelector("article.daily")) { addTopics(document); topicsReady = Promise.resolve(); }
           else if (window.fetch) {
-            topicsReady = fetch("topics.html").then(function(r){ return r.text(); }).then(function(html){
+            topicsReady = fetch("topics.html", { cache: "no-cache" }).then(function(r){ return r.text(); }).then(function(html){
               addTopics(new DOMParser().parseFromString(html, "text/html"));
             }).catch(function(){});
           } else topicsReady = Promise.resolve();
@@ -5925,20 +5954,40 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           return indexPromise;
         }
 
-        function search(query){
+        function search(query, relaxed){
           var toks = tokens(query);
           if (!toks.length || !index) return [];
           var expanded = expand(toks);
-          var dist = distinctiveToks(query), genericQ = hasGeneric(query);
+          var dist = distinctiveToks(query), genericQ = hasPenaltyIntent(query);
+          var qNorm = normA(query);
+          var artNumM = qNorm.match(/(?:الماده|ماده|article|art\.?)\s*\(?\s*(\d{1,4})/);
+          function hitCount(hay, w, cap){
+            if (hay.indexOf(w) === -1) return 0;
+            var re = new RegExp("(^|[^a-z0-9ء-ي])(وال|بال|كال|فال|لل|ال|و|ب|ل|ف)?" +
+              w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+            var c = 0; while (re.exec(hay) && c < cap) c++;
+            return c;
+          }
           var scored = [];
+          /* وزن ندرة: كلمة مميزة نادرة (عربون/كفالة) أهم من كلمة شائعة (زوجة/عقد) */
+          var distWeights = dist.map(function(w){
+            if (!search._df) search._df = {};
+            if (search._df[w] === undefined) {
+              var df = 0;
+              index.forEach(function(e){
+                if (distForms(w).some(function(f){ return formHit(e.hayTitle + " " + e.hayBody, f); })) df++;
+              });
+              search._df[w] = df;
+            }
+            return Math.log(1 + index.length / (1 + search._df[w]));
+          });
           index.forEach(function(e){
             var score = 0, matched = 0, titleHit = false;
             expanded.forEach(function(t){
               var hit = false;
-              if (e.hayTitle.indexOf(t.w) !== -1) { score += 6 * t.weight; hit = true; if (t.weight === 1) titleHit = true; }
-              if (e.hayRefs.indexOf(t.w) !== -1) { score += 3 * t.weight; hit = true; }
-              var i = e.hayBody.indexOf(t.w), c = 0;
-              while (i !== -1 && c < 4) { c++; i = e.hayBody.indexOf(t.w, i + t.w.length); }
+              if (hitCount(e.hayTitle, t.w, 1)) { score += 6 * t.weight; hit = true; if (t.weight === 1) titleHit = true; }
+              if (hitCount(e.hayRefs, t.w, 1)) { score += 3 * t.weight; hit = true; }
+              var c = hitCount(e.hayBody, t.w, 4);
               if (c) { score += c * t.weight; hit = true; }
               if (hit && t.weight === 1) matched++;
             });
@@ -5954,17 +6003,43 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             if (e.kind === "topic") score *= 1.15;
             else if (e.kind === "faq") score *= 1.1;
             else if (e.kind === "tool" || e.kind === "guide" || e.kind === "dict") score *= 1.05;
-            else if (e.kind === "qawaed" || e.kind === "portal" || e.kind === "news") score *= 0.9;
+            else if (e.kind === "qawaed" || e.kind === "portal" || e.kind === "news") score *= 0.72;
+            /* نية القسم المطلوب صراحة في السؤال */
+            if (e.kind === "tool" && /حاسب/.test(qNorm)) score *= 1.7;
+            if (e.kind === "tool" && !/حاسب|حساب|احسب|بدل|calculator/.test(qNorm)) score *= 0.5;
+            if (e.kind === "dict" && /(معني|يعني|مقصود)/.test(qNorm)) score *= 1.9;
+            if (e.kind === "news" && /(نشرة|نشره|خبر)/.test(qNorm)) score *= 1.9;
+            if (e.kind === "qawaed" && /قواعد/.test(qNorm)) score *= 2.6;
+            if (e.kind === "portal" && /بوابة|بوابه/.test(qNorm)) score *= 1.6;
+            if (e.kind === "guide" && /(خطوات|دليل)/.test(qNorm)) score *= 1.5;
+            if (e.kind === "judgment" && /تمييز/.test(qNorm)) score *= 1.9;
+            if (e.kind === "page" && /استشار/.test(qNorm)) score *= 1.9;
+            if (e.kind === "court" && /(مجمع محاكم|رابط|وزارة|وزاره|محاكم)/.test(qNorm)) score *= 1.4;
+            if (artNumM && new RegExp("الماد(ة|تان|تين)\\s*\\(?\\s*" + artNumM[1] + "\\b").test(normA(e.titleAr))) score += 25;
             /* البحث بمسمى قانون بصفة عامة: القانون الكامل من المكتبة أولًا */
-            var lawKey = lawNameMatch(query);
+            var lawKey = /(^|\s)(ال)?قانون(\s|$)/.test(qNorm) ? lawNameMatch(query) : "";
             if (lawKey && e.kind === "lib" && e.libItem) {
               var r = libRank(e.libItem, query);
-              if (r === 0) score += 60;
+              if (r === 0) score += 140;
               else if (r === 1) score += 30;
               else if (r === 2) score += 15;
               if (r <= 2 && matched === 0) matched = 1;
             }
             var distMatched = dist.length ? distMatchedIn(dist, e.hayTitle + " " + e.hayRefs + " " + e.hayBody) : 0;
+            if (dist.length) {
+              var wSum = 0, wHit = 0;
+              dist.forEach(function(w, wi){
+                wSum += distWeights[wi];
+                if (distForms(w).some(function(f){ return formHit(e.hayTitle + " " + e.hayRefs + " " + e.hayBody, f); })) wHit += distWeights[wi];
+              });
+              var ratio = wSum ? wHit / wSum : 0;
+              score *= (0.15 + 0.85 * ratio * ratio);
+              if (distMatched === dist.length) score += 6;
+              if (distMatchedIn(dist, e.hayTitle) === dist.length) score += 8;
+            }
+            if ((e.kind === "qawaed" || e.kind === "dict") &&
+                dist.some(function(w){ return e.titleToks.indexOf(w) !== -1; }))
+              score += (e.titleToks.length === 1 ? 16 : 10);
             if (score > 0) scored.push({ e: e, score: score, matched: matched, total: toks.length, titleHit: titleHit,
               distMatched: distMatched, distTotal: dist.length });
           });
@@ -5975,10 +6050,11 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           scored.filter(function(s){
             /* سؤال عقوبة/حكم: لا نتيجة إلا بمطابقة كلماته المميزة كلها
                (أو أغلبها إن كثرت) — كلمة «عقوبة» وحدها لا تكفي أبدًا */
-            if (genericQ && s.distTotal > 0) {
-              var need = s.distTotal <= 3 ? s.distTotal : Math.ceil(s.distTotal * 0.6);
+            if (genericQ && !relaxed && s.distTotal > 0) {
+              var need = s.distTotal <= 2 ? s.distTotal : Math.ceil(s.distTotal * 0.6);
               if (s.distMatched < need) return false;
             }
+            if (relaxed && s.distTotal > 0 && s.distMatched < (s.distTotal <= 3 ? s.distTotal : Math.ceil(s.distTotal * 0.6))) return false;
             return s.score >= 3.5 && (s.matched >= 2 || s.matched >= s.total ||
               s.score >= 10 || (s.total <= 3 && s.matched >= 1 && s.titleHit));
           }).forEach(function(s){
@@ -6126,7 +6202,12 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             else if (amount <= 5000000) { base = amount * 0.015; bracketAr = "شريحة 500,001–5,000,000 دينار: 1.5% من القيمة"; bracketEn = "KD 500,001–5,000,000 bracket: 1.5% of the amount"; }
             else { base = amount * 0.01; bracketAr = "أكثر من 5,000,000 دينار: 1% من القيمة"; bracketEn = "over KD 5,000,000: 1% of the amount"; }
           } else {
-            return "<p>" + (en
+            var labourNote = /(عمالي|عامل|مستحقات|labour|labor|worker)/.test(q)
+              ? "<p>" + (en
+                ? "Directly: claims brought by workers or their beneficiaries are exempt from court fees under Labour Law 6/2010, Art. 144, though costs may be awarded if the claim is dismissed."
+                : "مباشرة: الدعاوى التي يرفعها العمال أو المستحقون عنهم معفاة من الرسوم القضائية وفق المادة 144 من قانون العمل 6/2010، مع جواز الحكم بالمصروفات عند رفضها.") + "</p>"
+              : "";
+            return labourNote + "<p>" + (en
               ? "Court fees depend on the claim amount and type. Tell me the amount claimed — for example, a KD 10,000 claim falls in the 5% bracket, so the estimated fee is KD 500."
               : "رسوم الدعوى تتحدد بحسب قيمة المطالبة ونوعها. اذكر لي قيمة الدعوى؛ فمثلًا دعوى قيمتها 10,000 دينار تقع في شريحة 5%، فرسمها التقديري 500 دينار.") + "</p>" +
               '<p><a class="qbk-asst-link" href="tools.html#courtFees">' + (en ? "Open the court-fee calculator" : "افتح حاسبة الرسوم القضائية") + "</a></p>" +
@@ -6199,17 +6280,35 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           });
           return bestScore >= 3 ? best : null;
         }
+        function cleanArticleText(txt){
+          txt = (txt || "").replace(/\s+/g, " ").trim();
+          /* حذف عناوين الكتاب/الباب/الفصل الملتصقة ببداية النص */
+          txt = txt.replace(/^(الكتاب|الباب|الفصل)[^—]{0,90}—\s*/, "");
+          txt = txt.replace(/^(الكتاب|الباب|الفصل)\s+\S+\s*—\s*[^—]{0,70}—\s*/, "");
+          return txt;
+        }
+        function penaltyConclusion(txt){
+          var m = txt.match(/يعاقب[^.]{0,260}/) || txt.match(/العقوبة[^.]{0,220}/) ||
+                  txt.match(/كانت العقوبة[^.]{0,220}/);
+          return m ? m[0].trim() : "";
+        }
+        /* إجابة مباشرة: المادة كذا من القانون كذا بتقول كذا، إذن العقوبة كذا */
         function articleHtml(law, art, query){
           var en = lang === "en";
-          var txt = (art.text || "").replace(/\s+/g, " ").trim();
-          if (txt.length > 700) txt = txt.slice(0, 700) + " …";
-          return '<p class="qbk-asst-found">' + esc(T().found) + "</p>" +
-            '<p class="qbk-asst-ans-title">' + esc(en ? law.titleEn : law.titleAr) +
-            ' <span class="qbk-asst-ref">' + esc(en ? "Article " + art.n : "المادة " + art.n) + "</span></p>" +
-            (art.heading ? "<p><strong>" + esc(art.heading) + "</strong></p>" : "") +
-            "<p>" + esc(txt) + "</p>" +
-            '<p><a class="qbk-asst-link" href="law.html?law=' + encodeURIComponent(law.id) + '">' + esc(T().lawLink) + "</a></p>" +
+          var txt = cleanArticleText(art.text);
+          var shown = txt.length > 700 ? txt.slice(0, 700) + " …" : txt;
+          var concl = penaltyConclusion(txt);
+          var head = en
+            ? "Article " + art.n + " of " + law.titleEn + " says:"
+            : "المادة " + art.n + " من " + law.titleAr + " بتقول:";
+          var html = '<p class="qbk-asst-ans-title">' + esc(head) + "</p>" +
+            "<p>«" + esc(shown) + "»</p>";
+          if (concl && hasPenaltyIntent(query))
+            html += "<p><strong>" + esc(en ? "So the penalty is: " : "إذن العقوبة: ") +
+              esc(concl) + ".</strong></p>";
+          html += '<p><a class="qbk-asst-link" href="law.html?law=' + encodeURIComponent(law.id) + '">' + esc(T().lawLink) + "</a></p>" +
             forwardHtml(query);
+          return html;
         }
         /* سؤال برقم مادة: «المادة 51 من قانون العمل» / «article 51 labour» */
         function articleAnswer(query){
@@ -6230,20 +6329,55 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         }
         /* بحث في نصوص كل المواد بكلمات السؤال المميزة: المادة التي تنص
            على العقوبة (يعاقب) وتطابق المميزات كلها تتقدم على غيرها */
+        var preparedLaws = null;
+        function prepareLaws(laws){
+          if (preparedLaws) return preparedLaws;
+          preparedLaws = [];
+          laws.forEach(function(law){
+            (law.articles || []).forEach(function(art){
+              var rawText = cleanArticleText(art.text);
+              var heading = /باب|فصل|كتاب/.test(art.heading || "") ? "" : normA(art.heading || "");
+              preparedLaws.push({ law: law, art: art, rawText: rawText, heading: heading,
+                hay: normA(law.titleAr) + " " + heading + " " + normA(rawText).replace(/—\s*-\d+[^—]*$/, "") });
+            });
+          });
+          return preparedLaws;
+        }
         function lawsFullText(query){
-          var dist = distinctiveToks(query).filter(function(w){ return w.length > 2; });
+          var dist = distinctiveToks(query).filter(function(w){ return w.length > 1; });
           if (!dist.length) return Promise.resolve(null);
-          var genericQ = hasGeneric(query);
+          var genericQ = hasPenaltyIntent(query);
           return loadLaws().then(function(laws){
-            var best = null;
-            laws.forEach(function(law){
-              (law.articles || []).forEach(function(art){
-                var heading = normA(art.heading || "");
-                /* حذف عنوان القسم التالي الملتصق بنهاية نص المادة حتى لا يلوث المطابقة */
-                var hay = heading + " " + normA(art.text || "").replace(/—\s*-\d+[^—]*$/, "");
+            var best = null, cands = [];
+            prepareLaws(laws).forEach(function(prep){
+              var law = prep.law, art = prep.art, rawText = prep.rawText, heading = prep.heading, hay = prep.hay;
+              (function(){
+                if (/^(ألغيت|الغيت|ُلغيت)/.test(rawText)) return; /* مادة ملغاة لا تجيب */
                 var matched = distMatchedIn(dist, hay);
-                var need = dist.length <= 3 ? dist.length : Math.ceil(dist.length * 0.6);
+                /* عبارة تعريفية مرادفة واحدة تغطي المفهوم كله (حاز مالا مملوكا لغيره = خيانة أمانة) */
+                var phraseCover = dist.some(function(w){
+                  if (w === "بدون" || w === "دون") return false;
+                  return synFor(w).some(function(syn){
+                    return normA(syn).indexOf(" ") !== -1 && normA(rawText).indexOf(normA(syn)) !== -1;
+                  });
+                });
+                if (phraseCover) matched = dist.length;
+                var need = dist.length <= 2 ? dist.length : Math.ceil(dist.length * 0.6);
                 if (matched < need) return;
+                /* بوابة صدق: كلمة مميزة واحدة على الأقل بنصها أو عبارة تعريفية،
+                   لا مرادفات عابرة وحدها (مخدرة لا تجيب تعاطي المخدرات) */
+                var exactMatched = dist.filter(function(w){ return formHit(hay, w); }).length;
+                if (!exactMatched && !phraseCover) return;
+                /* تغطية ناقصة بلا عبارة تعريفية لا تجيب (تعاطي المخدرات لا تجيبها مادة مخدرة) */
+                if (!phraseCover && matched < dist.length && dist.length <= 3) return;
+                if (!phraseCover && exactMatched < Math.ceil(dist.length / 2)) return;
+                /* سؤال عقوبة: المادة لازم تنص على عقوبة فعلًا، لا تعريف فقط */
+                if (genericQ && hay.indexOf("يعاقب") === -1 && hay.indexOf("العقوبه") === -1) return;
+                /* قانون المخدرات غير موجود ببيانات المكتبة: لا تجيب مادة عابرة */
+                if (dist.some(function(w){ return w.indexOf("مخدر") === 0; }) &&
+                    normA(law.titleAr).indexOf("مخدر") === -1) return;
+                /* بناء بلا ترخيص لا تجيبه مواد المرور */
+                if (dist.indexOf("بناء") !== -1 && law.id.indexOf("traffic") === 0) return;
                 var score = matched * 10;
                 dist.forEach(function(w){
                   var i = hay.indexOf(w), c = 0;
@@ -6255,17 +6389,52 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
                   if (hay.indexOf(dist[bi] + " " + dist[bi + 1]) !== -1) score += 8;
                 /* عبارة تعريفية مرادفة في النص (مثل اتصال المتزوج بغير زوجه) ترجح مادة الجريمة الأصلية */
                 dist.forEach(function(w){
-                  (SYN[w] || []).forEach(function(syn){
+                  synFor(w).forEach(function(syn){
                     if (normA(syn).indexOf(" ") !== -1 && hay.indexOf(normA(syn)) !== -1) score += 8;
                   });
                 });
                 if (genericQ && hay.indexOf("يعاقب") !== -1) score += 25;
                 if (genericQ && law.id === "penal-16-1960") score += 10;
+                /* قانون عنوانه هو موضوع السؤال (غسل الأموال، الاتجار بالأشخاص) */
+                if (dist.every(function(w){ return formHit(normA(law.titleAr), w) ||
+                    distForms(w).some(function(f){ return formHit(normA(law.titleAr), f); }); })) score += 18;
+                /* «يعاقب على السرقة/النصب» هي مادة العقوبة الأصلية */
+                dist.forEach(function(w){
+                  distForms(w).forEach(function(f){
+                    if (f.indexOf(" ") === -1 &&
+                        new RegExp("يعاقب على (ال)?" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(hay)) score += 35;
+                  });
+                  /* كلمة الجريمة في أول المادة ترجّحها على ذكرها عابرًا آخرها */
+                  if (distForms(w).some(function(f){ return formHit(hay.slice(0, 170), f); })) score += 9;
+                });
+                /* ذكر عابر في سياق آخر لا يجيب سؤال العقوبة */
+                if (/(عائد|سبق الحكم|مشروع لارتكاب|امتنع عن ابلاغ|يجب على القاضي|لا تقام الدعوي|ألغيت|الغيت)/.test(hay)) score -= 40;
+                if (/^(يعد|تعد) /.test(normA(rawText)) && genericQ) score -= 12; /* تعريف لا عقوبة */
+                /* مادة العقوبة الأصلية قصيرة غالبًا، والمشددة أطول بظروفها */
+                if (genericQ && hay.length < 240 && hay.indexOf("يعاقب على") !== -1) score += 16;
+                /* ظروف مشدده ليست العقوبة الأصلية */
+                if (genericQ && /(اقترنت|اجتمعت الشروط|سبق الاصرار|الترصد|ظروف مشدده|اذا وقعت|ليلا من|في كل من الحالتين|في كل من الحالات)/.test(hay)) score -= 30;
+                if (genericQ && /(لا يجوز للاشخاص|ممارسه التجاره|اعد او باع او عرض|استعمل محررا زوره غيره|كل من خطف شخصا)/.test(hay)) score -= 28;
+                if (genericQ && /مكرر/.test(String(art.n))) score -= 8;
+                if (genericQ && /(استثناء من حكم|يعفي من العقوبات|يعاقب بالعقوبات المقرره|حمل شخص على الادلاء|حمل شخص علي الادلاء|تعدى على موظف|تعدي على موظف|قاومه بالقوة|قاومه بالقوه|بلاغا كتابيا|ادعى انه موظف|ادعي انه موظف|علامات ال?مروريه|شهر افلاس|اعفاء الجاني|يجوز للمحكمة اعفاء|يجوز للمحكمه اعفاء|عاهه مستديمه|اذي بليغا|صبي او صبيه|اخفي شخصا|مواد مخدره)/.test(hay)) score -= 26;
+                /* عبارة الجريمة بنصها داخل المادة ترجّح مادتها الأصلية */
+                var phraseBonus = dist.some(function(w){
+                  return synFor(w).some(function(syn){
+                    return normA(syn).indexOf(" ") !== -1 && normA(rawText).indexOf(normA(syn)) !== -1;
+                  });
+                });
+                if (phraseBonus) score += 14;
+                if (/قام بالاتجار|ارتكب جريمه الاتجار|ارتكب جريمة الاتجار/.test(hay)) score += 30;
+                score -= Math.min(hay.length / 500, 5);
                 var num = parseInt(art.n, 10);
                 if (!isNaN(num)) score -= num / 10000; /* الأسبق عند التساوي */
+                cands.push({ law: law.id, n: art.n, score: Math.round(score * 10) / 10, matched: matched, exact: exactMatched });
                 if (!best || score > best.score) best = { law: law, art: art, score: score };
-              });
+              })();
             });
+            if (best && genericQ && best.score < 44) best = null;
+            cands.sort(function(a, b){ return b.score - a.score; });
+            lawsFullText._meta = { score: best ? best.score : 0, top: cands.slice(0, 5) };
             return best ? articleHtml(best.law, best.art, query) : null;
           });
         }
@@ -6275,30 +6444,39 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
             '<p><a class="qbk-asst-link" href="qawaed.html?q=' + q + '">' + esc(t.searchQawaed) + "</a></p>" +
             '<p><a class="qbk-asst-link" href="library.html?q=' + q + '">' + esc(t.searchLibrary) + "</a></p>";
         }
-        function answer(query){
+        function notFoundHtml(query){
           var t = T(), en = lang === "en";
+          return "<p>" + esc(en
+            ? "I have no direct answer to this in the site data, and I will not invent one. Search it in the portal, the principles collection or the library, check the official bodies page, or forward it to the consultant."
+            : "ما عندي إجابة مباشرة عن هذا في بيانات الموقع، ولن أخترع إجابة. ابحث عنه في البوابة أو مجموعة القواعد أو المكتبة، أو راجع صفحة الجهات الرسمية، أو حوّله للمستشار.") + "</p>" +
+            routeLinks(query) +
+            '<p><a class="qbk-asst-link" href="official-links.html">' + esc(en ? "Official bodies & links" : "الجهات والروابط الرسمية") + "</a></p>" +
+            '<p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
+            encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>";
+        }
+        function answer(query){
           var feeHtml = feeAnswer(query);
           if (feeHtml) { addMsg("bot", feeHtml + forwardHtml(query)); return; }
           articleAnswer(query).then(function(artHtml){
             if (artHtml) { addMsg("bot", artHtml); return; }
+            var isArticleQ = /(الماده|ماده|article|art\.?)\s*\(?\s*\d/.test(normA(query));
             var hits = search(query);
-            if (hasGeneric(query) && distinctiveToks(query).length) {
-              /* سؤال عقوبة/حكم: نص المادة المتعلقة أولًا، ثم موضوعات متعلقة فقط */
+            if (hasPenaltyIntent(query) && distinctiveToks(query).length && !isArticleQ) {
+              /* سؤال عقوبة: نص المادة المتعلقة أولًا، ثم موضوعات متعلقة فقط */
               lawsFullText(query).then(function(lawHtml){
                 if (lawHtml) { addMsg("bot", lawHtml + relatedHtml(hits)); return; }
                 if (hits.length) { showHits(query, hits); return; }
-                addMsg("bot", "<p>" + esc(t.notFound) + "</p>" + routeLinks(query) +
-                  '<p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
-                  encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>");
+                var relaxed = search(query, true);
+                if (relaxed.length) { showHits(query, relaxed); return; }
+                addMsg("bot", notFoundHtml(query));
               });
               return;
             }
             if (!hits.length) {
+              if (isArticleQ) { addMsg("bot", notFoundHtml(query)); return; }
               lawsFullText(query).then(function(lawHtml){
                 if (lawHtml) { addMsg("bot", lawHtml); return; }
-                addMsg("bot", "<p>" + esc(t.notFound) + "</p>" + routeLinks(query) +
-                  '<p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
-                  encodeURIComponent(t.waMsg + query) + '">' + esc(t.wa) + "</a></p>");
+                addMsg("bot", notFoundHtml(query));
               });
               return;
             }
@@ -6307,9 +6485,9 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         }
         function relatedHtml(hits){
           var t = T(), en = lang === "en";
-          if (!hits.length) return "";
+          if (!hits.filter(function(h){ return !h.distTotal || h.distMatched > 0; }).length) return "";
           var html = '<p class="qbk-asst-more">' + esc(t.more) + "</p><ul class=\"qbk-asst-related\">";
-          hits.slice(0, 4).forEach(function(h){
+          hits.filter(function(h){ return !h.distTotal || h.distMatched > 0; }).slice(0, 4).forEach(function(h){
             html += '<li><a href="' + h.e.url + '">' + esc(en ? h.e.titleEn : h.e.titleAr) +
               '</a> <span class="qbk-asst-kind">' + esc(kindLabel(h.e.kind)) + "</span></li>";
           });
@@ -6319,7 +6497,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           var t = T(), en = lang === "en";
           var top = hits[0].e;
           var ref = articleRef(top);
-          var html = '<p class="qbk-asst-found">' + esc(t.found) + "</p>" +
+          var html =
             '<p class="qbk-asst-ans-title">' + esc(en ? top.titleEn : top.titleAr) +
             (ref ? ' <span class="qbk-asst-ref">' + esc(ref) + "</span>" : "") +
             (top.ref ? ' <span class="qbk-asst-ref" dir="ltr">' + esc(top.ref) + "</span>" : "") + "</p>" +
@@ -6364,7 +6542,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         renderChrome();
         window.__qbkAssistant = { search: search, buildIndex: buildIndex, tokens: tokens, feeAnswer: feeAnswer,
           articleAnswer: articleAnswer, lawsFullText: lawsFullText, pickLaw: pickLaw, loadLaws: loadLaws,
-          indexCount: function(){ return index ? index.length : 0; },
+          hasPenaltyIntent: hasPenaltyIntent, indexCount: function(){ return index ? index.length : 0; },
           indexKinds: function(){ var c = {}; (index || []).forEach(function(e){ c[e.kind] = (c[e.kind] || 0) + 1; }); return c; } };
       })();
 
