@@ -5605,7 +5605,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           "عقد": ["عقد","contract"], "تعويض": ["تعويض","compensation"],
           "مكافاه": ["مكافاه","نهايه الخدمه","end of service"], "خدمه": ["نهايه الخدمه","مكافاه"],
           "عامل": ["عامل","موظف","employee"], "موظف": ["عامل","موظف"],
-          "كفيل": ["كفيل","اقامه","sponsor"], "اقامه": ["اقامه","residence"],
+          "كفيل": ["كفيل","كفاله","sponsor"], "اقامه": ["اقامه","residence"],
           "مستهلك": ["مستهلك","consumer"], "استرجاع": ["استرجاع","استبدال","return"],
           "عربون": ["عربون","deposit"], "عيب": ["عيب","خفي","defect"],
           "leave": ["اجازه","leave"], "annual": ["annual","سنويه","سنوي"], "salary": ["راتب","اجر","salary"], "rent": ["ايجار","rent"],
@@ -5655,7 +5655,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           "عمد": ["عمدا","قتل عمد"], "نصب": ["نصب","تدليس","طرق احتياليه"], "احتيال": ["تدليس","طرق احتياليه","نصب"],
           "خيانه": ["خيانه امانه","حاز مالا مملوكا لغيره"], "اتلاف": ["اتلف","خرب مالا"], "دخول": ["دخل مكانا مسكونا","دخل عقارا"],
           "مسكن": ["مكانا مسكونا","مسكن"], "بشر": ["اشخاص","اتجار بالاشخاص"], "اتجار": ["اتجار","اتجار بالاشخاص"],
-          "تعاطي": ["تعاطي","مخدرات"], "اهانه": ["اهان","اهانه"], "موظف": ["موظف عام","موظفا عاما","عامل","موظف"],
+          "تعاطي": ["تعاطي","مخدرات"], "اهانه": ["اهان","اهانه"], "موظف": ["موظف","employee"],
           "تجاري": ["تجاري","غش تجاري"], "سرعه": ["سرعه","تجاوز السرعه"], "تجاوز": ["تجاوز","تجاوزت"],
           "مخالف": ["مخالف","مخالفه"], "ترخيص": ["ترخيص","رخصه"], "غسل": ["غسل اموال","جرائم الاموال"],
           "اموال": ["اموال","غسل اموال"], "تزوير": ["تزوير","محرر رسمي"], "رشوه": ["رشوه"],
@@ -5710,7 +5710,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         /* كلمات عامة لا تحدد الموضوع وحدها (عقوبة/حكم...) — المطابقة الحقيقية
            تكون بكلمات السؤال المميزة، حتى لا تظهر موضوعات غير متعلقة */
         var GENERIC = {};
-        ("عقوبه عقوبات جزاء حكم احكام قانون ماده مواد جريمه جرائم يعاقب حبس سجن غرامه penalty punishment crime law article").split(" ")
+        ("شروط يستحق عقوبه عقوبات جزاء حكم احكام قانون ماده مواد جريمه جرائم يعاقب حبس سجن غرامه penalty punishment crime law article").split(" ")
           .forEach(function(w){ GENERIC[stem(w)] = 1; });
         function distinctiveToks(query){
           var dist = tokens(query).filter(function(w){ return !GENERIC[w]; });
@@ -6382,6 +6382,12 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
                     normA(law.titleAr).indexOf("مخدر") === -1) return;
                 /* بناء بلا ترخيص لا تجيبه مواد المرور */
                 if (dist.indexOf("بناء") !== -1 && law.id.indexOf("traffic") === 0) return;
+                if (dist.some(function(w){ return w.indexOf("ترقي") === 0; }) &&
+                    !dist.some(function(w){ return /قضا|قاضي|نياب/.test(w); }) &&
+                    normA(law.titleAr).indexOf("خدمه مدنيه") === -1) return;
+                if (dist.some(function(w){ return w.indexOf("كفال") === 0; }) &&
+                    dist.some(function(w){ return w.indexOf("نقل") === 0 || w.indexOf("تحويل") === 0 || w.indexOf("انقل") === 0; }) &&
+                    law.id !== "residence-114-2024") return;
                 var score = matched * 10;
                 dist.forEach(function(w){
                   var i = hay.indexOf(w), c = 0;
