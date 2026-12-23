@@ -34,7 +34,7 @@
       injTotalComp: "تعويض العجز الكلي (أساس النسبة)", injPctRow: "نسبة العجز الجزئي", injComp: "التعويض التقديري",
       injDiyaWarn: "قيمة الدية المدخلة افتراضية قابلة للتعديل؛ تحقق من قيمتها المعمول بها وقت الاستحقاق. ويُتقاضى التعويض من المؤسسة العامة للتأمينات الاجتماعية أو شركة التأمين بحسب الأحوال (مادة 97 عمل).",
       trialEnd: "شكرًا لاستخدامك هذه الأداة. استخدامها أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.",
-      wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن الاشتراك لاستخدام الأدوات القانونية.",
+      wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن التسجيل لاستخدام الأدوات القانونية.",
       feeNote: "حسب جدول الرسوم القضائية المعتمد لدينا؛ تُسدد الرسوم خلال مدة الاستئناف حتى لا يتم شطبه، وتُحسب على المبلغ المحكوم به لا قيمة الطلب الابتدائي فقط."
     },
     en: {
@@ -65,7 +65,7 @@
       injTotalComp: "Total-disability compensation (basis for the percentage)", injPctRow: "Partial-disability percentage", injComp: "Estimated compensation",
       injDiyaWarn: "The diya value entered is an editable default; verify the value in force when entitlement arose. Compensation is collected from the Public Institution for Social Security or the insurer, as the case may be (Labour Art. 97).",
       trialEnd: "Thank you for using this tool. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.",
-      wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about subscribing to use the legal tools.",
+      wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about registering to use the legal tools.",
       feeNote: "Per the approved court-fee schedule held by us; fees are paid within the appeal period so the appeal is not struck off, and are computed on the amount awarded, not only the initial claim."
     }
   };

@@ -42,7 +42,7 @@
       restart: "إعادة الاختبار",
       browseTopics: "تصفح أحدث موضوعاتنا",
       browseFaq: "الأسئلة الشائعة",
-      trialEnd: "شكرًا لاستخدامك الاختبار القانوني. استخدامه أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.", wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن الاشتراك لاستخدام الاختبار القانوني.", disclaimer: "تنبيه: هذا الاختبار توعية قانونية عامة وليس استشارة قانونية، ولا يغني عن مراجعة محامٍ في حالتك الخاصة."
+      trialEnd: "شكرًا لاستخدامك الاختبار القانوني. استخدامه أكثر متاح للمشتركين، ويمكنك مراسلتنا واتساب إن احتجت مساعدة في حالتك.", wa: "راسلنا واتساب", waMsg: "مرحبًا، أرغب في الاستفسار عن التسجيل لاستخدام الاختبار القانوني.", disclaimer: "تنبيه: هذا الاختبار توعية قانونية عامة وليس استشارة قانونية، ولا يغني عن مراجعة محامٍ في حالتك الخاصة."
     },
     en: {
       docTitle: "Legal Quiz — Alqanun Balkuwaiti",
@@ -71,7 +71,7 @@
       restart: "Retake the quiz",
       browseTopics: "Browse our latest topics",
       browseFaq: "Frequently asked questions",
-      trialEnd: "Thank you for using the legal quiz. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.", wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about subscribing to use the legal quiz.", disclaimer: "Note: this quiz is general legal awareness, not legal advice, and does not replace consulting a lawyer about your own case."
+      trialEnd: "Thank you for using the legal quiz. Further use is available to subscribers; you can also message us on WhatsApp if you need help with your case.", wa: "Message us on WhatsApp", waMsg: "Hello, I would like to ask about registering to use the legal quiz.", disclaimer: "Note: this quiz is general legal awareness, not legal advice, and does not replace consulting a lawyer about your own case."
     }
   };
 
