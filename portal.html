@@ -26,7 +26,7 @@
     <script>try{var t=localStorage.getItem('qbk-theme'),f=localStorage.getItem('qbk-font'),l=localStorage.getItem('qbk-lang');if(t)document.documentElement.setAttribute('data-qbk-theme',t);if(f)document.documentElement.setAttribute('data-qbk-font',f);if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.setAttribute('data-qbk-lang-pending','en')}}catch(e){}</script>
     <link rel="stylesheet" href="assets/site.css?v=20261220e" />
     <link rel="stylesheet" href="assets/dev7-theme.css?v=20261217l" />
-    <link rel="stylesheet" href="assets/portal.css?v=20261222pdf2" />
+    <link rel="stylesheet" href="assets/portal.css?v=20261224e" />
   
     <!-- ============================================================
          إحصائيات الزوار — Visitor analytics
@@ -325,8 +325,40 @@
                 <select id="portalSortSel" aria-label="ترتيب النتائج" data-pi-aria="portalSortAria">
                   <option value="importance" data-pi="sortImportance">الأهمية</option>
                   <option value="title" data-pi="sortTitle">العنوان</option>
+                  <option value="newest" data-pi="sortNewest">الأحدث أولًا</option>
                 </select>
               </label>
+            </div>
+
+            <div class="portal-dist" id="portalDist" aria-label="توزيع ملفات البوابة"></div>
+            <details class="portal-adv" id="portalAdv">
+              <summary data-pi="advTitle">بحث متقدم في الأحكام</summary>
+              <div class="portal-adv-grid">
+                <label><span data-pi="advAppealNo">رقم الطعن</span>
+                  <input type="text" id="advAppealNo" inputmode="numeric" placeholder="219" autocomplete="off" /></label>
+                <label><span data-pi="advAppealYear">سنة الطعن</span>
+                  <input type="text" id="advAppealYear" inputmode="numeric" placeholder="2000" autocomplete="off" /></label>
+                <label><span data-pi="advYear">سنة الملف</span>
+                  <input type="text" id="advYear" inputmode="numeric" placeholder="2017" autocomplete="off" /></label>
+                <label><span data-pi="advCriterion">معيار البحث</span>
+                  <select id="advCriterion">
+                    <option value="all" data-pi="critAll">كل الحقول</option>
+                    <option value="title" data-pi="critTitle">العنوان والموضوع</option>
+                    <option value="summary" data-pi="critSummary">النبذة</option>
+                    <option value="keywords" data-pi="critKeywords">الكلمات المفتاحية</option>
+                    <option value="articles" data-pi="critArticles">المواد</option>
+                    <option value="cassation" data-pi="critCassation">أرقام الطعون</option>
+                  </select></label>
+              </div>
+              <p class="portal-adv-note" data-pi="advNote">رقم الطعن وسنته من أرقام التمييز المسجلة في بيانات الملف، وسنة الملف هي السنة الظاهرة في عنوانه أو موضوعه.</p>
+            </details>
+            <div class="portal-subjects" id="portalSubjectsPanel">
+              <div class="portal-subjects-head">
+                <h3 data-pi="subjectsPanelTitle">المواضيع</h3>
+                <input type="search" id="portalSubjectSearch" placeholder="ابحث عن موضوع…" data-pi-ph="subjectSearchPh" autocomplete="off" />
+              </div>
+              <div class="portal-letters" id="portalLetters" role="group" aria-label="حروف المواضيع"></div>
+              <div class="portal-subject-list" id="portalSubjectList"></div>
             </div>
             <p class="portal-status" id="portalStatus" role="status" aria-live="polite"></p>
             <div class="portal-notice" id="portalCatalogNotice" role="status" hidden>
@@ -551,7 +583,7 @@
     <script src="assets/site.js?v=20261224c"></script>
     <script src="assets/auth-nav.js?v=20261224b" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="assets/portal.js?v=20261224b"></script>
+    <script src="assets/portal.js?v=20261224e"></script>
     <script src="assets/account.js?v=20261215u" defer></script>
   <script src="assets/pwa-register.js?v=20261221pwa2" defer></script>    <script src="assets/dev7-theme.js?v=20261215p" defer></script>
       <script src="assets/dev8-notify.js?v=20261215q" defer></script>

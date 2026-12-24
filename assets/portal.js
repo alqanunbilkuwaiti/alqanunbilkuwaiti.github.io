@@ -62,7 +62,16 @@
       portalTypeLabel: "النوع:", portalTypeAll: "كل الأنواع", portalTypeAria: "نوع الملف",
       portalSubjectLabel: "الموضوع:", portalSubjectAll: "كل الموضوعات", portalSubjectAria: "موضوع الملف",
       portalSortLabel: "الترتيب:", portalSortAria: "ترتيب النتائج",
-      sortImportance: "الأهمية", sortTitle: "العنوان",
+      sortImportance: "الأهمية", sortTitle: "العنوان", sortNewest: "الأحدث أولًا",
+      advTitle: "بحث متقدم في الأحكام", advAppealNo: "رقم الطعن", advAppealYear: "سنة الطعن",
+      advYear: "سنة الملف", advCriterion: "معيار البحث",
+      critAll: "كل الحقول", critTitle: "العنوان والموضوع", critSummary: "النبذة",
+      critKeywords: "الكلمات المفتاحية", critArticles: "المواد", critCassation: "أرقام الطعون",
+      advNote: "رقم الطعن وسنته من أرقام التمييز المسجلة في بيانات الملف، وسنة الملف هي السنة الظاهرة في عنوانه أو موضوعه.",
+      subjectsPanelTitle: "المواضيع", subjectSearchPh: "ابحث عن موضوع…", letterAll: "الكل",
+      distTitle: "توزيع الملفات", distBranches: "الفروع", distTypes: "الأنواع", distTotal: "المجموع",
+      metaBranch: "الفرع", metaType: "النوع", metaSubject: "الموضوع", metaYear: "سنة الملف",
+      metaAppeal: "أرقام الطعون", metaRef: "مرجع الملف", metaSummary: "نبذة الملف",
       clearFilters: "مسح البحث والفلاتر",
       latestTitle: "ملفات مختارة", latestDesc: "مذكرات وصيغ وأحكام مختارة من البوابة.",
       resultsTitle: "نتائج التصفح والبحث",
@@ -164,7 +173,16 @@
       portalTypeLabel: "Type:", portalTypeAll: "All types", portalTypeAria: "File type",
       portalSubjectLabel: "Subject:", portalSubjectAll: "All subjects", portalSubjectAria: "File subject",
       portalSortLabel: "Sort:", portalSortAria: "Sort results",
-      sortImportance: "Importance", sortTitle: "Title",
+      sortImportance: "Importance", sortTitle: "Title", sortNewest: "Newest first",
+      advTitle: "Advanced judgment search", advAppealNo: "Appeal number", advAppealYear: "Appeal year",
+      advYear: "File year", advCriterion: "Search criterion",
+      critAll: "All fields", critTitle: "Title and subject", critSummary: "Summary",
+      critKeywords: "Keywords", critArticles: "Articles", critCassation: "Appeal numbers",
+      advNote: "Appeal number and year come from the cassation numbers recorded in the file data; the file year is the year shown in its title or subject.",
+      subjectsPanelTitle: "Subjects", subjectSearchPh: "Search subjects…", letterAll: "All",
+      distTitle: "File distribution", distBranches: "Branches", distTypes: "Types", distTotal: "Total",
+      metaBranch: "Branch", metaType: "Type", metaSubject: "Subject", metaYear: "File year",
+      metaAppeal: "Appeal numbers", metaRef: "File reference", metaSummary: "File summary",
       clearFilters: "Clear search and filters",
       latestTitle: "Selected files", latestDesc: "Selected memos, forms and judgments from the portal.",
       resultsTitle: "Browse and search results",
@@ -245,6 +263,8 @@
     { id: "تظلم", ar: "تظلم", en: "Grievance" }
   ];
   var catalogTypes = [];      /* كل أنواع الكتالوج من manifest */
+  var catalogTypeCounts = {}; /* أعداد الأنواع من manifest */
+  var catalogTotal = 0;
   var catalogSubjects = {};   /* مواضيع رئيسية لكل فرع من manifest */
   var catalogSubjectsByType = {};
 
@@ -275,6 +295,7 @@
   var catalogState = "loading"; /* loading | ready | missing */
   var allShardsRequested = false;
   var fBranch = "all", fType = "all", fSubject = "all", fQuery = "", fSort = "importance";
+  var fAppealNo = "", fAppealYear = "", fYear = "", fCriterion = "all", fLetter = "all", fSubjectQuery = "";
   var shownCount = CONFIG.pageSize;
   var currentResults = [];
 
@@ -493,6 +514,8 @@
     if (isExcludedBranch(branchRaw, raw.branch_label || raw.branchLabel || "")) return null;
     var branch = branchIdFromValue(branchRaw);
     if (isExcludedBranch(branch, "")) return null;
+    var yearMatch = (String(raw.subject || "") + " " + title).match(/\b(19|20)\d{2}\b/);
+    var fileYear = yearMatch ? parseInt(yearMatch[0], 10) : 0;
     var item = {
       ref: ref,
       branch: branch,
@@ -503,6 +526,7 @@
       keywords: asList(raw.keywords || raw.tags),
       articles: asList(raw.articles),
       cassation: asList(raw.cassation),
+      year: fileYear,
       importance: importanceScore(raw.importance),
       topic_link: safeUrl(raw.topic_link || raw.topicLink || ""),
       preview_available: !!(raw.preview_available || raw.previewAvailable || raw.preview_url || raw.previewUrl),
@@ -637,7 +661,14 @@
           if (fBranch !== "all" && manifestIds.indexOf(fBranch) === -1) fBranch = "all";
           branchAlerts = branchAlerts.filter(function (id) { return manifestIds.indexOf(id) !== -1; });
         }
-        if (Array.isArray(m.types)) catalogTypes = m.types.map(function (t) { return String((t && (t.type || t.id)) || t || "").trim(); }).filter(Boolean);
+        if (typeof m.total === "number") catalogTotal = m.total;
+        if (Array.isArray(m.types)) {
+          catalogTypes = m.types.map(function (t) { return String((t && (t.type || t.id)) || t || "").trim(); }).filter(Boolean);
+          m.types.forEach(function (t) {
+            var tn = String((t && (t.type || t.id)) || "").trim();
+            if (tn && typeof t.count === "number") catalogTypeCounts[tn] = t.count;
+          });
+        }
         if (m.subjects && typeof m.subjects === "object") catalogSubjects = m.subjects;
         if (m.subjects_by_type && typeof m.subjects_by_type === "object") catalogSubjectsByType = m.subjects_by_type;
         addItems(extractList(m));
@@ -671,18 +702,34 @@
   }
 
   /* ---------- الفلاتر والنتائج ---------- */
-  function filtersActive() { return !!(fQuery || fBranch !== "all" || fType !== "all" || fSubject !== "all"); }
+  function filtersActive() { return !!(fQuery || fBranch !== "all" || fType !== "all" || fSubject !== "all" || fAppealNo || fAppealYear || fYear || fLetter !== "all"); }
   function ensureViewData() {
     if (catalogState !== "ready") return;
-    if (fBranch !== "all") loadShard(fBranch).then(function (changed) { if (changed) renderFiles(); });
+    if (fSort === "newest" || fAppealNo || fAppealYear || fYear) loadAllShards();
+    else if (fBranch !== "all") loadShard(fBranch).then(function (changed) { if (changed) renderFiles(); });
     else if (filtersActive()) loadAllShards();
+  }
+  function criterionHay(f) {
+    if (fCriterion === "title") return f._titleN + " " + norm(f.subject);
+    if (fCriterion === "summary") return norm(f.summary);
+    if (fCriterion === "keywords") return norm((f.keywords || []).join(" "));
+    if (fCriterion === "articles") return norm((f.articles || []).join(" "));
+    if (fCriterion === "cassation") return norm((f.cassation || []).join(" "));
+    return f._hay;
+  }
+  function appealParts(f) {
+    return (f.cassation || []).map(function (c) {
+      var m = String(c).match(/(\d+)\s*\/\s*((?:19|20)\d{2})/);
+      return m ? { no: m[1], year: m[2] } : null;
+    }).filter(Boolean);
   }
   function scoreItem(f, q) {
     if (!q) return 0;
+    var hay = criterionHay(f);
     var words = q.split(" ").filter(Boolean), score = 0;
     for (var i = 0; i < words.length; i++) {
       var w = words[i];
-      if (f._hay.indexOf(w) === -1) return -1;
+      if (hay.indexOf(w) === -1) return -1;
       if (f._titleN.indexOf(w) !== -1) score += 5;
       if (f._subjectN.indexOf(w) !== -1) score += 3;
       score += 1;
@@ -703,13 +750,26 @@
       if (fBranch !== "all" && f.branch !== fBranch) return;
       if (fType !== "all" && f.type !== fType) return;
       if (fSubject !== "all" && f.subject !== fSubject) return;
+      if (fLetter !== "all" && norm(f.subject).charAt(0) !== fLetter) return;
+      if (fYear && String(f.year || "") !== fYear) return;
+      if (fAppealNo || fAppealYear) {
+        var okAppeal = appealParts(f).some(function (a) {
+          return (!fAppealNo || a.no === fAppealNo) && (!fAppealYear || a.year === fAppealYear);
+        });
+        if (!okAppeal) return;
+      }
       var s = scoreItem(f, q);
       if (s < 0) return;
       out.push({ f: f, s: s });
     });
-    var curatedDefault = !filtersActive() && !allShardsRequested && featuredRefs.length && fSort !== "title" && !q;
+    var curatedDefault = !filtersActive() && !allShardsRequested && featuredRefs.length && fSort === "importance" && !q;
     if (!curatedDefault) out.sort(function (a, b) {
       if (fSort === "title") return a.f.title.localeCompare(b.f.title, plang() === "en" ? "en" : "ar");
+      if (fSort === "newest") {
+        if ((b.f.year || 0) !== (a.f.year || 0)) return (b.f.year || 0) - (a.f.year || 0);
+        if ((b.f.importance || 0) !== (a.f.importance || 0)) return (b.f.importance || 0) - (a.f.importance || 0);
+        return a.f.title.localeCompare(b.f.title, plang() === "en" ? "en" : "ar");
+      }
       if (q && b.s !== a.s) return b.s - a.s;
       if ((b.f.importance || 0) !== (a.f.importance || 0)) return (b.f.importance || 0) - (a.f.importance || 0);
       return a.f.title.localeCompare(b.f.title, plang() === "en" ? "en" : "ar");
@@ -754,6 +814,91 @@
     });
     list.sort(function (a, b) { return a.localeCompare(b, plang() === "en" ? "en" : "ar"); });
     return list;
+  }
+  function fmtNum(n) { return Number(n || 0).toLocaleString(plang() === "en" ? "en-US" : "ar-KW"); }
+  function renderDistribution() {
+    var wrap = el("portalDist");
+    if (!wrap) return;
+    if (!isPortalAdmin() || catalogState !== "ready") { wrap.innerHTML = ""; return; }
+    var branches = branchList.map(function (b) {
+      return { id: b.id, label: branchName(b.id), count: (branchShards[b.id] && branchShards[b.id].count) || 0 };
+    }).filter(function (b) { return b.count > 0; });
+    var total = catalogTotal || branches.reduce(function (a, b) { return a + b.count; }, 0);
+    var maxB = Math.max.apply(null, branches.map(function (b) { return b.count; }).concat([1]));
+    var types = Object.keys(catalogTypeCounts).map(function (t) {
+      return { id: t, label: typeName(t), count: catalogTypeCounts[t] };
+    }).sort(function (a, b) { return b.count - a.count; }).slice(0, 8);
+    var maxT = Math.max.apply(null, types.map(function (t) { return t.count; }).concat([1]));
+    function row(kind, id, label, count, max, active) {
+      var pct = Math.max(2, Math.round(count / max * 100));
+      return '<button type="button" class="portal-dist-row' + (active ? " active" : "") + '" data-dist-' + kind + '="' + esc(id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+        '<span class="portal-dist-label">' + esc(label) + '</span>' +
+        '<span class="portal-dist-bar"><span style="width:' + pct + '%"></span></span>' +
+        '<span class="portal-dist-count">' + fmtNum(count) + "</span></button>";
+    }
+    wrap.innerHTML =
+      '<div class="portal-dist-head"><h3>' + esc(pt("distTitle")) + '</h3><span>' + esc(pt("distTotal")) + ": <b>" + fmtNum(total) + "</b></span></div>" +
+      '<div class="portal-dist-cols">' +
+        '<div><h4>' + esc(pt("distBranches")) + "</h4>" +
+          branches.map(function (b) { return row("branch", b.id, b.label, b.count, maxB, fBranch === b.id); }).join("") + "</div>" +
+        '<div><h4>' + esc(pt("distTypes")) + "</h4>" +
+          types.map(function (t) { return row("type", t.id, t.label, t.count, maxT, fType === t.id); }).join("") + "</div>" +
+      "</div>";
+    Array.prototype.forEach.call(wrap.querySelectorAll("[data-dist-branch]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-dist-branch");
+        fBranch = (fBranch === id) ? "all" : id; fSubject = "all"; shownCount = CONFIG.pageSize;
+        ensureViewData(); renderAll();
+      });
+    });
+    Array.prototype.forEach.call(wrap.querySelectorAll("[data-dist-type]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-dist-type");
+        fType = (fType === id) ? "all" : id; fSubject = "all"; shownCount = CONFIG.pageSize;
+        ensureViewData(); renderAll();
+      });
+    });
+  }
+  function renderSubjectsPanel() {
+    var lettersWrap = el("portalLetters"), listWrap = el("portalSubjectList");
+    if (!lettersWrap || !listWrap) return;
+    if (!isPortalAdmin() || catalogState !== "ready") { lettersWrap.innerHTML = ""; listWrap.innerHTML = ""; return; }
+    var subjects = availableSubjects();
+    var letters = [];
+    subjects.forEach(function (sub) {
+      var ch = norm(sub).charAt(0);
+      if (ch && letters.indexOf(ch) === -1) letters.push(ch);
+    });
+    letters.sort(function (a, b) { return a.localeCompare(b, "ar"); });
+    lettersWrap.innerHTML = "";
+    ["all"].concat(letters).forEach(function (ch) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "chip";
+      btn.setAttribute("aria-pressed", fLetter === ch ? "true" : "false");
+      btn.textContent = ch === "all" ? pt("letterAll") : ch;
+      btn.addEventListener("click", function () {
+        fLetter = ch; shownCount = CONFIG.pageSize;
+        ensureViewData(); renderAll();
+      });
+      lettersWrap.appendChild(btn);
+    });
+    var q = norm(fSubjectQuery);
+    var shown = subjects.filter(function (sub) {
+      if (fLetter !== "all" && norm(sub).charAt(0) !== fLetter) return false;
+      if (q && norm(sub).indexOf(q) === -1) return false;
+      return true;
+    }).slice(0, 80);
+    listWrap.innerHTML = shown.map(function (sub) {
+      return '<button type="button" class="portal-subject-btn' + (fSubject === sub ? " active" : "") +
+        '" data-panel-subject="' + esc(sub) + '" aria-pressed="' + (fSubject === sub ? "true" : "false") + '">' + esc(sub) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(listWrap.querySelectorAll("[data-panel-subject]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var sub = btn.getAttribute("data-panel-subject");
+        fSubject = (fSubject === sub) ? "all" : sub; shownCount = CONFIG.pageSize;
+        ensureViewData(); renderAll();
+      });
+    });
   }
   function renderBranchChips() {
     var wrap = el("portalBranchChips");
@@ -810,6 +955,7 @@
     var refs = "";
     if ((f.articles || []).length) refs += "<span><b>" + esc(pt("articlesLabel")) + "</b> " + esc(f.articles.join("، ")) + "</span>";
     if ((f.cassation || []).length) refs += "<span><b>" + esc(pt("cassationLabel")) + "</b> " + esc(f.cassation.join("، ")) + "</span>";
+    if (f.year) refs += "<span><b>" + esc(pt("metaYear")) + ":</b> " + esc(f.year) + "</span>";
     return '<article class="lib-card portal-file-card" data-portal-file="' + esc(f.ref) + '">' +
       '<div class="lib-top">' +
         '<span class="lib-badge cat">' + esc(branchName(f.branch)) + "</span>" +
@@ -840,7 +986,7 @@
       ref: f.ref, branch: f.branch, type: f.type, subject: f.subject || "",
       title: f.title || "", summary: (f.summary || "").slice(0, 400),
       keywords: (f.keywords || []).slice(0, 6), articles: f.articles || [],
-      cassation: f.cassation || [], importance: f.importance || 0,
+      cassation: f.cassation || [], year: f.year || 0, importance: f.importance || 0,
       topic_link: f.topic_link || "", preview_available: !!f.preview_available,
       preview_url: f.preview_url || "", ts: Date.now()
     };
@@ -870,6 +1016,8 @@
     if (!isPortalAdmin()) { applyPortalGate(); return; }
     if (notice) notice.hidden = catalogState !== "missing";
     if (clearBtn) clearBtn.hidden = !filtersActive();
+    renderDistribution();
+    renderSubjectsPanel();
 
     var featured = featuredRefs.map(function (r) { return itemsByRef[r]; }).filter(Boolean).slice(0, 6);
     fillGrid(el("latestGrid"), featured);
@@ -1025,8 +1173,16 @@
     var body = el("portalPreviewBody");
     var html = '<div class="lib-top"><span class="lib-badge cat">' + esc(branchName(f.branch)) + '</span>' +
       '<span class="lib-badge free">' + esc(typeName(f.type)) + "</span></div>";
-    if (f.subject) html += '<div class="portal-subject">' + esc(f.subject) + "</div>";
-    if (f.summary) html += '<p class="portal-summary">' + esc(f.summary) + "</p>";
+    html += '<dl class="portal-meta">' +
+      "<div><dt>" + esc(pt("metaBranch")) + "</dt><dd>" + esc(branchName(f.branch)) + "</dd></div>" +
+      "<div><dt>" + esc(pt("metaType")) + "</dt><dd>" + esc(typeName(f.type)) + "</dd></div>" +
+      (f.subject ? "<div><dt>" + esc(pt("metaSubject")) + "</dt><dd>" + esc(f.subject) + "</dd></div>" : "") +
+      (f.year ? "<div><dt>" + esc(pt("metaYear")) + "</dt><dd>" + esc(f.year) + "</dd></div>" : "") +
+      ((f.cassation || []).length ? "<div><dt>" + esc(pt("metaAppeal")) + '</dt><dd dir="ltr">' + esc(f.cassation.join("، ")) + "</dd></div>" : "") +
+      ((f.articles || []).length ? "<div><dt>" + esc(pt("articlesLabel")) + "</dt><dd>" + esc(f.articles.join("، ")) + "</dd></div>" : "") +
+      "<div><dt>" + esc(pt("metaRef")) + '</dt><dd dir="ltr">' + esc(f.ref) + "</dd></div>" +
+      "</dl>";
+    if (f.summary) html += '<p class="portal-summary"><b>' + esc(pt("metaSummary")) + ":</b> " + esc(f.summary) + "</p>";
     if (f.preview_url) {
       if (/\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(f.preview_url)) {
         html += '<img class="portal-preview-img" src="' + esc(f.preview_url) + '" alt="' + esc(pt("previewShow")) + ": " + esc(f.title) + '" loading="lazy" />';
@@ -1551,11 +1707,39 @@
     });
     var sortSel = el("portalSortSel");
     if (sortSel) sortSel.addEventListener("change", function () {
-      fSort = sortSel.value; renderFiles();
+      fSort = sortSel.value; shownCount = CONFIG.pageSize;
+      ensureViewData(); renderFiles();
+    });
+    [["advAppealNo", "fAppealNo"], ["advAppealYear", "fAppealYear"], ["advYear", "fYear"]].forEach(function (pair) {
+      var inp = el(pair[0]);
+      if (!inp) return;
+      inp.addEventListener("input", function () {
+        var v = norm(inp.value).replace(/[^0-9]/g, "");
+        if (pair[1] === "fAppealNo") fAppealNo = v;
+        else if (pair[1] === "fAppealYear") fAppealYear = v;
+        else fYear = v;
+        shownCount = CONFIG.pageSize;
+        ensureViewData(); renderFiles();
+      });
+    });
+    var critSel = el("advCriterion");
+    if (critSel) critSel.addEventListener("change", function () {
+      fCriterion = critSel.value; shownCount = CONFIG.pageSize;
+      ensureViewData(); renderFiles();
+    });
+    var subSearch = el("portalSubjectSearch");
+    if (subSearch) subSearch.addEventListener("input", function () {
+      fSubjectQuery = subSearch.value.trim();
+      renderSubjectsPanel();
     });
     var clearBtn = el("portalClearBtn");
     if (clearBtn) clearBtn.addEventListener("click", function () {
       fQuery = ""; fBranch = "all"; fType = "all"; fSubject = "all"; shownCount = CONFIG.pageSize;
+      fAppealNo = ""; fAppealYear = ""; fYear = ""; fCriterion = "all"; fLetter = "all"; fSubjectQuery = "";
+      ["advAppealNo", "advAppealYear", "advYear", "portalSubjectSearch"].forEach(function (id) {
+        var n = el(id); if (n) n.value = "";
+      });
+      var crit = el("advCriterion"); if (crit) crit.value = "all";
       if (search) search.value = "";
       renderAll();
       if (search) search.focus();
