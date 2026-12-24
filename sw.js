@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v3-20261223e";
+var VERSION = "qbk-v3-20261224a";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -56,8 +56,6 @@ var CORE_URLS = [
   "./assets/portal.js",
   "./assets/portal.css",
   "./assets/portal-config.json",
-  "./assets/portal-catalog/manifest.json",
-  "./assets/portal-catalog/featured.json",
   "./assets/anon-contact.js",
   "./assets/alerts.css",
   "./assets/alerts.js",

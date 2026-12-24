@@ -123,7 +123,17 @@
   }
 
   /* بطاقة الحساب في البوابة: روابط الإدارة للمدير فقط */
+  function syncPortalLabel() {
+    var en = lang() === "en";
+    var label = (state && state.isAdmin)
+      ? (en ? "Al-Qanun Portal" : "بوابة القانون بالكويتي")
+      : (en ? "Al-Qanun Portal — Coming soon" : "بوابة القانون بالكويتي — قريبًا");
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-i18n="navPortal"]'), function (a) {
+      a.textContent = label;
+    });
+  }
   function syncPortalCard() {
+    syncPortalLabel();
     var adminBox = document.getElementById("acctAdminLinks");
     if (adminBox) adminBox.hidden = !(state && state.isAdmin);
     var badge = document.getElementById("acctAdminBadge");

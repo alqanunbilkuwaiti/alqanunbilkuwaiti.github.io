@@ -2416,7 +2416,7 @@
           metaDescLatest: "أحدث مواضيعنا في القانون الكويتي: مواد قانونية مبسطة باللهجة الكويتية مع نص المادة ورقم حكم التمييز، تُحدَّث يوميًا.",
           metaDescFaq: "الأسئلة الشائعة في القانون الكويتي: إجابات مبسطة عن قانون العمل والإيجارات والأحوال الشخصية والمرور وغيرها، بنص المادة وحكم التمييز.",
           metaDescLibrary: "المكتبة القانونية: ملفات القوانين والتشريعات الكويتية وتعديلاتها بصيغة PDF — الدستور وقانون العمل والمدني والجزائي وغيرها — للاطلاع والتنزيل مجانًا.",
-          metaDescPortal: "بوابة القانون بالكويتي — مكتبة المذكرات والصيغ القانونية: مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت، منسقة ومتحققة، مع معاينة مجانية للصفحة الأولى والملف الكامل للمشتركين.",
+          metaDescPortal: "بوابة القانون بالكويتي — قريبًا.",
           metaDescFollow: "تابع «القانون بالكويتي» على فيسبوك وتيك توك وإنستغرام: معلومة قانونية يومية بنص المادة ورقم حكم التمييز.",
           metaDescConsult: "اطلب استشارة قانونية من «القانون بالكويتي»: تواصل معنا عبر واتساب أو الهاتف أو البريد الإلكتروني، وسنرد عليك في أقرب وقت.",
           city: "مدينة الكويت",
@@ -2448,7 +2448,7 @@
           navUpdates: "جديد التشريعات",
           navQuiz: "اختبر معلوماتك القانونية",
           navJudgments: "أحكام التمييز",
-          navPortal: "بوابة القانون بالكويتي",
+          navPortal: "بوابة القانون بالكويتي — قريبًا",
           navLogin: "تسجيل الدخول",
           navRegister: "مشترك جديد",
           libTitle: "المكتبة القانونية",
@@ -4027,7 +4027,7 @@ art70LeaveTitle: "المادتان 70 و73 من قانون العمل — بدل
           metaDescLatest: "Our latest topics in Kuwaiti law: legal articles explained simply in Kuwaiti dialect, with the article text and Court of Cassation judgment number, updated daily.",
           metaDescFaq: "Frequently asked questions about Kuwaiti law: simple answers on labour law, rentals, personal status, traffic and more, with the article text and Court of Cassation judgments.",
           metaDescLibrary: "The Legal Library: Kuwaiti laws, legislation and amendments as PDF files — the Constitution, Labour Law, Civil Code, Penal Code and more — free to view and download.",
-          metaDescPortal: "Al-Qanun Bil-Kuwaiti Portal — library of legal memos and forms: memos, petitions, bundles and judgments from real legal practice in Kuwait, formatted and verified, with free first-page previews and the full file for subscribers.",
+          metaDescPortal: "Al-Qanun Bil-Kuwaiti Portal — coming soon.",
           metaDescFollow: "Follow Alqanun Balkuwaiti on Facebook, TikTok and Instagram: a daily legal insight with the article text and the Court of Cassation judgment number.",
           metaDescConsult: "Request a legal consultation from Alqanun Balkuwaiti: reach us on WhatsApp, by phone or by email, and we will reply as soon as possible.",
           city: "Kuwait City",
@@ -4059,7 +4059,7 @@ art70LeaveTitle: "المادتان 70 و73 من قانون العمل — بدل
           navUpdates: "New Legislation",
           navQuiz: "Test Your Legal Knowledge",
           navJudgments: "Cassation Judgments",
-          navPortal: "Al-Qanun Portal",
+          navPortal: "Al-Qanun Portal — Coming soon",
           navLogin: "Log In",
           navRegister: "New Subscriber",
           libTitle: "Legal Library",
@@ -5813,6 +5813,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           }
         };
         function T(){ return STR[lang === "en" ? "en" : "ar"]; }
+        function portalAdmin(){try{var s=JSON.parse(window.localStorage.getItem("qbk-auth-nav")||"null");return !!(s&&s.isAdmin);}catch(e){return false;}}
 
         /* مرادفات قانونية شائعة توسّع البحث */
         var SYN = {
@@ -6036,7 +6037,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
              تُستبعد العناصر خارج نطاق البوابة دائمًا،
              ولا يُعرض إلا العنوان والنبذة العامة — النص الكامل في البوابة للمشتركين. */
           var portalReady = Promise.resolve();
-          if (window.fetch) {
+          if (window.fetch && portalAdmin()) {
             portalReady = fetch("assets/portal-catalog/featured.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(data){
@@ -6103,7 +6104,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
           }
           /* كتالوج البوابة كاملًا بمستوى الفرع والنوع والموضوع وعدد الملفات */
           var manifestReady = Promise.resolve();
-          if (window.fetch) {
+          if (window.fetch && portalAdmin()) {
             manifestReady = fetch("assets/portal-catalog/manifest.json", { cache: "no-cache" })
               .then(function(r){ if (!r.ok) throw 0; return r.json(); })
               .then(function(m){
@@ -6674,15 +6675,15 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
         }
         function routeLinks(query){
           var t = T(), q = encodeURIComponent(query);
-          return '<p><a class="qbk-asst-link" href="portal.html?q=' + q + '">' + esc(t.searchPortal) + "</a></p>" +
+          return (portalAdmin() ? '<p><a class="qbk-asst-link" href="portal.html?q=' + q + '">' + esc(t.searchPortal) + "</a></p>" : "") +
             '<p><a class="qbk-asst-link" href="qawaed.html?q=' + q + '">' + esc(t.searchQawaed) + "</a></p>" +
             '<p><a class="qbk-asst-link" href="library.html?q=' + q + '">' + esc(t.searchLibrary) + "</a></p>";
         }
         function notFoundHtml(query){
           var t = T(), en = lang === "en";
           return "<p>" + esc(en
-            ? "I have no direct answer to this in the site data, and I will not invent one. Search it in the portal, the principles collection or the library, check the official bodies page, or forward it to the consultant."
-            : "ما عندي إجابة مباشرة عن هذا في بيانات الموقع، ولن أخترع إجابة. ابحث عنه في البوابة أو مجموعة القواعد أو المكتبة، أو راجع صفحة الجهات الرسمية، أو حوّله للمستشار.") + "</p>" +
+            ? "I have no direct answer to this in the site data, and I will not invent one. Search it in the principles collection or the library, check the official bodies page, or forward it to the consultant."
+            : "ما عندي إجابة مباشرة عن هذا في بيانات الموقع، ولن أخترع إجابة. ابحث عنه في مجموعة القواعد أو المكتبة، أو راجع صفحة الجهات الرسمية، أو حوّله للمستشار.") + "</p>" +
             routeLinks(query) +
             '<p><a class="qbk-asst-link" href="official-links.html">' + esc(en ? "Official bodies & links" : "الجهات والروابط الرسمية") + "</a></p>" +
             '<p><a class="qbk-asst-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" +
@@ -6967,6 +6968,7 @@ art70LeaveTitle: "Articles 70 and 73 of the Labour Law — Cash for Unused Leave
   "use strict";
   var page = document.body && document.body.getAttribute("data-page");
   if (page !== "latest" && page !== "faq" && page !== "home") return;
+  try { var _pa = JSON.parse(window.localStorage.getItem("qbk-auth-nav") || "null"); if (!_pa || !_pa.isAdmin) return; } catch (e) { return; }
 
   var STR = {
     ar: { related: "ملفات مرتبطة في بوابة القانون بالكويتي ←",

@@ -8,7 +8,7 @@
     ar: {
       authLoginTab: "تسجيل الدخول", authRegisterTab: "إنشاء حساب",
       authTitle: "حسابك في البوابة",
-      authTitleSub: "سجّل حسابك واستمتع بمزايا بوابة القانون بالكويتي.",
+      authTitleSub: "سجّل الدخول إلى حسابك.",
       authNameLabel: "الاسم الكامل", authNamePh: "اكتب اسمك الكامل",
       authEmailLabel: "البريد الإلكتروني", authEmailPh: "example@mail.com",
       authPassLabel: "كلمة المرور", authPassPh: "6 أحرف على الأقل",
@@ -52,7 +52,8 @@
       catalogLoading: "جارٍ تحميل ملفات البوابة…",
       portalTitle: "بوابة القانون بالكويتي",
       portalSub: "مكتبة المذكرات والصيغ القانونية",
-      portalDesc: "مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت — منسقة وجاهزة للاستخدام، مع معاينة مجانية للصفحة الأولى والملف الكامل للمشتركين.",
+      portalDesc: "قريبًا.",
+      portalDescAdmin: "مذكرات وصحف وحافظات وأحكام من واقع العمل القانوني في الكويت — منسقة وجاهزة للاستخدام، مع معاينة الصفحة الأولى والاطّلاع الكامل PDF وتنزيل Word الكامل.",
       portalVerifyBadge: "منسقة ومتحققة",
       portalSearchPh: "ابحث: موضوع المذكرة أو المادة أو حكم التمييز…",
       portalSearchAria: "بحث في ملفات البوابة",
@@ -109,7 +110,7 @@
     en: {
       authLoginTab: "Log in", authRegisterTab: "Create account",
       authTitle: "Your portal account",
-      authTitleSub: "Create your account and enjoy the portal benefits.",
+      authTitleSub: "Sign in to your account.",
       authNameLabel: "Full name", authNamePh: "Type your full name",
       authEmailLabel: "Email address", authEmailPh: "example@mail.com",
       authPassLabel: "Password", authPassPh: "At least 6 characters",
@@ -153,7 +154,8 @@
       catalogLoading: "Loading the portal files…",
       portalTitle: "Al-Qanun Bil-Kuwaiti Portal",
       portalSub: "Library of Legal Memos and Forms",
-      portalDesc: "Memos, petitions, bundles and judgments from real legal practice in Kuwait — formatted and ready to use, with a free first-page preview and the full file for subscribers.",
+      portalDesc: "Coming soon.",
+      portalDescAdmin: "Memos, petitions, bundles and judgments from real legal practice in Kuwait — formatted and ready to use, with first-page preview, full PDF viewing and full Word download.",
       portalVerifyBadge: "Formatted and verified",
       portalSearchPh: "Search: memo subject, article or cassation judgment…",
       portalSearchAria: "Search the portal files",
@@ -383,6 +385,18 @@
     var d = expiryDate(portalSub);
     return !!(d && d.getTime() > Date.now());
   }
+  function isPortalAdmin() { return !!(portalUser && portalIsAdmin); }
+  var catalogStarted = false;
+  function applyPortalGate() {
+    var admin = isPortalAdmin();
+    var files = el("portalFiles"); if (files) files.hidden = !admin;
+    var desc = document.querySelector("[data-pi='portalDesc']");
+    if (desc) desc.textContent = admin ? pt("portalDescAdmin") : pt("portalDesc");
+    ["acctBenefitsTitle", "acctBenefitsList"].forEach(function (id) {
+      var n = el(id); if (n) n.hidden = !admin;
+    });
+    if (admin && !catalogStarted) { catalogStarted = true; loadCatalog(); }
+  }
   function subStatusText() {
     if (!portalUser) return pt("noAccount");
     if (portalIsAdmin) return pt("subAdmin");
@@ -444,9 +458,10 @@
     ["subWaBtn", "subWaBtn2"].forEach(function (id) {
       var b = el(id); if (!b) return;
       b.href = waSubscribeUrl();
-      b.hidden = isSubscribed();
+      b.hidden = !isPortalAdmin() || isSubscribed();
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pi='subWaNote'], [data-pi='subPriceTbd']"), function (n) { n.hidden = isSubscribed(); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pi='subWaNote'], [data-pi='subPriceTbd']"), function (n) { n.hidden = !isPortalAdmin() || isSubscribed(); });
+    applyPortalGate();
   }
 
   /* ---------- تنقيح سجل ملف قادم من بيانات البوابة ---------- */
@@ -852,6 +867,7 @@
     var notice = el("portalCatalogNotice"), status = el("portalStatus");
     var clearBtn = el("portalClearBtn"), moreWrap = el("portalMoreWrap");
     if (!grid) return;
+    if (!isPortalAdmin()) { applyPortalGate(); return; }
     if (notice) notice.hidden = catalogState !== "missing";
     if (clearBtn) clearBtn.hidden = !filtersActive();
 
@@ -983,7 +999,8 @@
   function previewLimit() { return portalUser ? 5 : 3; }
   /* ترجع false إذا استُنفدت المعاينات المجانية؛ إعادة فتح ملف سبقت معاينته لا تُحتسب مرة أخرى */
   function claimPreview(f) {
-    if (isSubscribed()) return true;
+    if (isPortalAdmin()) return true;
+    return false;
     if (previewRefs.indexOf(f.ref) !== -1) return true;
     if (previewRefs.length >= previewLimit()) return false;
     previewRefs.push(f.ref);
@@ -991,6 +1008,7 @@
     return true;
   }
   function openPreview(f) {
+    if (!isPortalAdmin()) return;
     var modal = el("portalPreviewModal");
     if (!modal) return;
     if (!claimPreview(f)) {
@@ -1088,7 +1106,7 @@
     return { key: key, rec: rec };
   }
   function requestFullFile(f, btn) {
-    if (!isSubscribed()) {
+    if (!isPortalAdmin()) {
       closePreview();
       showLocked(portalUser ? pt("lockedNote") : pt("lockedLogin"));
       if (!portalUser) {
@@ -1205,7 +1223,7 @@
       });
   }
   function openFullPdf(f, btn) {
-    if (!isSubscribed()) {
+    if (!isPortalAdmin()) {
       closePreview();
       showLocked(portalUser ? pt("lockedNote") : pt("lockedLogin"));
       return;
@@ -1574,5 +1592,5 @@
   }
   initFirebase();
   renderAll();
-  loadCatalog();
+  applyPortalGate();
 })();
