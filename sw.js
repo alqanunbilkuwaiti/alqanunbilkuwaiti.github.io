@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v3-20261224e";
+var VERSION = "qbk-v3-20261224f";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
