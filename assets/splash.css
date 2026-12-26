@@ -1,0 +1,16 @@
+#qbk-splash{position:fixed;inset:0;z-index:9999;overflow:hidden;color:#fff;text-align:center;background:radial-gradient(circle at 50% 34%,rgba(240,217,140,.22),transparent 62%),linear-gradient(135deg,#17456E,#0B2C4A 55%,#041222);transition:opacity .6s}
+#qbk-splash.qs-gone{opacity:0;pointer-events:none}
+.qs-art{position:absolute;inset:0;width:100%;height:100%}
+.qs-col{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;animation:qsIn .65s ease both}
+.qs-ring{width:152px;height:152px;border-radius:50%;background:#123A5F;border:3px solid #C9A227;display:grid;place-items:center;font-size:76px;box-shadow:0 14px 34px rgba(0,0,0,.45);margin-bottom:28px;animation:qsRing .7s ease both}
+.qs-title{font-size:34px;font-weight:900}
+.qs-orn{display:flex;align-items:center;gap:8px;color:#C9A227;margin:14px 0;font-size:10px}
+.qs-orn span{display:block;width:44px;height:1px;background:rgba(201,162,39,.53)}
+.qs-sub{color:#F0E6CB;font-size:16px;margin:0;max-width:26em}
+.qs-sub2{color:#F0D98C;font-size:14px;font-weight:700;margin:10px 0 36px}
+.qs-spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(201,162,39,.25);border-top-color:#C9A227;animation:qsSpin .9s linear infinite}
+.qs-foot{color:#B9C9DA;font-size:12px;margin:30px 0 0}
+@keyframes qsIn{from{opacity:0}}
+@keyframes qsRing{from{opacity:0;transform:scale(.82)}}
+@keyframes qsSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.qs-col,.qs-ring,.qs-spin{animation:none}#qbk-splash{transition:none}}

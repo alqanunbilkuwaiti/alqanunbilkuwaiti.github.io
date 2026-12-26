@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var VERSION = "qbk-v3-20261226b";
+var VERSION = "qbk-v3-20261226c";
 var CORE_CACHE = VERSION + "-core";
 var RUNTIME_CACHE = VERSION + "-runtime";
 var PDF_CACHE = VERSION + "-pdf";
@@ -34,7 +34,7 @@ var CORE_URLS = [
   "./judgments.html",
   "./law.html",
   "./tools.html",
-  "./offline.html",
+  "./offline.html","./assets/splash.css","./assets/splash.js",
   "./assets/tools.js",
   "./assets/dev9-voice.js",
   "./assets/dev9-guide.css",
@@ -166,7 +166,7 @@ self.addEventListener("fetch", function (event) {
         return res;
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-          return hit || caches.match("./offline.html",
+          return hit || caches.match("./offline.html","./assets/splash.css","./assets/splash.js",
   "./assets/tools.js",
   "./assets/dev9-voice.js",
   "./assets/dev9-guide.css",
