@@ -23,5 +23,5 @@ d.innerHTML='<svg class="qs-art" viewBox="0 0 400 800" preserveAspectRatio="xMid
 +'<p class="qs-foot">'+(en?'General legal awareness, not legal advice':'توعية قانونية عامة وليست استشارة قانونية')+'</p></div>';
 document.body.appendChild(d);
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-setTimeout(function(){d.classList.add('qs-gone');setTimeout(function(){d.remove()},reduced?50:600)},reduced?300:2500);
+setTimeout(function(){d.classList.add('qs-gone');setTimeout(function(){d.remove()},reduced?50:600)},reduced?300:5000);
 }catch(e){}})();
