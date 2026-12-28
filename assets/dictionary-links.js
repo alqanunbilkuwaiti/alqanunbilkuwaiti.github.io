@@ -47,6 +47,7 @@ var TERMS=[
 ["general","حكم نهائي","Final judgment","حكم استنفد طرق الطعن العادية أو فاتت مواعيدها فصار واجب التنفيذ بحسب الأحوال.","Judgment no longer open to ordinary appeal, enforceable as applicable.","قانون المرافعات","Civil Procedure Law"]
 ];
 var LINKS=[
+["justice","بوابة العدل — الاستعلام برقم القضية الآلي","Justice Portal — Case Inquiry by Automated Number","الاستعلام القضائي برقم القضية الآلي من وزارة العدل.","Judicial inquiry by automated case number from the Ministry of Justice.","https://eservices.moj.gov.kw/searchPages/searchCases.jsp"],
 ["justice","وزارة العدل","Ministry of Justice","خدمات المحاكم والاستعلام عن القضايا والتنفيذ والتوثيق.","Court services, case inquiry, execution and notarisation.","https://www.moj.gov.kw"],
 ["justice","النيابة العامة","Public Prosecution","البلاغات والشكاوى والعرائض وخدمات النيابة الإلكترونية.","Reports, complaints, petitions and prosecution e-services.","https://pp.moj.gov.kw"],
 ["work","الهيئة العامة للقوى العاملة","Public Authority for Manpower","أذونات العمل والشكاوى العمالية وخدمات القطاع الأهلي.","Work permits, labour complaints and private-sector services.","https://www.manpower.gov.kw"],
